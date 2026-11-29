@@ -11,6 +11,8 @@
 
 A Lean 4 formalization of possible-world and situation semantics, following the higher-order modal and situation-theoretic tradition of Zalta, Fine, and Barwise–Perry. Every theorem is checked by the Lean kernel, every axiom is tabulated in the [inventory](#axiom-inventory), and a [concrete model](#consistency-and-a-model) proves the axioms consistent and non-degenerate: there are distinct worlds, contingent propositions, and partial situations strictly below worlds. With an actuality operator, the development also machine-checks [contingent logical truths](#actuality-and-contingent-logical-truths): `p ↔ 𝒜p` is true at the actual world in every model, but its necessitation is not.
 
+The accompanying paper, *Contingent logical truths and real-world validity, with an application to situation theory*, can be read [on the web](https://hanielulises.github.io/Possible-World-Semantics/paper/) or as a [PDF](https://hanielulises.github.io/Possible-World-Semantics/paper/paper.pdf).
+
 ## Architecture
 
 The development is layered: an ontological **Grounding** core fixes the primitives and their algebra, a **Modality** layer defines `□` and `◊` over an accessibility relation and derives S5, and a **Situation** layer builds worlds and their meet-semilattice on top. A separate **Model** proves every axiom true in a concrete structure, and **Spec** bundles the axioms into one structure against which Lean checks both.
