@@ -1,3 +1,5 @@
+import Modality.Correspondence
+
 /-
   THE LOGIC OF ACTUALITY: REAL-WORLD AND GENERAL VALIDITY
 
@@ -234,5 +236,124 @@ theorem gValid_act_iff (C : ModelClass α) (φ : Formula α) :
 theorem act_imp_box_act_gValid (φ : Formula α) :
     GValid AllModels (impl (act φ) (box (act φ))) :=
   fun _ _ _ h _ _ => h
+
+/-! ## S5 models and universal models
+
+  The S5 schemas hold in every S5 model, and an S5 model need not be
+  universal.  But a world sees only its own equivalence class, on
+  which the relation is universal, so S5 cannot tell the two classes
+  apart: they have the same formulas without 𝒜 generally valid.  With
+  𝒜 this survives only for real-world validity.  At a world outside
+  the actual world's class, 𝒜 looks outside the class, and
+  `𝒜a → ◊a` is generally valid in universal models but not in S5
+  models. -/
+
+/-- A formula is actuality-free when 𝒜 does not occur in it. -/
+def ActFree : Formula α → Prop
+  | atom _   => True
+  | bot      => True
+  | neg φ    => ActFree φ
+  | conj φ ψ => ActFree φ ∧ ActFree ψ
+  | impl φ ψ => ActFree φ ∧ ActFree ψ
+  | box φ    => ActFree φ
+  | act _    => False
+
+/-- The submodel of an S5 model on the class of w, made universal, with
+    a chosen world a of that class as its actual world. -/
+def cell (M : Model α) (w a : M.W) (ha : M.R w a) : Model α where
+  W      := {v // M.R w v}
+  R      := fun _ _ => True
+  actual := ⟨a, ha⟩
+  val    := fun b v => M.val b v.val
+
+theorem cell_universal (M : Model α) (w a : M.W) (ha : M.R w a) :
+    UniversalModels (cell M w a ha) :=
+  fun _ _ => trivial
+
+/-- An S5 model and the universal model on a class agree at every world
+    of the class on every formula, provided that the class's actual
+    world is the model's or the formula is actuality-free. -/
+theorem sat_cell (M : Model α) (hE : Equivalence M.R) (w a : M.W) (ha : M.R w a)
+    (φ : Formula α) (hφ : a = M.actual ∨ ActFree φ) (u : {v // M.R w v}) :
+    sat M φ u.val ↔ sat (cell M w a ha) φ u := by
+  induction φ generalizing u with
+  | atom _ => exact Iff.rfl
+  | bot => exact Iff.rfl
+  | neg φ ih =>
+    exact not_congr (ih (hφ.imp id id) u)
+  | conj φ ψ ihφ ihψ =>
+    exact and_congr (ihφ (hφ.imp id And.left) u) (ihψ (hφ.imp id And.right) u)
+  | impl φ ψ ihφ ihψ =>
+    exact imp_congr (ihφ (hφ.imp id And.left) u) (ihψ (hφ.imp id And.right) u)
+  | box φ ih =>
+    have ih' := fun v => ih hφ v
+    constructor
+    · intro h v _
+      exact (ih' v).mp (h v.val (hE.trans (hE.symm u.property) v.property))
+    · intro h v huv
+      exact (ih' ⟨v, hE.trans u.property huv⟩).mpr (h _ trivial)
+  | act φ ih =>
+    rcases hφ with rfl | hfalse
+    · exact ih (Or.inl rfl) ⟨_, ha⟩
+    · exact hfalse.elim
+
+/-- Real-world validity in S5 models is real-world validity in
+    universal models. -/
+theorem rwValid_S5_iff_universal (φ : Formula α) :
+    RWValid S5Models φ ↔ RWValid UniversalModels φ := by
+  constructor
+  · intro h M hU
+    exact h M (Correspondence.Universal.equivalence hU)
+  · intro h M hE
+    have hr := hE.refl M.actual
+    exact (sat_cell M hE M.actual M.actual hr φ (Or.inl rfl) ⟨_, hr⟩).mpr
+      (h _ (cell_universal M M.actual M.actual hr))
+
+/-- For actuality-free formulas, general validity in S5 models is
+    general validity in universal models. -/
+theorem gValid_S5_iff_universal (φ : Formula α) (hφ : ActFree φ) :
+    GValid S5Models φ ↔ GValid UniversalModels φ := by
+  constructor
+  · intro h M hU
+    exact h M (Correspondence.Universal.equivalence hU)
+  · intro h M hE w
+    have hr := hE.refl w
+    exact (sat_cell M hE w w hr φ (Or.inr hφ) ⟨_, hr⟩).mpr
+      (h _ (cell_universal M w w hr) _)
+
+/-- Two worlds, `true` (actual) and `false`, each accessing only
+    itself; every atom is true at `true` only. -/
+def twoCells (α : Type) : Model α where
+  W      := Bool
+  R      := fun w v => w = v
+  actual := true
+  val    := fun _ w => w = true
+
+theorem twoCells_S5 : S5Models (twoCells α) :=
+  Correspondence.twoCells_equivalence
+
+/-- What is actual is possible: generally valid in universal models. -/
+theorem act_imp_dia_gValid_universal (a : α) :
+    GValid UniversalModels (impl (act (atom a)) (dia (atom a))) :=
+  fun M hU w hact hbox => hbox M.actual (hU w M.actual) hact
+
+/-- What is actual is possible: not generally valid in S5 models. At
+    the non-actual world of `twoCells`, an atom is actually true but
+    not possible. -/
+theorem act_imp_dia_not_gValid_S5 (a : α) :
+    ¬ GValid S5Models (impl (act (atom a)) (dia (atom a))) := by
+  intro h
+  apply h (twoCells α) twoCells_S5 false rfl
+  intro v hv hvt
+  cases hv
+  exact Bool.noConfusion hvt
+
+/-- General validity in S5 models is strictly stronger than general
+    validity in universal models, once 𝒜 is present. -/
+theorem gValid_S5_strictly_stronger (a : α) :
+    (∀ φ : Formula α, GValid S5Models φ → GValid UniversalModels φ) ∧
+    ∃ φ : Formula α, GValid UniversalModels φ ∧ ¬ GValid S5Models φ :=
+  ⟨fun _ h M hU => h M (Correspondence.Universal.equivalence hU),
+   ⟨_, act_imp_dia_gValid_universal a, act_imp_dia_not_gValid_S5 a⟩⟩
 
 end ActualityLogic

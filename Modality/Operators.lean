@@ -1,4 +1,5 @@
 import Modality.Frames
+import Modality.Correspondence
 
 /-
   Modal operators and S5 theorems.
@@ -287,3 +288,27 @@ theorem necessary_not_impossible (p : World → Prop) (w : World)
 theorem contingent_not_necessary (p : World → Prop) (w : World)
     (h : Contingent p w) : ¬ Necessary p w :=
   fun hnec => (Box_iff_not_Diamond_not p w).mp hnec h.2
+
+/-
+  FRAME CORRESPONDENCE
+
+  `Box` and `Diamond` are the operators of `Modality/Correspondence`
+  over the relation R of `Modality/Frames`, and R is universal, hence
+  an equivalence relation.  The S5 schemas above therefore also follow
+  from the correspondence theorems, which show that they hold on any
+  frame whose relation is an equivalence relation.
+-/
+
+theorem Box_eq_box : Box = Correspondence.box R := rfl
+
+theorem Diamond_eq_dia : Diamond = Correspondence.dia R := rfl
+
+theorem R_universal : Correspondence.Universal R := fun _ _ => trivial
+
+theorem R_equivalence : Equivalence R := R_universal.equivalence
+
+/-- T and 5, recovered from the correspondence theorems. -/
+theorem S5_of_correspondence :
+    Correspondence.Valid (Correspondence.schemaT R) ∧
+    Correspondence.Valid (Correspondence.schema5 R) :=
+  (Correspondence.T5_iff_equivalence R).mpr R_equivalence
