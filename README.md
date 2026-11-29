@@ -27,6 +27,7 @@ flowchart TD
     end
     subgraph M["Modality — S5"]
         Fr["Frames · R"]
+        Cor["Correspondence · frame conditions"]
         Op["Operators · □ ◊"]
         AL["ActualityLogic · real-world vs general validity"]
         QA["QuantifiedActuality · variable domains"]
@@ -40,6 +41,8 @@ flowchart TD
         QAct["QuantifiedActuality · ∀ over concreta"]
     end
     Fr --> Op
+    Cor --> Op
+    Cor --> AL
     Ont --> Obj --> Tru --> Abs --> Ext --> Par --> Dep
     Op --> Obj
     Par --> Def
@@ -116,6 +119,18 @@ Modal operators are defined over a Kripke frame rather than postulated. `Modalit
 
 Necessitation (`Nec`) and the collapse `◊□φ → □φ` (`PossNec`) are also theorems. Because `R` is universal, `□ p w` amounts to `∀ v, p v`: the modal layer is S5 with a single equivalence class of worlds, and it has no axioms of its own.
 
+`Modality/Correspondence.lean` justifies the universal relation. For an arbitrary relation on an arbitrary type, it proves that K holds on every frame and that each schema holds on a frame exactly when the relation meets its condition:
+
+| Schema | Frame condition | Theorem |
+|---|---|---|
+| D `□φ → ◊φ` | serial | `D_iff_serial` |
+| T `□φ → φ` | reflexive | `T_iff_reflexive` |
+| 4 `□φ → □□φ` | transitive | `four_iff_transitive` |
+| B `φ → □◊φ` | symmetric | `B_iff_symmetric` |
+| 5 `◊φ → □◊φ` | euclidean | `five_iff_euclidean` |
+
+So T and 5 together, or T, 4 and B, hold exactly on equivalence relations (`T5_iff_equivalence`, `T4B_iff_equivalence`). The S5 schemas do not force the relation to be universal (`S5_not_universal`), but under an equivalence relation necessity at a world is truth throughout its class, on which the relation is universal (`box_iff_cell`). `Box` and `Diamond` are the operators of this general theory over `R` (`Box_eq_box`, `Diamond_eq_dia`), and `S5_of_correspondence` recovers T and 5 from it. With the actuality operator the two classes of frames come apart; see [below](#actuality-and-contingent-logical-truths).
+
 Situations are individuated by propositional content:
 
 ```
@@ -159,6 +174,10 @@ Zalta (1988) argued that a modal language with an actuality operator has logical
 | Real-world validity is strictly weaker, and not closed under necessitation | `rwValid_strictly_weaker`, `rwValid_not_closed_under_nec`, `contingent_logical_truth_S5` |
 | `□(φ ↔ 𝒜φ)` holds exactly when `φ` is non-contingent | `sat_box_actuality`, `sat_box_actuality_universal` |
 | `𝒜` is inert for real-world validity; `𝒜φ` is generally valid iff `φ` is real-world valid | `rwValid_act_iff`, `gValid_act_iff` |
+| S5 and universal models have the same real-world valid formulas, and the same generally valid formulas without `𝒜` | `rwValid_S5_iff_universal`, `gValid_S5_iff_universal` |
+| `𝒜a → ◊a` is generally valid in universal models but not in S5 models | `act_imp_dia_gValid_universal`, `act_imp_dia_not_gValid_S5`, `gValid_S5_strictly_stronger` |
+
+The last two rows settle the choice of a universal `R`. Each world of an S5 model sees only its own class, on which the relation is universal (`sat_cell`), so for real-world validity, the notion on which Zalta's thesis turns, nothing is lost by taking the relation to be universal. For general validity with `𝒜` the choice matters: at a world outside the actual world's class, `𝒜` looks outside the class.
 
 **The theory** (`Situation/Actuality.lean`). `𝒜 p` is *defined* as `p` evaluated at the actual index `actualIndex`. Then `actuality_truth` (`p ↔ 𝒜p` at the actual index) holds by definition, `box_actuality_truth_iff` shows that its necessitation holds exactly when `p` is necessary or impossible, and `contingent_actuality_truth_not_necessary` concludes that for contingent `p` it is not necessary. `sat_theoryModel` proves that reading the development as a model of the deep embedding gives the same truth conditions, so every real-world valid formula holds actually (`rwValid_holds_actually`).
 
@@ -364,7 +383,6 @@ Contributions are welcome, especially new proofs. Good entry points:
 
 | Item | Where | What it needs |
 |---|---|---|
-| Frame correspondence | `Modality/` | Generalise `R` to an arbitrary relation and prove that T, 4, B and 5 correspond to reflexive, transitive, symmetric and euclidean frames, justifying the universal `R`. |
 | Dependence and modality | `Grounding/Dependence.lean` | State and prove modal facts about ≺ and ⊴, such as rigidity of parthood. |
 
 **Ground rules.**
