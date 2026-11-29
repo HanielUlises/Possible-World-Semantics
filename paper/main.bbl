@@ -16,6 +16,11 @@ Christoph Benzm{\"u}ller and Lawrence~C. Paulson, \emph{Quantified multimodal
   logics in simple type theory}, Logica Universalis \textbf{7} (2013), no.~1,
   7--20.
 
+\bibitem{blackburn2001}
+Patrick Blackburn, Maarten de~Rijke, and Yde Venema, \emph{Modal logic},
+  Cambridge Tracts in Theoretical Computer Science, vol.~53, Cambridge
+  University Press, Cambridge, 2001.
+
 \bibitem{crossley1977}
 John~N. Crossley and I.~Lloyd Humberstone, \emph{The logic of ``actually''},
   Reports on Mathematical Logic \textbf{8} (1977), 11--29.

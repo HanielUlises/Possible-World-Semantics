@@ -152,7 +152,10 @@ when $\varphi$ is constant on the worlds accessible from it
 real-world validity into general validity, so that the necessary truth
 in the vicinity is $\Act(\varphi \leftrightarrow \Act\varphi)$ rather
 than $\varphi \leftrightarrow \Act\varphi$
-(Corollary~\ref{cor:actually-necessary}). The results extend to
+(Corollary~\ref{cor:actually-necessary}). Moreover, S5 models and
+universal models have the same real-world valid formulas, but not the
+same generally valid ones (Theorem~\ref{thm:s5-universal}). The results
+extend to
 first-order modal logic with variable domains, where the domains
 themselves give rise to contingent logical truths, such as
 ``everything actually exists'' (Section~\ref{sec:quantified}).
@@ -445,6 +448,88 @@ associated with the actuality biconditional. It is not necessary that
 $\varphi$ holds if and only if $\varphi$ actually holds; it is
 necessary, and generally valid, that this biconditional actually holds.
 
+\subsection{S5 models and universal models}
+\label{sec:s5-universal}
+
+The schemas T, $\Box\varphi \to \varphi$, and 5,
+$\Diamond\varphi \to \Box\Diamond\varphi$, are valid on a frame
+$\langle W, R\rangle$ exactly when $R$ is reflexive and euclidean,
+that is, an equivalence relation \cite{blackburn2001}. They do not
+force $R$ to be universal. But a world sees only its own equivalence
+class, on which $R$ is universal, so in the language without $\Act$
+the classes $\Kl_{\mathrm{S5}}$ and $\Kl_{\mathrm{u}}$ have the same
+generally valid formulas. The theory of Section~\ref{sec:theory} takes
+accessibility to be universal. We show that for real-world validity
+this costs nothing in the presence of $\Act$, while for general
+validity it does.
+
+A formula is \emph{actuality-free} if $\Act$ does not occur in it. For
+$\Mod = \langle W, R, \at, V\rangle \in \Kl_{\mathrm{S5}}$ and a world
+$w$, let $[w] = \{v \in W : wRv\}$, and for $a \in [w]$ let
+\[
+  \Mod_{w,a} = \langle [w],\ [w] \times [w],\ a,\ V_{w}\rangle,
+  \qquad V_{w}(b) = V(b) \cap [w] .
+\]
+Thus $\Mod_{w,a} \in \Kl_{\mathrm{u}}$.
+
+\begin{lemma}
+\label{lem:cell}
+Let $\Mod \in \Kl_{\mathrm{S5}}$, let $w$ be a world of $\Mod$ and
+$a \in [w]$, and suppose that $a = \at$ or that $\varphi$ is
+actuality-free. Then for every $u \in [w]$,
+$\Mod, u \models \varphi$ if and only if
+$\Mod_{w,a}, u \models \varphi$.
+\end{lemma}
+
+\begin{proof}
+By induction on $\varphi$. The atomic and Boolean cases are immediate.
+For $\Box\varphi$: since $R$ is an equivalence relation and $u \in [w]$,
+we have $uRv$ if and only if $v \in [w]$, so both sides quantify over
+$[w]$. For $\Act\varphi$, $\varphi$ is not actuality-free, so
+$a = \at$, and both sides reduce to the induction hypothesis at $\at$.
+\end{proof}
+
+Let $\Mod_{\mathrm{c}} = \langle \{0,1\}, \{(0,0),(1,1)\}, 1, V_2\rangle$,
+which is $\Two$ with each world accessing only itself. Then
+$\Mod_{\mathrm{c}} \in \Kl_{\mathrm{S5}}$, but
+$\Mod_{\mathrm{c}} \notin \Kl_{\mathrm{u}}$.
+
+\begin{theorem}
+\label{thm:s5-universal}
+For every formula $\varphi$ and every $a \in \Phi$:
+\begin{enumerate}[label=(\roman*)]
+\item $\RWv{\Kl_{\mathrm{S5}}} \varphi$ if and only if
+  $\RWv{\Kl_{\mathrm{u}}} \varphi$;
+\item if $\varphi$ is actuality-free, then
+  $\Gv{\Kl_{\mathrm{S5}}} \varphi$ if and only if
+  $\Gv{\Kl_{\mathrm{u}}} \varphi$;
+\item $\Gv{\Kl_{\mathrm{u}}} \Act a \to \Diamond a$, but
+  $\nGv{\Kl_{\mathrm{S5}}} \Act a \to \Diamond a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In (i) and (ii), one direction holds because
+$\Kl_{\mathrm{u}} \subseteq \Kl_{\mathrm{S5}}$. For the other, let
+$\Mod \in \Kl_{\mathrm{S5}}$. For (i), $\Mod, \at \models \varphi$ if
+and only if $\Mod_{\at,\at}, \at \models \varphi$ by
+Lemma~\ref{lem:cell}, and $\Mod_{\at,\at} \in \Kl_{\mathrm{u}}$. For
+(ii), the same holds with any world $w$ and $\Mod_{w,w}$ in place of
+$\at$ and $\Mod_{\at,\at}$. For (iii), let
+$\Mod \in \Kl_{\mathrm{u}}$ and let $w$ be a world with
+$\Mod, w \models \Act a$. Then $\Mod, \at \models a$, and $w R \at$, so
+$\Mod, w \models \Diamond a$. In $\Mod_{\mathrm{c}}$, on the other hand,
+$\Mod_{\mathrm{c}}, 0 \models \Act a$ since $1 \in V_2(a)$, while $0$
+accesses only itself and $0 \notin V_2(a)$, so
+$\Mod_{\mathrm{c}}, 0 \not\models \Diamond a$.
+\end{proof}
+
+By (i), the choice between S5 models and universal models does not
+affect real-world validity, the notion on which Zalta's thesis turns. By (iii), general validity is
+sensitive to the choice once $\Act$ is present: at a world outside the
+equivalence class of the actual world, $\Act$ refers to a world that is
+not accessible.
+
 \section{Quantified modal logic}
 \label{sec:quantified}
 
@@ -664,6 +749,9 @@ The modal operators act on conditions on indices. Accessibility is
 universal: for $P \subseteq \Dom$, $(\Box P)(w)$ holds if and only if
 $P(v)$ for every $v \in \Dom$, and $\Diamond P = \neg\Box\neg P$. The
 operators $\Box$ and $\Diamond$ thus satisfy S5 without further axioms.
+By Theorem~\ref{thm:s5-universal}(i), taking accessibility to be
+universal rather than an arbitrary equivalence relation leaves
+real-world validity unchanged.
 We use the following abbreviations:
 \begin{align*}
   s \partof s' &\;:\Longleftrightarrow\; \forall F\,
@@ -977,8 +1065,9 @@ $\Mod_\T, \at \models \varphi$.
 Theorem~\ref{thm:agreement} shows that the operator defined in $\T$ is
 the actuality operator of Crossley and Humberstone, and that every
 formula real-world valid over universal models holds at the actual
-index of $\T$. The theory does not determine whether any proposition is
-contingent; this is settled in the model constructed in the next
+index of $\T$. By Theorem~\ref{thm:s5-universal}(i), the same holds for every
+formula real-world valid over S5 models. The theory does not determine
+whether any proposition is contingent; this is settled in the model constructed in the next
 section.
 
 \subsection{Actualist quantification}
@@ -1402,7 +1491,10 @@ properties should become derivable, as it is in Zalta's theory.
 
 All definitions and results of
 Sections~\ref{sec:logic}--\ref{sec:model} have been formalized and
-verified in the Lean~4 proof assistant \cite{demoura2021}. The
+verified in the Lean~4 proof assistant \cite{demoura2021}, together
+with the correspondence of the schemas D, T, 4, B and 5 to seriality,
+reflexivity, transitivity, symmetry and euclideanness over an arbitrary
+frame, cited in Section~\ref{sec:s5-universal}. The
 formalization is available at
 \url{https://github.com/HanielUlises/Possible-World-Semantics}.
 
@@ -1446,6 +1538,9 @@ Corollary~\ref{cor:universal} & \texttt{sat\_box\_actuality\_universal} \\
 Theorem~\ref{thm:separation} & \texttt{actuality\_not\_gValid}, \texttt{box\_actuality\_not\_rwValid}, \\
  & \texttt{rwValid\_not\_closed\_under\_nec}, \texttt{rwValid\_strictly\_weaker} \\
 Proposition~\ref{prop:inert} & \texttt{rwValid\_act\_iff}, \texttt{gValid\_act\_iff}, \texttt{act\_imp\_box\_act\_gValid} \\
+Lemma~\ref{lem:cell} & \texttt{sat\_cell} \\
+Theorem~\ref{thm:s5-universal} & \texttt{rwValid\_S5\_iff\_universal}, \texttt{gValid\_S5\_iff\_universal}, \\
+ & \texttt{act\_imp\_dia\_gValid\_universal}, \texttt{act\_imp\_dia\_not\_gValid\_S5} \\
 Proposition~\ref{prop:q-closure} & \texttt{RWValid.gen}, \texttt{GValid.gen}, \texttt{sat\_box\_actuality} (quantified) \\
 Theorem~\ref{thm:q-truths} & \texttt{sat\_commute}, \texttt{commute\_gValid\_constant}, \texttt{sat\_allActual}, \\
  & \texttt{sat\_box\_allActual}, \texttt{allActual\_gValid\_constant}, \texttt{allExist\_gValid} \\
