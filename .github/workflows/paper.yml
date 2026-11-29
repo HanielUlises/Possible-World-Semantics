@@ -1,0 +1,56 @@
+name: Paper
+
+# Publish the paper to the documentation site: an HTML version at
+# <site>/paper/ and the committed PDF at <site>/paper/paper.pdf.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/**'
+      - 'scripts/build_paper_html.sh'
+      - 'scripts/paper_html.py'
+      - '.github/workflows/paper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish the web version of the paper
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX and tex4ht
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended texlive-plain-generic \
+            texlive-extra-utils tex4ht dvisvgm lmodern
+
+      - name: Build the web version
+        run: ./scripts/build_paper_html.sh "$RUNNER_TEMP/paper"
+
+      - name: Publish to gh-pages
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          cd "$RUNNER_TEMP/site"
+          rm -rf paper
+          cp -r "$RUNNER_TEMP/paper" paper
+          git add -A paper
+          if git diff --cached --quiet; then
+            echo "paper unchanged"
+            exit 0
+          fi
+          git -c user.name="${{ github.actor }}" \
+              -c user.email="${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com" \
+              commit -m "Publish the paper from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
