@@ -1,0 +1,1189 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>Contingent logical truths and real-world validity</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main.css' rel='stylesheet' type='text/css' /> 
+<meta content='main.tex' name='src' /> 
+<script>window.MathJax = {"loader": {"load": ["[tex]/mathtools"]}, "tex": {"tags": "ams", "packages": {"[+]": ["mathtools"]}, "macros": {"Act": "\\mathcal{A}", "Lang": "\\mathcal{L}_{\\Box\\Act}", "Mod": "\\mathfrak{M}", "Kl": "\\mathsf{K}", "at": "{@}", "aw": "w_{\\at}", "RWv": ["\\models^{#1}_{\\mathrm{rw}}", 1], "Gv": ["\\models^{#1}_{\\mathrm{g}}", 1], "nRWv": ["\\not\\models^{#1}_{\\mathrm{rw}}", 1], "nGv": ["\\not\\models^{#1}_{\\mathrm{g}}", 1], "Two": "\\Mod_2", "Sit": "\\mathrm{Sit}", "Obj": "\\mathrm{Obj}", "Enc": "\\mathrm{Enc}", "Encp": "\\mathrm{Enc}_{\\mathrm{p}}", "Obt": "\\mathrm{Ob}", "Conc": "\\mathrm{E}", "VAC": "\\mathrm{vac}", "World": "\\mathrm{World}", "Actual": "\\mathrm{Actual}", "Poss": "\\mathrm{Possible}", "Max": "\\mathrm{Max}", "Cons": "\\mathrm{Cons}", "Ord": "\\mathrm{O!}", "Abs": "\\mathrm{A!}", "partof": "\\trianglelefteq", "meet": "\\sqcap", "join": "\\sqcup", "Prop": "\\mathbb{P}", "Pty": "\\mathbb{F}", "Dom": "D", "T": "\\mathsf{T}", "N": "\\mathcal{N}", "tr": ["[\\![#1]\\!]", 1], "pneg": "\\mathord{\\sim}", "pand": "\\mathbin{\\&}", "por": "\\mathbin{\\vee_{\\mathrm{p}}}", "pimp": "\\mathbin{\\to_{\\mathrm{p}}}", "piff": "\\mathbin{\\leftrightarrow_{\\mathrm{p}}}"}}};</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+<link href='web.css' rel='stylesheet' type='text/css' />
+<link rel='preconnect' href='https://fonts.googleapis.com' />
+<link href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400&amp;display=swap' rel='stylesheet' />
+</head><body>
+<nav class="web-nav">
+  <a href="../">Documentation</a>
+  <a href="paper.pdf">PDF</a>
+  <a href="https://github.com/HanielUlises/Possible-World-Semantics">Repository</a>
+</nav>
+<main class='web-page'>
+  <div class='maketitle'>
+  <h1 class='titleHead'>
+CONTINGENT LOGICAL TRUTHS AND REAL-WORLD VALIDITY,<br />
+WITH AN APPLICATION TO SITUATION THEORY
+</h1>
+  <div class='authors'><span class='author'>
+<span class='ec-lmr-9'>HANIEL ULISES</span>
+</span></div>
+         <div class='abstract'>
+       <!-- l. 84 --><p class='noindent'><span class='title'>
+       <span class='ec-lmcsc-10x-x-90'>Abstract.</span> </span><span class='ec-lmr-9'>In modal languages with an actuality operator </span><span class='mathjax-inline'>\(\Act \)</span><span class='ec-lmr-9'>, the sentence </span><span class='mathjax-inline'>\(\varphi \leftrightarrow \Act \varphi \) </span><span class='ec-lmr-9'>is true at the actual
+       world of every model but is not, in general, necessary. Whether this exhibits a logical truth
+       that is not necessary depends on whether logical truth is identified with real-world validity or
+       with general validity. We give a uniform treatment of the two notions relative to an arbitrary
+       class of Kripke models with a designated world. General validity is closed under necessitation
+       and real-world validity is not; the two notions separate on every class containing a two-world
+       model; and </span><span class='mathjax-inline'>\(\Box (\varphi \leftrightarrow \Act \varphi )\) </span><span class='ec-lmr-9'>holds at a world exactly when </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmr-9'>is constant on the worlds accessible from it. The
+       results extend to quantified modal logic with variable domains, where “everything actually
+       exists” is real-world valid but not necessary even when every predicate is rigid. We then apply
+       these results to an axiomatic theory of situations and worlds in the tradition of Zalta, in
+       which the actuality operator is definable and the worlds are exactly the maximal possible
+       situations. The theory, read as a model of the logic of actuality, validates every real-world
+       valid formula at its actual world, and it has a non-degenerate model in which the actuality
+       biconditional for a contingent proposition is true but not necessary, and in which necessarily
+       equivalent propositions may be distinct. Since concreteness in the theory is relative to an index,
+       actualist quantification over the concrete objects is definable, and the quantified contingent
+       logical truths arise within the theory as well: “everything concrete is actually concrete” holds
+       at its actual world, and in the model it is not necessary. We also show that the theory must
+       distinguish truth in a situation from truth at an index: if the two are identified, there is at
+       most one situation. All results have been verified in an interactive proof assistant.</span></p></div>
+<div class='submaketitle'>
+  <div class='subjclass'>
+<!-- l. 116 --><p class='indent'>  2020 <span class='ec-lmri-10x-x-109'>Mathematics Subject Classification. </span>Primary 03B45; Secondary 03A05, 03B35.</p></div>
+  <div class='keywords'>
+<!-- l. 116 --><p class='indent'>  <span class='ec-lmri-10x-x-109'>Key words and phrases. </span>actuality operator, real-world validity, general validity, contingent logical
+truth, necessitation, situation theory, abstract objects.</p></div></div></div>
+  
+  <h3 class='sectionHead' id='introduction'><span class='titlemark'>1. </span>   <a id='x1-10001'></a>Introduction</h3>
+<!-- l. 121 --><p class='noindent'>The rule of necessitation, from <span class='mathjax-inline'>\(\varphi \)</span> infer <span class='mathjax-inline'>\(\Box \varphi \)</span>, is admissible in every normal modal logic, and it reflects the
+traditional view that whatever is logically true is necessarily true. Zalta <span class='cite'>[<a href='#Xzalta1988'>16</a>]</span> argued that this view
+fails for modal languages containing a device that refers rigidly to the actual world. If <span class='mathjax-inline'>\(\Act \)</span> is
+an actuality operator, so that <span class='mathjax-inline'>\(\Act \varphi \)</span> is true at any world just in case <span class='mathjax-inline'>\(\varphi \)</span> is true at the actual
+                                                                                     
+                                                                                     
+world, then <span class='mathjax-inline'>\(\varphi \leftrightarrow \Act \varphi \)</span> is true at the actual world of every interpretation. Yet if <span class='mathjax-inline'>\(\varphi \)</span> is true but could
+have been false, the biconditional fails at any world where <span class='mathjax-inline'>\(\varphi \)</span> is false, since <span class='mathjax-inline'>\(\Act \varphi \)</span> remains true
+there.
+</p><!-- l. 133 --><p class='indent'>  The semantics of the actuality operator is due to Crossley and Humberstone <span class='cite'>[<a href='#Xcrossley1977'>4</a>]</span>. Davies and
+Humberstone <span class='cite'>[<a href='#Xdavies1980'>5</a>]</span> distinguished two notions of validity for it: <span class='ec-lmri-10x-x-109'>real-world validity</span>, truth at the
+designated world of every model, and <span class='ec-lmri-10x-x-109'>general validity</span>, truth at every world of every model. Zalta’s
+thesis is that real-world validity is the correct explication of logical truth, and hence that some logical
+truths are not necessary. Hanson <span class='cite'>[<a href='#Xhanson2006'>8</a>]</span> defended the traditional connection between logical truth and
+necessity, and Nelson and Zalta <span class='cite'>[<a href='#Xnelson2012'>13</a>]</span> replied.
+</p><!-- l. 144 --><p class='indent'>  The facts about the two notions of validity on which this debate turns are elementary and largely
+known. Our first aim is to state them uniformly for an arbitrary class of models, and to sharpen them
+in two respects. First, the failure of necessitation for the actuality biconditional admits an exact
+characterization: <span class='mathjax-inline'>\(\Box (\varphi \leftrightarrow \Act \varphi )\)</span> holds at a world precisely when <span class='mathjax-inline'>\(\varphi \)</span> is constant on the worlds accessible from it
+(Theorem <a href='#x1-3006r3'>3.3<!-- tex4ht:ref: thm:characterization  --></a>). Second, prefixing <span class='mathjax-inline'>\(\Act \)</span> converts real-world validity into general validity, so that the
+necessary truth in the vicinity is <span class='mathjax-inline'>\(\Act (\varphi \leftrightarrow \Act \varphi )\)</span> rather than <span class='mathjax-inline'>\(\varphi \leftrightarrow \Act \varphi \)</span> (Corollary <a href='#x1-3017r7'>3.7<!-- tex4ht:ref: cor:actually-necessary  --></a>). Moreover, S5 models and universal
+models have the same real-world valid formulas, but not the same generally valid ones
+(Theorem <a href='#x1-4002r9'>3.9<!-- tex4ht:ref: thm:s5-universal  --></a>). The results extend to first-order modal logic with variable domains, where the
+domains themselves give rise to contingent logical truths, such as “everything actually exists”
+(Section <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a>).
+</p><!-- l. 163 --><p class='indent'>  Our second aim is to show that the phenomenon arises within a substantive metaphysical theory,
+and not merely in arbitrary Kripke models. We consider an axiomatic theory of situations and worlds
+in the tradition of Zalta’s theory of abstract objects <span class='cite'>[<a href='#Xzalta1983'>14</a>, <a href='#Xzalta1993'>17</a>]</span>. As in Zalta’s theory, situations are
+abstract objects that encode only propositional properties, and the actual world is obtained by
+comprehension (Proposition <a href='#x1-9001r1'>5.1<!-- tex4ht:ref: prop:situations  --></a>). The actuality operator is definable without further axioms
+(Section <a href='#actuality-in-a-theory-of-situations-and-worlds'>5<!-- tex4ht:ref: sec:theory  --></a>). Read as a model of the logic of actuality, the theory validates every real-world valid
+formula at its actual world (Theorem <a href='#x1-13002r7'>5.7<!-- tex4ht:ref: thm:agreement  --></a>), and it has a non-degenerate model in which the actuality
+biconditional for a contingent proposition is true but not necessary (Section <a href='#a-model-of-the-theory'>6<!-- tex4ht:ref: sec:model  --></a>). The quantifiers of
+the theory range over a single domain, but concreteness is relative to an index, so the
+concrete objects at an index form a domain that may vary. Actualist quantification over
+them is definable, the theory is a model of quantified modal logic with these domains
+(Theorem <a href='#x1-14006r10'>5.10<!-- tex4ht:ref: thm:q-agreement  --></a>), and in the model of the theory “everything concrete is actually concrete” is true but
+not necessary (Corollary <a href='#x1-15012r4'>6.4<!-- tex4ht:ref: cor:q-contingent-truth  --></a>). The theory distinguishes truth in a situation, which is
+partial, from truth at an index, which is classical. This distinction cannot be dropped: if
+truth in a situation is required to be classical, the theory admits at most one situation
+(Proposition <a href='#x1-11001r3'>5.3<!-- tex4ht:ref: prop:collapse  --></a>).
+</p><!-- l. 189 --><p class='indent'>  Section <a href='#the-logic-of-actuality'>2<!-- tex4ht:ref: sec:logic  --></a> introduces the logic of actuality and the two notions of validity, Section <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> establishes the
+results on validity and necessitation, and Section <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a> extends them to quantified modal logic. Section <a href='#actuality-in-a-theory-of-situations-and-worlds'>5<!-- tex4ht:ref: sec:theory  --></a>
+presents the theory of situations and worlds and the actuality operator within it, and Section <a href='#a-model-of-the-theory'>6<!-- tex4ht:ref: sec:model  --></a>
+constructs a model of the theory. Section <a href='#related-work'>7<!-- tex4ht:ref: sec:related  --></a> discusses related work. Appendix <a href='#mechanical-verification'>A<!-- tex4ht:ref: app:mech  --></a> describes the
+mechanical verification of the results.
+  
+</p>
+  <h3 class='sectionHead' id='the-logic-of-actuality'><span class='titlemark'>2. </span>   <a id='x1-20002'></a>The logic of actuality</h3>
+  <div class='newtheorem'>
+<!-- l. 202 --><p class='noindent'><span class='head'>
+                                                                                     
+                                                                                     
+<a id='x1-2001r1'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 2.1.</span>  </span>Let <span class='mathjax-inline'>\(\Phi \)</span> be a set of propositional atoms. The language <span class='mathjax-inline'>\(\Lang (\Phi )\)</span> is given by the grammar
+</p><div class='mathjax-block'>\[ \varphi \Coloneqq a \mid \bot \mid \neg \varphi \mid \varphi \wedge \varphi \mid \varphi \to \varphi \mid \Box \varphi \mid \Act \varphi \qquad (a \in \Phi ). \]</div> We write <span class='mathjax-inline'>\(\varphi \leftrightarrow \psi \)</span> for <span class='mathjax-inline'>\((\varphi \to \psi ) \wedge (\psi \to \varphi )\)</span> and <span class='mathjax-inline'>\(\Diamond \varphi \)</span> for <span class='mathjax-inline'>\(\neg \Box \neg \varphi \)</span>.
+  </div>
+<!-- l. 214 --><p class='indent'>
+</p>
+  <div class='newtheorem'>
+<!-- l. 216 --><p class='noindent'><span class='head'>
+<a id='x1-2002r2'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 2.2.</span>  </span>A <span class='ec-lmri-10x-x-109'>model </span>is a tuple <span class='mathjax-inline'>\(\Mod = \langle W, R, \at , V\rangle \)</span>, where <span class='mathjax-inline'>\(W\)</span> is a nonempty set of worlds, <span class='mathjax-inline'>\(R \subseteq W \times W\)</span> is an accessibility relation, <span class='mathjax-inline'>\(\at \in W\)</span>
+is the <span class='ec-lmri-10x-x-109'>actual world</span>, and <span class='mathjax-inline'>\(V\colon \Phi \to \mathcal {P}(W)\)</span> is a valuation. Truth at a world is defined by </p><div class='mathjax-env mathjax-align*'>\begin{align*} \Mod , w &amp;\models a &amp;&amp;\text {iff}\quad w \in V(a),\\ \Mod , w &amp;\not \models \bot ,\\ \Mod , w &amp;\models \neg \varphi &amp;&amp;\text {iff}\quad \Mod , w \not \models \varphi ,\\ \Mod , w &amp;\models \varphi \wedge \psi &amp;&amp;\text {iff}\quad \Mod , w \models \varphi \text { and } \Mod , w \models \psi ,\\ \Mod , w &amp;\models \varphi \to \psi &amp;&amp;\text {iff}\quad \Mod , w \not \models \varphi \text { or } \Mod , w \models \psi ,\\ \Mod , w &amp;\models \Box \varphi &amp;&amp;\text {iff}\quad \Mod , v \models \varphi \text { for all } v \text { with } wRv,\\ \Mod , w &amp;\models \Act \varphi &amp;&amp;\text {iff}\quad \Mod , \at \models \varphi . \end{align*}</div>
+  </div>
+<!-- l. 234 --><p class='indent'>
+</p><!-- l. 236 --><p class='noindent'>The truth condition of <span class='mathjax-inline'>\(\Act \varphi \)</span> does not depend on the world of evaluation.
+</p>
+  <div class='newtheorem'>
+<!-- l. 239 --><p class='noindent'><span class='head'>
+<a id='x1-2003r3'></a>
+<span class='ec-lmbx-10x-x-109'>Lemma 2.3 </span>(rigidity)<span class='ec-lmbx-10x-x-109'>.</span>  </span> <span class='ec-lmri-10x-x-109'>For every model </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>, formula </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>and worlds </span><span class='mathjax-inline'>\(w, w'\) </span><span class='ec-lmri-10x-x-109'>of </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>,</span> </p><div class='mathjax-block'>\[ \Mod , w \models \Act \varphi \iff \Mod , w' \models \Act \varphi \iff \Mod , \at \models \varphi . \]</div>
+  </div>
+<!-- l. 247 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 250 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>Immediate from the truth clause for <span class='mathjax-inline'>\(\Act \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  <div class='newtheorem'>
+<!-- l. 253 --><p class='noindent'><span class='head'>
+<a id='x1-2004r4'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 2.4.</span>  </span>A <span class='ec-lmri-10x-x-109'>class of models </span>is any collection <span class='mathjax-inline'>\(\Kl \)</span> of models. We write <span class='mathjax-inline'>\(\Kl _{\mathrm {all}}\)</span> for the class of all models, <span class='mathjax-inline'>\(\Kl _{\mathrm {S5}}\)</span>
+for the class of models in which <span class='mathjax-inline'>\(R\)</span> is an equivalence relation, and <span class='mathjax-inline'>\(\Kl _{\mathrm {u}}\)</span> for the class of models in which <span class='mathjax-inline'>\(R = W \times W\)</span>. A
+formula <span class='mathjax-inline'>\(\varphi \)</span> is
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    (i) </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>real-world valid </span>in <span class='mathjax-inline'>\(\Kl \)</span>, written <span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span>, if <span class='mathjax-inline'>\(\Mod , \at \models \varphi \)</span> for every <span class='mathjax-inline'>\(\Mod \in \Kl \)</span>;
+                                                                                     
+                                                                                     
+         </dd><dt class='enumerate-enumitem'>
+   (ii) </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>generally valid </span>in <span class='mathjax-inline'>\(\Kl \)</span>, written <span class='mathjax-inline'>\(\Gv {\Kl } \varphi \)</span>, if <span class='mathjax-inline'>\(\Mod , w \models \varphi \)</span> for every <span class='mathjax-inline'>\(\Mod \in \Kl \)</span> and every world <span class='mathjax-inline'>\(w\)</span> of <span class='mathjax-inline'>\(\Mod \)</span>.</dd></dl>
+  </div>
+<!-- l. 266 --><p class='indent'>
+</p>
+  <div class='newtheorem'>
+<!-- l. 268 --><p class='noindent'><span class='head'>
+<a id='x1-2007r5'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 2.5.</span>  </span>Let <span class='mathjax-inline'>\(\Two = \langle \{0,1\}, \{0,1\}^2, 1, V_2\rangle \)</span>, where <span class='mathjax-inline'>\(V_2(a) = \{1\}\)</span> for every <span class='mathjax-inline'>\(a \in \Phi \)</span>. Thus <span class='mathjax-inline'>\(\Two \)</span> has two mutually accessible worlds, the actual
+world <span class='mathjax-inline'>\(1\)</span> and the world <span class='mathjax-inline'>\(0\)</span>, and every atom is true at the actual world only. Clearly <span class='mathjax-inline'>\(\Two \in \Kl _{\mathrm {u}} \subseteq \Kl _{\mathrm {S5}} \subseteq \Kl _{\mathrm {all}}\)</span>; see Figure <a href='#the-model-m-every-world-accesses-every-world-and-the-actual-world-is-marked-by-a-double-circle-since-aa-takes-its-value-from-the-biconditional-a-aa-holds-at-but-fails-at-so-a-aa-fails-at-'>1<!-- tex4ht:ref: fig:two  --></a>.
+</p>
+  </div>
+<!-- l. 275 --><p class='indent'>
+</p>
+  <figure class='figure' id='x1-20081'><span id='the-model-m-every-world-accesses-every-world-and-the-actual-world-is-marked-by-a-double-circle-since-aa-takes-its-value-from-the-biconditional-a-aa-holds-at-but-fails-at-so-a-aa-fails-at-'></span> 
+
+                                                                                     
+                                                                                     
+
+                                                                                     
+                                                                                     
+<!-- l. 279 --><p class='noindent'><img alt='[Picture]' src='main0x.svg' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 1: </span><span class='content'>The model <span class='mathjax-inline'>\(\Two \)</span>. Every world accesses every world, and the actual world <span class='mathjax-inline'>\(1\)</span> is marked by
+a double circle. Since <span class='mathjax-inline'>\(\Act a\)</span> takes its value from <span class='mathjax-inline'>\(1\)</span>, the biconditional <span class='mathjax-inline'>\(a \leftrightarrow \Act a\)</span> holds at <span class='mathjax-inline'>\(1\)</span> but fails at <span class='mathjax-inline'>\(0\)</span>, so <span class='mathjax-inline'>\(\Box (a \leftrightarrow \Act a)\)</span> fails
+at <span class='mathjax-inline'>\(1\)</span>.</span></figcaption><!-- tex4ht:label?: x1-20081  -->
+                                                                                     
+                                                                                     
+  </figure>
+  
+  <h3 class='sectionHead' id='validity-necessitation-and-the-actuality-biconditional'><span class='titlemark'>3. </span>   <a id='x1-30003'></a>Validity, necessitation and the actuality biconditional</h3>
+<!-- l. 306 --><p class='noindent'>Throughout this section, <span class='mathjax-inline'>\(\Kl \)</span> is an arbitrary class of models.
+</p>
+  <div class='newtheorem'>
+<!-- l. 308 --><p class='noindent'><span class='head'>
+<a id='x1-3001r1'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 3.1.</span>  </span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\Gv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \to \psi \) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\RWv {\Kl } \psi \)</span><span class='ec-lmri-10x-x-109'>. The same holds for general validity.</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\Gv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Gv {\Kl } \Box \varphi \)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 317 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 320 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) The actual world of a model is one of its worlds. (ii) Modus ponens preserves truth
+at each world, in particular at the actual world. (iii) If <span class='mathjax-inline'>\(\varphi \)</span> is true at every world of every model
+in <span class='mathjax-inline'>\(\Kl \)</span>, then for each such model and each world <span class='mathjax-inline'>\(w\)</span>, <span class='mathjax-inline'>\(\varphi \)</span> is true at every <span class='mathjax-inline'>\(v\)</span> with <span class='mathjax-inline'>\(wRv\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  <div class='newtheorem'>
+<!-- l. 327 --><p class='noindent'><span class='head'>
+<a id='x1-3005r2'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 3.2.</span>  </span> <span class='ec-lmri-10x-x-109'>For every formula </span><span class='mathjax-inline'>\(\varphi \)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \leftrightarrow \Act \varphi \)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 331 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 334 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>Let <span class='mathjax-inline'>\(\Mod \in \Kl \)</span>. By Lemma <a href='#x1-2003r3'>2.3<!-- tex4ht:ref: lem:rigid  --></a>, <span class='mathjax-inline'>\(\Mod , \at \models \Act \varphi \)</span> if and only if <span class='mathjax-inline'>\(\Mod , \at \models \varphi \)</span>, so the biconditional is true at <span class='mathjax-inline'>\(\at \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+                                                                                     
+                                                                                     
+</p>
+  </div>
+<!-- l. 339 --><p class='indent'>  The necessitation of the actuality biconditional is governed by the following characterization.
+</p>
+  <div class='newtheorem'>
+<!-- l. 342 --><p class='noindent'><span class='head'>
+<a id='x1-3006r3'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 3.3.</span>  </span> <span class='ec-lmri-10x-x-109'>For every model </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>, formula </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>and world </span><span class='mathjax-inline'>\(w\) </span><span class='ec-lmri-10x-x-109'>of </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>,</span> </p><div class='mathjax-block'>\[ \Mod , w \models \Box (\varphi \leftrightarrow \Act \varphi ) \iff \text {for every } v \text { with } wRv,\quad \Mod , v \models \varphi \iff \Mod , \at \models \varphi . \]</div>
+  </div>
+<!-- l. 351 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 354 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By the truth clauses for <span class='mathjax-inline'>\(\Box \)</span> and <span class='mathjax-inline'>\(\leftrightarrow \)</span>, the left-hand side holds if and only if, for every <span class='mathjax-inline'>\(v\)</span> with <span class='mathjax-inline'>\(wRv\)</span>, <span class='mathjax-inline'>\(\Mod , v \models \varphi \)</span>
+iff <span class='mathjax-inline'>\(\Mod , v \models \Act \varphi \)</span>. By Lemma <a href='#x1-2003r3'>2.3<!-- tex4ht:ref: lem:rigid  --></a>, the latter is equivalent to <span class='mathjax-inline'>\(\Mod , \at \models \varphi \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  <div class='newtheorem'>
+<!-- l. 361 --><p class='noindent'><span class='head'>
+<a id='x1-3007r4'></a>
+<span class='ec-lmbx-10x-x-109'>Corollary 3.4.</span>  </span> <span class='ec-lmri-10x-x-109'>Let </span><span class='mathjax-inline'>\(\Mod \in \Kl _{\mathrm {u}}\)</span><span class='ec-lmri-10x-x-109'>. For every world </span><span class='mathjax-inline'>\(w\) </span><span class='ec-lmri-10x-x-109'>of </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Mod , w \models \Box (\varphi \leftrightarrow \Act \varphi )\) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>is true at every world of </span><span class='mathjax-inline'>\(\Mod \) </span><span class='ec-lmri-10x-x-109'>or false
+at every world of </span><span class='mathjax-inline'>\(\Mod \)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 367 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 370 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>Suppose <span class='mathjax-inline'>\(\Mod , w \models \Box (\varphi \leftrightarrow \Act \varphi )\)</span>. Since <span class='mathjax-inline'>\(R\)</span> is universal, Theorem <a href='#x1-3006r3'>3.3<!-- tex4ht:ref: thm:characterization  --></a> gives that the truth value of <span class='mathjax-inline'>\(\varphi \)</span> at every world
+equals its truth value at <span class='mathjax-inline'>\(\at \)</span>. Conversely, if <span class='mathjax-inline'>\(\varphi \)</span> has the same truth value at every world, then in
+particular its value at each <span class='mathjax-inline'>\(v\)</span> agrees with its value at <span class='mathjax-inline'>\(\at \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 378 --><p class='indent'>  In universal models, therefore, the necessitation of the actuality biconditional fails exactly when <span class='mathjax-inline'>\(\varphi \)</span> is
+contingent. A single contingent atom suffices to separate the two notions of validity.
+</p>
+                                                                                     
+                                                                                     
+  <div class='newtheorem'>
+<!-- l. 382 --><p class='noindent'><span class='head'>
+<a id='x1-3008r5'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 3.5.</span>  </span> <span class='ec-lmri-10x-x-109'>Suppose that </span><span class='mathjax-inline'>\(\Two \in \Kl \)</span><span class='ec-lmri-10x-x-109'>, and let </span><span class='mathjax-inline'>\(a \in \Phi \)</span><span class='ec-lmri-10x-x-109'>. Then:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\nGv {\Kl } a \leftrightarrow \Act a\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\nRWv {\Kl } \Box (a \leftrightarrow \Act a)\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>real-world validity in </span><span class='mathjax-inline'>\(\Kl \) </span><span class='ec-lmri-10x-x-109'>is not closed under necessitation;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(iv)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>real-world validity in </span><span class='mathjax-inline'>\(\Kl \) </span><span class='ec-lmri-10x-x-109'>properly extends general validity in </span><span class='mathjax-inline'>\(\Kl \)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+<!-- l. 392 --><p class='noindent'><span class='ec-lmri-10x-x-109'>In particular, </span>(i)–(iv) <span class='ec-lmri-10x-x-109'>hold for </span><span class='mathjax-inline'>\(\Kl _{\mathrm {all}}\)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Kl _{\mathrm {S5}}\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Kl _{\mathrm {u}}\)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 394 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 397 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>In <span class='mathjax-inline'>\(\Two \)</span> we have <span class='mathjax-inline'>\(\Two , 0 \not \models a\)</span>, while <span class='mathjax-inline'>\(\Two , 0 \models \Act a\)</span> by Lemma <a href='#x1-2003r3'>2.3<!-- tex4ht:ref: lem:rigid  --></a>, since <span class='mathjax-inline'>\(\Two , 1 \models a\)</span>. Hence <span class='mathjax-inline'>\(a \leftrightarrow \Act a\)</span> fails at <span class='mathjax-inline'>\(0\)</span>, which gives (i). Since <span class='mathjax-inline'>\(1 R 0\)</span>, the
+formula <span class='mathjax-inline'>\(\Box (a \leftrightarrow \Act a)\)</span> fails at the actual world <span class='mathjax-inline'>\(1\)</span>, which gives (ii). By Theorem <a href='#x1-3005r2'>3.2<!-- tex4ht:ref: thm:rw  --></a>, <span class='mathjax-inline'>\(a \leftrightarrow \Act a\)</span> is real-world valid in <span class='mathjax-inline'>\(\Kl \)</span>;
+hence (ii) yields (iii), and (i) together with Proposition <a href='#x1-3001r1'>3.1<!-- tex4ht:ref: prop:closure  --></a>(i) yields (iv). <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 407 --><p class='indent'>  By Proposition <a href='#x1-3001r1'>3.1<!-- tex4ht:ref: prop:closure  --></a>(iii), the failure of necessitation is specific to real-world validity. If logical truth
+is identified with real-world validity, then <span class='mathjax-inline'>\(a \leftrightarrow \Act a\)</span> is a logical truth that is not necessary. If it is identified
+with general validity, then <span class='mathjax-inline'>\(a \leftrightarrow \Act a\)</span> is not a logical truth.
+</p><!-- l. 413 --><p class='indent'>  The actuality operator interacts differently with the two notions.
+</p>
+  <div class='newtheorem'>
+<!-- l. 415 --><p class='noindent'><span class='head'>
+<a id='x1-3013r6'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 3.6.</span>  </span> <span class='ec-lmri-10x-x-109'>For every formula </span><span class='mathjax-inline'>\(\varphi \)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\RWv {\Kl } \Act \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Gv {\Kl } \Act \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Gv {\Kl _{\mathrm {all}}} \Act \varphi \to \Box \Act \varphi \)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+                                                                                     
+                                                                                     
+  </div>
+<!-- l. 423 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 426 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By Lemma <a href='#x1-2003r3'>2.3<!-- tex4ht:ref: lem:rigid  --></a>, the truth value of <span class='mathjax-inline'>\(\Act \varphi \)</span> at any world of <span class='mathjax-inline'>\(\Mod \)</span> is the truth value of <span class='mathjax-inline'>\(\varphi \)</span> at <span class='mathjax-inline'>\(\at \)</span>; this gives
+(i) and (ii). For (iii), if <span class='mathjax-inline'>\(\Act \varphi \)</span> is true at <span class='mathjax-inline'>\(w\)</span>, then <span class='mathjax-inline'>\(\varphi \)</span> is true at <span class='mathjax-inline'>\(\at \)</span>, so <span class='mathjax-inline'>\(\Act \varphi \)</span> is true at every world, and in particular
+at every <span class='mathjax-inline'>\(v\)</span> with <span class='mathjax-inline'>\(wRv\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  <div class='newtheorem'>
+<!-- l. 433 --><p class='noindent'><span class='head'>
+<a id='x1-3017r7'></a>
+<span class='ec-lmbx-10x-x-109'>Corollary 3.7.</span>  </span> <span class='ec-lmri-10x-x-109'>For every formula </span><span class='mathjax-inline'>\(\varphi \)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Gv {\Kl } \Act (\varphi \leftrightarrow \Act \varphi )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Gv {\Kl } \Box \Act (\varphi \leftrightarrow \Act \varphi )\)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 438 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 441 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>The first claim follows from Theorem <a href='#x1-3005r2'>3.2<!-- tex4ht:ref: thm:rw  --></a> and Proposition <a href='#x1-3013r6'>3.6<!-- tex4ht:ref: prop:inert  --></a>(ii), and the second from
+the first by Proposition <a href='#x1-3001r1'>3.1<!-- tex4ht:ref: prop:closure  --></a>(iii). <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 446 --><p class='indent'>  Corollary <a href='#x1-3017r7'>3.7<!-- tex4ht:ref: cor:actually-necessary  --></a> identifies the necessary truth associated with the actuality biconditional. It is not
+necessary that <span class='mathjax-inline'>\(\varphi \)</span> holds if and only if <span class='mathjax-inline'>\(\varphi \)</span> actually holds; it is necessary, and generally valid, that this
+biconditional actually holds.
+  
+</p>
+<!-- l. 451 --><p class='noindent'><span class='subsectionHead' id='s-models-and-universal-models'><span class='titlemark'>3.1. </span>   <a id='x1-40003.1'></a><span class='ec-lmbx-10x-x-109'>S5 models and universal models.</span></span>
+  The schemas T, <span class='mathjax-inline'>\(\Box \varphi \to \varphi \)</span>, and 5, <span class='mathjax-inline'>\(\Diamond \varphi \to \Box \Diamond \varphi \)</span>, are valid on a frame <span class='mathjax-inline'>\(\langle W, R\rangle \)</span> exactly when <span class='mathjax-inline'>\(R\)</span> is reflexive and euclidean, that is, an
+equivalence relation <span class='cite'>[<a href='#Xblackburn2001'>3</a>]</span>. They do not force <span class='mathjax-inline'>\(R\)</span> to be universal. But a world sees only its own equivalence
+class, on which <span class='mathjax-inline'>\(R\)</span> is universal, so in the language without <span class='mathjax-inline'>\(\Act \)</span> the classes <span class='mathjax-inline'>\(\Kl _{\mathrm {S5}}\)</span> and <span class='mathjax-inline'>\(\Kl _{\mathrm {u}}\)</span> have the same generally
+valid formulas. The theory of Section <a href='#actuality-in-a-theory-of-situations-and-worlds'>5<!-- tex4ht:ref: sec:theory  --></a> takes accessibility to be universal. We show that
+for real-world validity this costs nothing in the presence of <span class='mathjax-inline'>\(\Act \)</span>, while for general validity it
+does.
+</p><!-- l. 466 --><p class='indent'>  A formula is <span class='ec-lmri-10x-x-109'>actuality-free </span>if <span class='mathjax-inline'>\(\Act \)</span> does not occur in it. For <span class='mathjax-inline'>\(\Mod = \langle W, R, \at , V\rangle \in \Kl _{\mathrm {S5}}\)</span> and a world <span class='mathjax-inline'>\(w\)</span>, let <span class='mathjax-inline'>\([w] = \{v \in W : wRv\}\)</span>, and for <span class='mathjax-inline'>\(a \in [w]\)</span> let </p><div class='mathjax-block'>\[ \Mod _{w,a} = \langle [w],\ [w] \times [w],\ a,\ V_{w}\rangle , \qquad V_{w}(b) = V(b) \cap [w] . \]</div><p> Thus
+<span class='mathjax-inline'>\(\Mod _{w,a} \in \Kl _{\mathrm {u}}\)</span>.
+                                                                                     
+                                                                                     
+  </p><div class='newtheorem'>
+<!-- l. 475 --><p class='noindent'><span class='head'>
+<a id='x1-4001r8'></a>
+<span class='ec-lmbx-10x-x-109'>Lemma 3.8.</span>  </span> <span class='ec-lmri-10x-x-109'>Let </span><span class='mathjax-inline'>\(\Mod \in \Kl _{\mathrm {S5}}\)</span><span class='ec-lmri-10x-x-109'>, let </span><span class='mathjax-inline'>\(w\) </span><span class='ec-lmri-10x-x-109'>be a world of </span><span class='mathjax-inline'>\(\Mod \) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(a \in [w]\)</span><span class='ec-lmri-10x-x-109'>, and suppose that </span><span class='mathjax-inline'>\(a = \at \) </span><span class='ec-lmri-10x-x-109'>or that </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>is actuality-free. Then
+for every </span><span class='mathjax-inline'>\(u \in [w]\)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Mod , u \models \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\Mod _{w,a}, u \models \varphi \)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 482 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 485 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By induction on <span class='mathjax-inline'>\(\varphi \)</span>. The atomic and Boolean cases are immediate. For <span class='mathjax-inline'>\(\Box \varphi \)</span>: since <span class='mathjax-inline'>\(R\)</span> is an
+equivalence relation and <span class='mathjax-inline'>\(u \in [w]\)</span>, we have <span class='mathjax-inline'>\(uRv\)</span> if and only if <span class='mathjax-inline'>\(v \in [w]\)</span>, so both sides quantify over <span class='mathjax-inline'>\([w]\)</span>. For <span class='mathjax-inline'>\(\Act \varphi \)</span>, <span class='mathjax-inline'>\(\varphi \)</span> is not
+actuality-free, so <span class='mathjax-inline'>\(a = \at \)</span>, and both sides reduce to the induction hypothesis at <span class='mathjax-inline'>\(\at \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 492 --><p class='indent'>  Let <span class='mathjax-inline'>\(\Mod _{\mathrm {c}} = \langle \{0,1\}, \{(0,0),(1,1)\}, 1, V_2\rangle \)</span>, which is <span class='mathjax-inline'>\(\Two \)</span> with each world accessing only itself. Then <span class='mathjax-inline'>\(\Mod _{\mathrm {c}} \in \Kl _{\mathrm {S5}}\)</span>, but <span class='mathjax-inline'>\(\Mod _{\mathrm {c}} \notin \Kl _{\mathrm {u}}\)</span>.
+</p>
+  <div class='newtheorem'>
+<!-- l. 497 --><p class='noindent'><span class='head'>
+<a id='x1-4002r9'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 3.9.</span>  </span> <span class='ec-lmri-10x-x-109'>For every formula </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>and every </span><span class='mathjax-inline'>\(a \in \Phi \)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\RWv {\Kl _{\mathrm {S5}}} \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\RWv {\Kl _{\mathrm {u}}} \varphi \)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>if </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>is actuality-free, then </span><span class='mathjax-inline'>\(\Gv {\Kl _{\mathrm {S5}}} \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\Gv {\Kl _{\mathrm {u}}} \varphi \)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Gv {\Kl _{\mathrm {u}}} \Act a \to \Diamond a\)</span><span class='ec-lmri-10x-x-109'>, but </span><span class='mathjax-inline'>\(\nGv {\Kl _{\mathrm {S5}}} \Act a \to \Diamond a\)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 509 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 512 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>In (i) and (ii), one direction holds because <span class='mathjax-inline'>\(\Kl _{\mathrm {u}} \subseteq \Kl _{\mathrm {S5}}\)</span>. For the other, let <span class='mathjax-inline'>\(\Mod \in \Kl _{\mathrm {S5}}\)</span>. For (i), <span class='mathjax-inline'>\(\Mod , \at \models \varphi \)</span> if and only if <span class='mathjax-inline'>\(\Mod _{\at ,\at }, \at \models \varphi \)</span>
+by Lemma <a href='#x1-4001r8'>3.8<!-- tex4ht:ref: lem:cell  --></a>, and <span class='mathjax-inline'>\(\Mod _{\at ,\at } \in \Kl _{\mathrm {u}}\)</span>. For (ii), the same holds with any world <span class='mathjax-inline'>\(w\)</span> and <span class='mathjax-inline'>\(\Mod _{w,w}\)</span> in place of <span class='mathjax-inline'>\(\at \)</span> and <span class='mathjax-inline'>\(\Mod _{\at ,\at }\)</span>. For (iii),
+let <span class='mathjax-inline'>\(\Mod \in \Kl _{\mathrm {u}}\)</span> and let <span class='mathjax-inline'>\(w\)</span> be a world with <span class='mathjax-inline'>\(\Mod , w \models \Act a\)</span>. Then <span class='mathjax-inline'>\(\Mod , \at \models a\)</span>, and <span class='mathjax-inline'>\(w R \at \)</span>, so <span class='mathjax-inline'>\(\Mod , w \models \Diamond a\)</span>. In <span class='mathjax-inline'>\(\Mod _{\mathrm {c}}\)</span>, on the other hand, <span class='mathjax-inline'>\(\Mod _{\mathrm {c}}, 0 \models \Act a\)</span> since <span class='mathjax-inline'>\(1 \in V_2(a)\)</span>, while <span class='mathjax-inline'>\(0\)</span> accesses
+only itself and <span class='mathjax-inline'>\(0 \notin V_2(a)\)</span>, so <span class='mathjax-inline'>\(\Mod _{\mathrm {c}}, 0 \not \models \Diamond a\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+                                                                                     
+                                                                                     
+</p>
+  </div>
+<!-- l. 527 --><p class='indent'>  By (i), the choice between S5 models and universal models does not affect real-world validity, the
+notion on which Zalta’s thesis turns. By (iii), general validity is sensitive to the choice once <span class='mathjax-inline'>\(\Act \)</span> is
+present: at a world outside the equivalence class of the actual world, <span class='mathjax-inline'>\(\Act \)</span> refers to a world that is not
+accessible.
+  
+</p>
+  <h3 class='sectionHead' id='quantified-modal-logic'><span class='titlemark'>4. </span>   <a id='x1-50004'></a>Quantified modal logic</h3>
+<!-- l. 536 --><p class='noindent'>The results of Section <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> extend to first-order modal logic with variable domains. The extension
+brings contingent logical truths of a new kind, which depend on the domains of a model rather than
+on contingent atomic facts.
+</p>
+  <div class='newtheorem'>
+<!-- l. 541 --><p class='noindent'><span class='head'>
+<a id='x1-5001r1'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 4.1.</span>  </span>Let <span class='mathjax-inline'>\(\Pi \)</span> be a set of predicate symbols and let <span class='mathjax-inline'>\(x, y, z, \ldots \)</span> range over a countable set of
+variables. The language <span class='mathjax-inline'>\(\Lang ^\forall (\Pi )\)</span> is given by the grammar </p><div class='mathjax-block'>\[ \varphi \Coloneqq P(y_1, \ldots , y_n) \mid y = z \mid \bot \mid \neg \varphi \mid \varphi \wedge \varphi \mid \varphi \to \varphi \mid \forall y\,\varphi \mid \Box \varphi \mid \Act \varphi \qquad (P \in \Pi ). \]</div> We write <span class='mathjax-inline'>\(E!y\)</span> for <span class='mathjax-inline'>\(\neg \forall z\,\neg (z = y)\)</span>, where <span class='mathjax-inline'>\(z\)</span> is a variable distinct
+from <span class='mathjax-inline'>\(y\)</span>.
+  </div>
+<!-- l. 553 --><p class='indent'>
+</p>
+  <div class='newtheorem'>
+<!-- l. 555 --><p class='noindent'><span class='head'>
+<a id='x1-5002r2'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 4.2.</span>  </span>A <span class='ec-lmri-10x-x-109'>quantified model </span>is a tuple <span class='mathjax-inline'>\(\Mod = \langle W, R, \at , D, d, I\rangle \)</span>, where <span class='mathjax-inline'>\(W\)</span>, <span class='mathjax-inline'>\(R\)</span> and <span class='mathjax-inline'>\(\at \)</span> are as in Section <a href='#the-logic-of-actuality'>2<!-- tex4ht:ref: sec:logic  --></a>, <span class='mathjax-inline'>\(D\)</span> is a set of objects, <span class='mathjax-inline'>\(d\colon W \to \mathcal {P}(D)\)</span>
+assigns to each world its domain, and <span class='mathjax-inline'>\(I\)</span> assigns to each predicate symbol <span class='mathjax-inline'>\(P\)</span> and world <span class='mathjax-inline'>\(w\)</span> a set <span class='mathjax-inline'>\(I(P,w)\)</span> of finite
+sequences of objects. An <span class='ec-lmri-10x-x-109'>assignment </span>is a map <span class='mathjax-inline'>\(g\)</span> from variables to <span class='mathjax-inline'>\(D\)</span>, and <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> is the assignment that
+differs from <span class='mathjax-inline'>\(g\)</span> at most in sending <span class='mathjax-inline'>\(y\)</span> to <span class='mathjax-inline'>\(a\)</span>. Truth at a world under an assignment is defined by
+</p><div class='mathjax-env mathjax-align*'>\begin{align*} \Mod , w, g &amp;\models P(y_1, \ldots , y_n) &amp;&amp;\text {iff}\quad (g(y_1), \ldots , g(y_n)) \in I(P,w),\\ \Mod , w, g &amp;\models y = z &amp;&amp;\text {iff}\quad g(y) = g(z),\\ \Mod , w, g &amp;\models \forall y\,\varphi &amp;&amp;\text {iff}\quad \Mod , w, g[y \mapsto a] \models \varphi \text { for all } a \in d(w),\\ \Mod , w, g &amp;\models \Box \varphi &amp;&amp;\text {iff}\quad \Mod , v, g \models \varphi \text { for all } v \text { with } wRv,\\ \Mod , w, g &amp;\models \Act \varphi &amp;&amp;\text {iff}\quad \Mod , \at , g \models \varphi , \end{align*}</div>
+<!-- l. 576 --><p class='indent'>  with the Boolean clauses as before.
+</p>
+  </div>
+<!-- l. 577 --><p class='indent'>
+</p><!-- l. 579 --><p class='indent'>  The quantifier ranges over the objects that exist at the world of evaluation, while a free variable
+may denote an object that does not exist there. Accordingly, <span class='mathjax-inline'>\(\Mod , w, g \models E!y\)</span> if and only if <span class='mathjax-inline'>\(g(y) \in d(w)\)</span>. A formula is <span class='ec-lmri-10x-x-109'>real-world
+valid </span>in a class <span class='mathjax-inline'>\(\Kl \)</span> of quantified models if it is true at the actual world of every model in <span class='mathjax-inline'>\(\Kl \)</span>
+under every assignment, and <span class='ec-lmri-10x-x-109'>generally valid </span>in <span class='mathjax-inline'>\(\Kl \)</span> if it is true at every world of every model
+in <span class='mathjax-inline'>\(\Kl \)</span> under every assignment. We write <span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {all}}\)</span> for the class of all quantified models, <span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {u}}\)</span> for those
+with universal accessibility, and <span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {c}}\)</span> for those with constant domains, in which <span class='mathjax-inline'>\(d(w) = d(v)\)</span> for all worlds
+<span class='mathjax-inline'>\(w, v\)</span>.
+                                                                                     
+                                                                                     
+</p>
+  <div class='newtheorem'>
+<!-- l. 591 --><p class='noindent'><span class='head'>
+<a id='x1-5003r3'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 4.3.</span>  </span>  <span class='ec-lmri-10x-x-109'>Let  </span><span class='mathjax-inline'>\(\Kl \)  </span><span class='ec-lmri-10x-x-109'>be  a  class  of  quantified  models.  Proposition </span><a href='#x1-3001r1'><span class='ec-lmri-10x-x-109'>3.1</span><!-- tex4ht:ref: prop:closure  --></a><span class='ec-lmri-10x-x-109'>,  Theorems </span><a href='#x1-3005r2'><span class='ec-lmri-10x-x-109'>3.2</span><!-- tex4ht:ref: thm:rw  --></a>
+<span class='ec-lmri-10x-x-109'>and </span><a href='#x1-3006r3'><span class='ec-lmri-10x-x-109'>3.3</span><!-- tex4ht:ref: thm:characterization  --></a><span class='ec-lmri-10x-x-109'>, and Proposition </span><a href='#x1-3013r6'><span class='ec-lmri-10x-x-109'>3.6</span><!-- tex4ht:ref: prop:inert  --></a>(i)–(ii)  <span class='ec-lmri-10x-x-109'>hold for </span><span class='mathjax-inline'>\(\Lang ^\forall (\Pi )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Kl \)</span><span class='ec-lmri-10x-x-109'>, with truth at a world taken under an
+arbitrary assignment </span><span class='mathjax-inline'>\(g\)</span><span class='ec-lmri-10x-x-109'>. Moreover, if </span><span class='mathjax-inline'>\(\RWv {\Kl } \varphi \)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\RWv {\Kl } \forall y\,\varphi \)</span><span class='ec-lmri-10x-x-109'>, and likewise for general validity.</span>
+</p>
+  </div>
+<!-- l. 599 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 602 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>The proofs of Section <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> go through with <span class='mathjax-inline'>\(g\)</span> fixed, since <span class='mathjax-inline'>\(\Box \)</span> and <span class='mathjax-inline'>\(\Act \)</span> do not change the assignment.
+For the last claim, validity quantifies over all assignments, so <span class='mathjax-inline'>\(\varphi \)</span> is true under <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> for every <span class='mathjax-inline'>\(a\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 608 --><p class='indent'>  We consider three formulas: the commutation <span class='mathjax-inline'>\(\Act \forall y\,\varphi \leftrightarrow \forall y\,\Act \varphi \)</span> of the actuality operator with the quantifier; <span class='mathjax-inline'>\(\forall y\,\Act E!y\)</span>,
+“everything actually exists”; and <span class='mathjax-inline'>\(\forall y\, E!y\)</span>, “everything exists”.
+</p>
+  <div class='newtheorem'>
+<!-- l. 614 --><p class='noindent'><span class='head'>
+<a id='x1-5004r4'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 4.4.</span>  </span> <span class='ec-lmri-10x-x-109'>Let </span><span class='mathjax-inline'>\(\Mod \) </span><span class='ec-lmri-10x-x-109'>be a quantified model, </span><span class='mathjax-inline'>\(w\) </span><span class='ec-lmri-10x-x-109'>a world of </span><span class='mathjax-inline'>\(\Mod \) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(g\) </span><span class='ec-lmri-10x-x-109'>an assignment.</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Mod , w, g \models \Act \forall y\,\varphi \leftrightarrow \forall y\,\Act \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>holds at </span><span class='mathjax-inline'>\(\at \) </span><span class='ec-lmri-10x-x-109'>under </span><span class='mathjax-inline'>\(g[y \mapsto a]\) </span><span class='ec-lmri-10x-x-109'>for all </span><span class='mathjax-inline'>\(a \in d(\at )\) </span><span class='ec-lmri-10x-x-109'>exactly when it does so for all </span><span class='mathjax-inline'>\(a \in d(w)\)</span><span class='ec-lmri-10x-x-109'>. Hence the
+       commutation is real-world valid in every class, and generally valid in </span><span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {c}}\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Mod , w, g \models \forall y\,\Act E!y\) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(d(w) \subseteq d(\at )\)</span><span class='ec-lmri-10x-x-109'>, and </span><span class='mathjax-inline'>\(\Mod , w, g \models \Box \forall y\,\Act E!y\) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(d(v) \subseteq d(\at )\) </span><span class='ec-lmri-10x-x-109'>for every </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>with </span><span class='mathjax-inline'>\(wRv\)</span><span class='ec-lmri-10x-x-109'>. Hence </span><span class='mathjax-inline'>\(\forall y\,\Act E!y\) </span><span class='ec-lmri-10x-x-109'>is real-world valid in every
+       class, and generally valid in </span><span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {c}}\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\forall y\, E!y\) </span><span class='ec-lmri-10x-x-109'>is generally valid in </span><span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {all}}\)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 633 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 636 --><p class='indent'>  <span class='head'>
+                                                                                     
+                                                                                     
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) By the truth clauses, <span class='mathjax-inline'>\(\Act \forall y\,\varphi \)</span> holds at <span class='mathjax-inline'>\(w\)</span> if and only if <span class='mathjax-inline'>\(\varphi \)</span> holds at <span class='mathjax-inline'>\(\at \)</span> under <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> for all <span class='mathjax-inline'>\(a \in d(\at )\)</span>, and <span class='mathjax-inline'>\(\forall y\,\Act \varphi \)</span> holds
+at <span class='mathjax-inline'>\(w\)</span> if and only if the same is true for all <span class='mathjax-inline'>\(a \in d(w)\)</span>. At <span class='mathjax-inline'>\(w = \at \)</span>, and in models with constant domains, the two
+coincide. (ii) <span class='mathjax-inline'>\(\Act E!y\)</span> holds under <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> if and only if <span class='mathjax-inline'>\(a \in d(\at )\)</span>, which gives the first claim, and the second follows by
+the clause for <span class='mathjax-inline'>\(\Box \)</span>. The inclusion is trivial at <span class='mathjax-inline'>\(\at \)</span> and holds everywhere when domains are constant.
+(iii) Under <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> with <span class='mathjax-inline'>\(a \in d(w)\)</span>, the formula <span class='mathjax-inline'>\(E!y\)</span> holds at <span class='mathjax-inline'>\(w\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  <div class='newtheorem'>
+<!-- l. 649 --><p class='noindent'><span class='head'>
+<a id='x1-5008r5'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 4.5.</span>  </span>Let <span class='mathjax-inline'>\(\mathfrak {G} = \langle \{0,1\}, \{0,1\}^2, 1, \{0,1\}, d_G, I_G\rangle \)</span>, where <span class='mathjax-inline'>\(d_G(1) = \{1\}\)</span>, <span class='mathjax-inline'>\(d_G(0) = \{0,1\}\)</span>, and <span class='mathjax-inline'>\(I_G(P,w)\)</span> contains every sequence. Thus <span class='mathjax-inline'>\(\mathfrak {G}\)</span> has two mutually accessible
+worlds, every predicate has the same extension at both, and the non-actual world has an object
+that does not actually exist; see Figure <a href='#the-model-g-with-the-domain-of-each-world-drawn-inside-it-both-worlds-also-access-themselves-the-object-exists-at-the-nonactual-world-but-not-at-the-actual-one-so-everything-actually-exists-holds-at-and-fails-at-every-predicate-has-the-same-extension-at-both-worlds'>2<!-- tex4ht:ref: fig:growing  --></a>. Clearly <span class='mathjax-inline'>\(\mathfrak {G} \in \Kl ^\forall _{\mathrm {u}}\)</span>.
+</p>
+  </div>
+<!-- l. 657 --><p class='indent'>
+</p>
+  <figure class='figure' id='x1-50092'><span id='the-model-g-with-the-domain-of-each-world-drawn-inside-it-both-worlds-also-access-themselves-the-object-exists-at-the-nonactual-world-but-not-at-the-actual-one-so-everything-actually-exists-holds-at-and-fails-at-every-predicate-has-the-same-extension-at-both-worlds'></span> 
+
+                                                                                     
+                                                                                     
+
+                                                                                     
+                                                                                     
+<!-- l. 661 --><p class='noindent'><img alt='[Picture]' src='main1x.svg' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 2: </span><span class='content'>The model <span class='mathjax-inline'>\(\mathfrak {G}\)</span>, with the domain of each world drawn inside it; both worlds also access
+themselves. The object <span class='mathjax-inline'>\(0\)</span> exists at the non-actual world but not at the actual one, so “everything
+actually exists” holds at <span class='mathjax-inline'>\(1\)</span> and fails at <span class='mathjax-inline'>\(0\)</span>. Every predicate has the same extension at both worlds.</span></figcaption><!-- tex4ht:label?: x1-50092  -->
+                                                                                     
+                                                                                     
+  </figure>
+  <div class='newtheorem'>
+<!-- l. 688 --><p class='noindent'><span class='head'>
+<a id='x1-5010r6'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 4.6.</span>  </span> <span class='ec-lmri-10x-x-109'>Suppose that </span><span class='mathjax-inline'>\(\mathfrak {G} \in \Kl \)</span><span class='ec-lmri-10x-x-109'>. Then neither </span><span class='mathjax-inline'>\(\forall y\,\Act E!y\) </span><span class='ec-lmri-10x-x-109'>nor </span><span class='mathjax-inline'>\(\Act \forall y\,E!y \leftrightarrow \forall y\,\Act E!y\) </span><span class='ec-lmri-10x-x-109'>is generally valid in </span><span class='mathjax-inline'>\(\Kl \)</span><span class='ec-lmri-10x-x-109'>, and the necessitation
+of neither is real-world valid in </span><span class='mathjax-inline'>\(\Kl \)</span><span class='ec-lmri-10x-x-109'>. In particular, real-world validity in </span><span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {u}}\) </span><span class='ec-lmri-10x-x-109'>is not closed under
+necessitation, although both formulas are generally valid in </span><span class='mathjax-inline'>\(\Kl ^\forall _{\mathrm {c}}\)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 697 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 700 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>In <span class='mathjax-inline'>\(\mathfrak {G}\)</span>, <span class='mathjax-inline'>\(d_G(0) \not \subseteq d_G(1)\)</span>, so by Theorem <a href='#x1-5004r4'>4.4<!-- tex4ht:ref: thm:q-truths  --></a>(ii) the formula <span class='mathjax-inline'>\(\forall y\,\Act E!y\)</span> fails at <span class='mathjax-inline'>\(0\)</span>; since <span class='mathjax-inline'>\(1 R 0\)</span>, its necessitation fails at <span class='mathjax-inline'>\(1\)</span>.
+For the commutation with <span class='mathjax-inline'>\(\varphi = E!y\)</span>, the formula <span class='mathjax-inline'>\(E!y\)</span> holds at <span class='mathjax-inline'>\(1\)</span> under <span class='mathjax-inline'>\(g[y \mapsto a]\)</span> for every <span class='mathjax-inline'>\(a \in d_G(1)\)</span>, but not for <span class='mathjax-inline'>\(a = 0 \in d_G(0)\)</span>, so by
+Theorem <a href='#x1-5004r4'>4.4<!-- tex4ht:ref: thm:q-truths  --></a>(i) the commutation fails at <span class='mathjax-inline'>\(0\)</span>, and its necessitation fails at <span class='mathjax-inline'>\(1\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 709 --><p class='indent'>  The contrast between Theorem <a href='#x1-5004r4'>4.4<!-- tex4ht:ref: thm:q-truths  --></a>(iii) and Theorem <a href='#x1-5010r6'>4.6<!-- tex4ht:ref: thm:q-separation  --></a> is instructive. “Everything exists” is
+generally valid and hence necessary, because the quantifier ranges over what exists at each world.
+“Everything actually exists” is a logical truth only in the real-world sense: it fails at any world with
+an object that does not actually exist. In <span class='mathjax-inline'>\(\mathfrak {G}\)</span> every predicate is rigid, so the failure of necessitation
+owes nothing to contingent atomic facts; it is produced by the variation of the domains
+alone.
+  
+</p>
+  <h3 class='sectionHead' id='actuality-in-a-theory-of-situations-and-worlds'><span class='titlemark'>5. </span>   <a id='x1-60005'></a>Actuality in a theory of situations and worlds</h3>
+<!-- l. 721 --><p class='noindent'>We now consider a theory <span class='mathjax-inline'>\(\T \)</span> of situations and worlds in the tradition of Zalta’s theory of abstract
+objects <span class='cite'>[<a href='#Xzalta1983'>14</a>, <a href='#Xzalta1988book'>15</a>]</span> and his development of situation and world theory <span class='cite'>[<a href='#Xzalta1993'>17</a>]</span>. The theory is formulated in
+the metalanguage of higher-order logic.
+  
+</p>
+<!-- l. 726 --><p class='noindent'><span class='subsectionHead' id='signature'><span class='titlemark'>5.1. </span>   <a id='x1-70005.1'></a><span class='ec-lmbx-10x-x-109'>Signature.</span></span>
+  The theory has three sorts: a domain <span class='mathjax-inline'>\(\Dom \)</span> of <span class='ec-lmri-10x-x-109'>objects</span>, which also serve as indices of modal
+evaluation; a sort <span class='mathjax-inline'>\(\Prop \)</span> of <span class='ec-lmri-10x-x-109'>propositions</span>; and a sort <span class='mathjax-inline'>\(\Pty \)</span> of <span class='ec-lmri-10x-x-109'>properties</span>. Its primitive vocabulary consists
+of:
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   (a) </dt><dd class='enumerate-enumitem'>operations <span class='mathjax-inline'>\(\pneg \colon \Prop \to \Prop \)</span> and <span class='mathjax-inline'>\(\pand , \por , \pimp , \piff \colon \Prop \times \Prop \to \Prop \)</span>;
+         </dd><dt class='enumerate-enumitem'>
+   (b) </dt><dd class='enumerate-enumitem'>a map <span class='mathjax-inline'>\(\VAC \colon \Prop \to \Pty \)</span>, sending <span class='mathjax-inline'>\(p\)</span> to the property of being such that <span class='mathjax-inline'>\(p\)</span>;
+                                                                                     
+                                                                                     
+         </dd><dt class='enumerate-enumitem'>
+   (c) </dt><dd class='enumerate-enumitem'>a relation <span class='mathjax-inline'>\(\Conc \subseteq \Dom \times \Dom \)</span>, where <span class='mathjax-inline'>\(\Conc (w,x)\)</span> expresses that <span class='mathjax-inline'>\(x\)</span> is concrete at the index <span class='mathjax-inline'>\(w\)</span>;
+         </dd><dt class='enumerate-enumitem'>
+   (d) </dt><dd class='enumerate-enumitem'>encoding relations <span class='mathjax-inline'>\(\Enc \subseteq \Dom \times \Pty \)</span> and <span class='mathjax-inline'>\(\Encp \subseteq \Dom \times \Prop \)</span>;
+         </dd><dt class='enumerate-enumitem'>
+   (e) </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>truth in a situation</span>, <span class='mathjax-inline'>\(\models \ \subseteq \Dom \times \Prop \)</span>, written <span class='mathjax-inline'>\(s \models p\)</span>;
+         </dd><dt class='enumerate-enumitem'>
+    (f) </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>obtaining at an index</span>, <span class='mathjax-inline'>\(\Obt \subseteq \Dom \times \Prop \)</span>, where <span class='mathjax-inline'>\(\Obt (v,p)\)</span> expresses that <span class='mathjax-inline'>\(p\)</span> is the case at <span class='mathjax-inline'>\(v\)</span>;
+         </dd><dt class='enumerate-enumitem'>
+   (g) </dt><dd class='enumerate-enumitem'>a constant <span class='mathjax-inline'>\(\at \in \Dom \)</span>, the actual index.</dd></dl>
+<!-- l. 748 --><p class='indent'>  The modal operators act on conditions on indices. Accessibility is universal: for <span class='mathjax-inline'>\(P \subseteq \Dom \)</span>, <span class='mathjax-inline'>\((\Box P)(w)\)</span> holds if and only
+if <span class='mathjax-inline'>\(P(v)\)</span> for every <span class='mathjax-inline'>\(v \in \Dom \)</span>, and <span class='mathjax-inline'>\(\Diamond P = \neg \Box \neg P\)</span>. The operators <span class='mathjax-inline'>\(\Box \)</span> and <span class='mathjax-inline'>\(\Diamond \)</span> thus satisfy S5 without further axioms. By Theorem <a href='#x1-4002r9'>3.9<!-- tex4ht:ref: thm:s5-universal  --></a>(i),
+taking accessibility to be universal rather than an arbitrary equivalence relation leaves real-world
+validity unchanged. We use the following abbreviations: </p><div class='mathjax-env mathjax-align*'>\begin{align*} s \partof s' &amp;\;:\Longleftrightarrow \; \forall F\, (\Enc (s,F) \to \Enc (s',F)) &amp;&amp;\text {(parthood)}\\ \Ord (x) &amp;\;:\Longleftrightarrow \; \Diamond (\lambda w.\,\Conc (w,x))(x) &amp;&amp;\text {(ordinary object)}\\ \Abs (x) &amp;\;:\Longleftrightarrow \; \neg \Ord (x) &amp;&amp;\text {(abstract object)}\\ \Obj (x) &amp;\;:\Longleftrightarrow \; \Ord (x) \vee \Abs (x) &amp;&amp;\text {(object)}\\ \Sit (x) &amp;\;:\Longleftrightarrow \; \Abs (x) \wedge \forall F\, (\Enc (x,F) \to \exists p\, F = \VAC (p)) &amp;&amp;\text {(situation)}\\ \Max (s) &amp;\;:\Longleftrightarrow \; \forall p\, (s \models p \;\vee \; s \models \pneg p) &amp;&amp;\text {(maximality)}\\ \Cons (s) &amp;\;:\Longleftrightarrow \; \neg \exists p\, (s \models p \;\wedge \; s \models \pneg p) &amp;&amp;\text {(consistency)} \end{align*}</div>
+  
+<!-- l. 773 --><p class='noindent'><span class='subsectionHead' id='axioms'><span class='titlemark'>5.2. </span>   <a id='x1-80005.2'></a><span class='ec-lmbx-10x-x-109'>Axioms.</span></span>
+  The axioms of <span class='mathjax-inline'>\(\T \)</span> fall into four groups. Free variables are universally quantified.
+</p><!-- l. 778 --><p class='indent'>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+  (T1) </dt><dd class='enumerate-enumitem'><a id='x1-80011'></a> <span class='ec-lmri-10x-x-109'>Propositional identities. </span>The operations on <span class='mathjax-inline'>\(\Prop \)</span> satisfy double negation, the De Morgan
+       laws, commutativity and associativity of <span class='mathjax-inline'>\(\pand \)</span> and <span class='mathjax-inline'>\(\por \)</span>, and the identities <span class='mathjax-inline'>\(p \pimp q = \pneg p \por q\)</span> and <span class='mathjax-inline'>\(p \piff q = (p \pimp q) \pand (q \pimp p)\)</span>.
+         </dd><dt class='enumerate-enumitem'>
+  (T2) </dt><dd class='enumerate-enumitem'><a id='x1-80022'></a> <span class='ec-lmri-10x-x-109'>Encoding and truth. </span>If <span class='mathjax-inline'>\(\Obj (x)\)</span>, then <span class='mathjax-inline'>\(\Encp (x,p) \leftrightarrow \Enc (x, \VAC (p))\)</span> and <span class='mathjax-inline'>\(x \models p \leftrightarrow \Encp (x,p)\)</span>.
+         </dd><dt class='enumerate-enumitem'>
+  (T3) </dt><dd class='enumerate-enumitem'><a id='x1-80033'></a> <span class='ec-lmri-10x-x-109'>Obtaining. </span>For every index <span class='mathjax-inline'>\(v\)</span>, <div class='mathjax-env mathjax-align*'>\begin{align*} \Obt (v, \pneg p) &amp;\leftrightarrow \neg \Obt (v,p), &amp; \Obt (v, p \pand q) &amp;\leftrightarrow \Obt (v,p) \wedge \Obt (v,q),\\ \Obt (v, p \por q) &amp;\leftrightarrow \Obt (v,p) \vee \Obt (v,q), &amp; \Obt (v, p \pimp q) &amp;\leftrightarrow (\Obt (v,p) \to \Obt (v,q)). \end{align*}</div>
+       <!-- l. 794 --><p class='indent'>   If <span class='mathjax-inline'>\(\VAC (p) = \VAC (q)\)</span>, then <span class='mathjax-inline'>\(\Obt (v,p) \leftrightarrow \Obt (v,q)\)</span>.
+         </p></dd><dt class='enumerate-enumitem'>
+  (T4) </dt><dd class='enumerate-enumitem'><a id='x1-80044'></a> <span class='ec-lmri-10x-x-109'>Abstract objects. </span>Ordinary objects necessarily encode no property: <span class='mathjax-inline'>\(\Ord (x) \to \Box (\lambda w.\,\neg \exists F\,\Enc (x,F))(x)\)</span>. For every condition <span class='mathjax-inline'>\(\varphi \)</span> on
+       properties there is an abstract object encoding exactly the properties that satisfy it: <span class='mathjax-inline'>\(\exists x\,(\Abs (x) \wedge \forall F\,(\Enc (x,F) \leftrightarrow \varphi (F)))\)</span>.
+       Abstract objects that encode the same properties are identical.</dd></dl>
+<!-- l. 805 --><p class='indent'>  Axiom group <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a> imposes the classical truth conditions on obtaining and not on truth in a
+situation, so that the latter may be partial; Proposition <a href='#x1-11001r3'>5.3<!-- tex4ht:ref: prop:collapse  --></a> shows that this is unavoidable. The last
+clause of <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a> states that equal vacuous properties have the same obtaining conditions. In Zalta’s
+theory it follows from <span class='mathjax-inline'>\(\beta \)</span>-conversion: an object exemplifies the property of being such that <span class='mathjax-inline'>\(p\)</span> if and only
+if <span class='mathjax-inline'>\(p\)</span>. Since <span class='mathjax-inline'>\(\T \)</span> has no exemplification relation, the consequence is postulated directly. It is weaker than
+injectivity of <span class='mathjax-inline'>\(\VAC \)</span>.
+  
+</p>
+<!-- l. 815 --><p class='noindent'><span class='subsectionHead' id='situations-and-the-actual-world'><span class='titlemark'>5.3. </span>   <a id='x1-90005.3'></a><span class='ec-lmbx-10x-x-109'>Situations and the actual world.</span></span>
+  By the comprehension and identity principles in <a href='#x1-80044'>(T4)<!-- tex4ht:ref: ax:abstract  --></a>, there is a unique abstract object <span class='mathjax-inline'>\(\aw \)</span> such that </p><div class='mathjax-block'>\[ \Enc (\aw , F) \;\leftrightarrow \; \exists p\, \bigl (F = \VAC (p) \wedge \Obt (\at , p)\bigr ) \]</div><p>
+for every property <span class='mathjax-inline'>\(F\)</span>. We call <span class='mathjax-inline'>\(\aw \)</span> the <span class='ec-lmri-10x-x-109'>actual world</span>. In the same way, for objects <span class='mathjax-inline'>\(s\)</span> and <span class='mathjax-inline'>\(s'\)</span> let the
+<span class='ec-lmri-10x-x-109'>meet </span><span class='mathjax-inline'>\(s \meet s'\)</span> and the <span class='ec-lmri-10x-x-109'>join </span><span class='mathjax-inline'>\(s \join s'\)</span> be the unique abstract objects such that </p><div class='mathjax-block'>\[ \Enc (s \meet s', F) \leftrightarrow \Enc (s,F) \wedge \Enc (s',F), \qquad \Enc (s \join s', F) \leftrightarrow \Enc (s,F) \vee \Enc (s',F). \]</div><p> The basic principles of
+situations, of the actual world and of meet and join are then theorems of <span class='mathjax-inline'>\(\T \)</span>, rather than
+axioms.
+                                                                                     
+                                                                                     
+  </p><div class='newtheorem'>
+<!-- l. 834 --><p class='noindent'><span class='head'>
+<a id='x1-9001r1'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 5.1.</span>  </span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>Every situation is an object, and every property encoded by a situation is of the form </span><span class='mathjax-inline'>\(\VAC (p)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>Situations that make the same propositions true are identical.</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\Sit (s)\)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Abs (x)\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(x \partof s\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Sit (x)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(iv)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Sit (\aw )\)</span><span class='ec-lmri-10x-x-109'>, and </span><span class='mathjax-inline'>\(\aw \models p \leftrightarrow \Obt (\at , p)\) </span><span class='ec-lmri-10x-x-109'>for every </span><span class='mathjax-inline'>\(p\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(v)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\Sit (s)\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Sit (s')\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Sit (s \meet s')\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Sit (s \join s')\)</span><span class='ec-lmri-10x-x-109'>. For all </span><span class='mathjax-inline'>\(s, s', u\)</span><span class='ec-lmri-10x-x-109'>: </span><span class='mathjax-inline'>\((s \meet s') \models p \leftrightarrow (s \models p \wedge s' \models p)\)</span><span class='ec-lmri-10x-x-109'>; </span><span class='mathjax-inline'>\(s \partof s \join s'\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(s' \partof s \join s'\)</span><span class='ec-lmri-10x-x-109'>; and if </span><span class='mathjax-inline'>\(s \partof u\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(s' \partof u\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(s \join s' \partof u\)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 849 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 852 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>For every object <span class='mathjax-inline'>\(x\)</span>, <a href='#x1-80022'>(T2)<!-- tex4ht:ref: ax:encoding  --></a> gives <span class='mathjax-inline'>\(x \models p \leftrightarrow \Enc (x, \VAC (p))\)</span>, and every <span class='mathjax-inline'>\(x\)</span> is an object, since <span class='mathjax-inline'>\(\Abs = \neg \Ord \)</span>. (i) is immediate from
+the definition of <span class='mathjax-inline'>\(\Sit \)</span>. (ii) Let <span class='mathjax-inline'>\(s, s'\)</span> be situations that make the same propositions true. If <span class='mathjax-inline'>\(\Enc (s,F)\)</span>, then <span class='mathjax-inline'>\(F = \VAC (p)\)</span> for
+some <span class='mathjax-inline'>\(p\)</span> by (i), so <span class='mathjax-inline'>\(s \models p\)</span>, hence <span class='mathjax-inline'>\(s' \models p\)</span> and <span class='mathjax-inline'>\(\Enc (s',F)\)</span>; and symmetrically. Thus <span class='mathjax-inline'>\(s\)</span> and <span class='mathjax-inline'>\(s'\)</span> are abstract objects encoding the
+same properties, and they are identical by <a href='#x1-80044'>(T4)<!-- tex4ht:ref: ax:abstract  --></a>. (iii) Every property encoded by <span class='mathjax-inline'>\(x\)</span> is encoded
+by <span class='mathjax-inline'>\(s\)</span>, and is therefore of the form <span class='mathjax-inline'>\(\VAC (p)\)</span>. (iv) <span class='mathjax-inline'>\(\aw \)</span> is abstract and encodes only properties of the form <span class='mathjax-inline'>\(\VAC (p)\)</span>.
+Moreover, <span class='mathjax-inline'>\(\aw \models p\)</span> if and only if <span class='mathjax-inline'>\(\Obt (\at , q)\)</span> for some <span class='mathjax-inline'>\(q\)</span> with <span class='mathjax-inline'>\(\VAC (p) = \VAC (q)\)</span>, which by the last clause of <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a> is equivalent to
+<span class='mathjax-inline'>\(\Obt (\at , p)\)</span>. (v) The meet and join of situations are abstract and encode only properties encoded by <span class='mathjax-inline'>\(s\)</span> or
+<span class='mathjax-inline'>\(s'\)</span>, hence only properties of the form <span class='mathjax-inline'>\(\VAC (p)\)</span>. The truth condition of the meet follows from <span class='mathjax-inline'>\(x \models p \leftrightarrow \Enc (x, \VAC (p))\)</span>, and the
+parthood claims from the encoding conditions of the join. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 874 --><p class='indent'>  Part (iv) relates the actual world to the actual index: what is true in <span class='mathjax-inline'>\(\aw \)</span> is exactly what is the
+case.
+  
+</p>
+<!-- l. 877 --><p class='noindent'><span class='subsectionHead' id='worlds'><span class='titlemark'>5.4. </span>   <a id='x1-100005.4'></a><span class='ec-lmbx-10x-x-109'>Worlds.</span></span>
+  Following Zalta, a world is a situation that could make true exactly what is the case, and a
+situation is actual if everything true in it is the case. Since the propositions of <span class='mathjax-inline'>\(\T \)</span> do not themselves
+carry truth values, “<span class='mathjax-inline'>\(p\)</span> is the case” is expressed by obtaining at the index of evaluation:
+</p><div class='mathjax-env mathjax-align*'>\begin{align*} \World (s) &amp;\;:\Longleftrightarrow \; \Sit (s) \wedge \Diamond \bigl (\lambda v.\,\forall p\, (s \models p \leftrightarrow \Obt (v,p))\bigr )(\at ),\\ \Actual (s) &amp;\;:\Longleftrightarrow \; \forall p\, (s \models p \to \Obt (\at , p)),\\ \Poss (s) &amp;\;:\Longleftrightarrow \; \Diamond \bigl (\lambda v.\,\forall p\, (s \models p \to \Obt (v,p))\bigr )(\at ). \end{align*}</div>
+  <div class='newtheorem'>
+                                                                                     
+                                                                                     
+<!-- l. 895 --><p class='noindent'><span class='head'>
+<a id='x1-10001r2'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 5.2.</span>  </span> <span class='ec-lmri-10x-x-109'>The following are theorems of </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\World (w)\)</span><span class='ec-lmri-10x-x-109'>, there is an index </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>such that </span><span class='mathjax-inline'>\(w \models p \leftrightarrow \Obt (v,p)\) </span><span class='ec-lmri-10x-x-109'>for every </span><span class='mathjax-inline'>\(p\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\World (w)\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(w \models \pneg p \leftrightarrow \neg (w \models p)\)</span><span class='ec-lmri-10x-x-109'>, and truth at </span><span class='mathjax-inline'>\(w\) </span><span class='ec-lmri-10x-x-109'>satisfies the classical clauses for </span><span class='mathjax-inline'>\(\pand \)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\por \) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\pimp \)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\World (w)\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Max (w)\)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Cons (w)\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Poss (w)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(iv)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>If </span><span class='mathjax-inline'>\(\Poss (s)\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Cons (s)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(v)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\World (s) \leftrightarrow \Sit (s) \wedge \Max (s) \wedge \Poss (s)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(vi)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\World (\aw )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Actual (\aw )\)</span><span class='ec-lmri-10x-x-109'>. If </span><span class='mathjax-inline'>\(\Actual (s)\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Poss (s)\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\Cons (s)\)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 910 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 913 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) Since accessibility is universal, <span class='mathjax-inline'>\((\Diamond P)(\at )\)</span> is equivalent to <span class='mathjax-inline'>\(\exists v\, P(v)\)</span>. (ii) Let <span class='mathjax-inline'>\(v\)</span> be as in (i); the clauses
+transfer from <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a>. (iii) Maximality and consistency follow from the clause for <span class='mathjax-inline'>\(\pneg \)</span> in (ii), and the
+index <span class='mathjax-inline'>\(v\)</span> of (i) witnesses <span class='mathjax-inline'>\(\Poss (w)\)</span>. (iv) Let <span class='mathjax-inline'>\(v\)</span> witness <span class='mathjax-inline'>\(\Poss (s)\)</span>. If <span class='mathjax-inline'>\(s \models p\)</span> and <span class='mathjax-inline'>\(s \models \pneg p\)</span>, then <span class='mathjax-inline'>\(\Obt (v,p)\)</span> and <span class='mathjax-inline'>\(\Obt (v,\pneg p)\)</span>, contrary to <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a>. (v) The forward
+direction is (iii). Conversely, let <span class='mathjax-inline'>\(v\)</span> witness <span class='mathjax-inline'>\(\Poss (s)\)</span>; it suffices to show that <span class='mathjax-inline'>\(\Obt (v,p)\)</span> implies <span class='mathjax-inline'>\(s \models p\)</span>. By maximality, <span class='mathjax-inline'>\(s \models p\)</span> or
+<span class='mathjax-inline'>\(s \models \pneg p\)</span>, and the second alternative yields <span class='mathjax-inline'>\(\Obt (v,\pneg p)\)</span>, which is incompatible with <span class='mathjax-inline'>\(\Obt (v,p)\)</span>. (vi) By Proposition <a href='#x1-9001r1'>5.1<!-- tex4ht:ref: prop:situations  --></a>(iv),
+the index <span class='mathjax-inline'>\(\at \)</span> witnesses <span class='mathjax-inline'>\(\World (\aw )\)</span>, and <span class='mathjax-inline'>\(\Actual (\aw )\)</span> is one direction of it. If <span class='mathjax-inline'>\(\Actual (s)\)</span>, then <span class='mathjax-inline'>\(\at \)</span> witnesses <span class='mathjax-inline'>\(\Poss (s)\)</span>, and <span class='mathjax-inline'>\(\Cons (s)\)</span> follows by (iv). <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 932 --><p class='indent'>  By part (v), the worlds are exactly the maximal possible situations. Consistency need not be
+required, since by part (iv) it follows from possibility.
+  
+</p>
+<!-- l. 936 --><p class='noindent'><span class='subsectionHead' id='truth-in-a-situation-and-truth-at-an-index'><span class='titlemark'>5.5. </span>   <a id='x1-110005.5'></a><span class='ec-lmbx-10x-x-109'>Truth in a situation and truth at an index.</span></span>
+  The distinction between truth in a situation and obtaining at an index is essential to <span class='mathjax-inline'>\(\T \)</span>.
+If truth in a situation is required to satisfy the classical clause for negation, the theory
+collapses.
+</p>
+  <div class='newtheorem'>
+<!-- l. 942 --><p class='noindent'><span class='head'>
+<a id='x1-11001r3'></a>
+                                                                                     
+                                                                                     
+<span class='ec-lmbx-10x-x-109'>Proposition 5.3.</span>  </span> <span class='ec-lmri-10x-x-109'>Let </span><span class='mathjax-inline'>\(\T ^-\) </span><span class='ec-lmri-10x-x-109'>be the extension of </span><span class='mathjax-inline'>\(\T \) </span><span class='ec-lmri-10x-x-109'>by the schema</span> </p><div class='mathjax-block'>\[ s \models \pneg p \;\leftrightarrow \; \neg (s \models p) \qquad (s \in \Dom ,\ p \in \Prop ). \]</div> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\T ^-\)</span><span class='ec-lmri-10x-x-109'>, any two objects make the
+same propositions true, and there is at most one situation.</span>
+  </div>
+<!-- l. 951 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 954 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>Let <span class='mathjax-inline'>\(s, s' \in \Dom \)</span> and <span class='mathjax-inline'>\(p \in \Prop \)</span>. By the schema and the truth condition of the meet in Proposition <a href='#x1-9001r1'>5.1<!-- tex4ht:ref: prop:situations  --></a>(v),
+which holds for all objects, the truth of <span class='mathjax-inline'>\(\pneg p\)</span> in <span class='mathjax-inline'>\(s \meet s'\)</span> can be computed in two ways: </p><div class='mathjax-block'>\[ \neg \bigl (s \models p \wedge s' \models p\bigr ) \;\leftrightarrow \; (s \meet s') \models \pneg p \;\leftrightarrow \; \neg (s \models p) \wedge \neg (s' \models p). \]</div> If exactly one of <span class='mathjax-inline'>\(s \models p\)</span> and
+<span class='mathjax-inline'>\(s' \models p\)</span> holds, the left-hand side is true and the right-hand side is false. Hence <span class='mathjax-inline'>\(s \models p \leftrightarrow s' \models p\)</span>. By Proposition <a href='#x1-9001r1'>5.1<!-- tex4ht:ref: prop:situations  --></a>(ii),
+any two situations are identical. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+  </div>
+<!-- l. 970 --><p class='indent'>  The schema of Proposition <a href='#x1-11001r3'>5.3<!-- tex4ht:ref: prop:collapse  --></a> also forces every situation to be maximal, so that no situation
+could be partial. A related difficulty arises if “<span class='mathjax-inline'>\(p\)</span> is the case” in the definition of worldhood is replaced
+by a tautology.
+</p>
+  <div class='newtheorem'>
+<!-- l. 975 --><p class='noindent'><span class='head'>
+<a id='x1-11002r4'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 5.4.</span>  </span> <span class='ec-lmri-10x-x-109'>Let </span><span class='mathjax-inline'>\(\World ^\top (s)\) </span><span class='ec-lmri-10x-x-109'>abbreviate </span><span class='mathjax-inline'>\(\Sit (s) \wedge \Diamond (\lambda v.\,\forall p\,(s \models p \leftrightarrow \top ))(\at )\)</span><span class='ec-lmri-10x-x-109'>. If </span><span class='mathjax-inline'>\(\World ^\top (\aw )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\aw \models \pneg p \leftrightarrow \neg (\aw \models p)\) </span><span class='ec-lmri-10x-x-109'>for every </span><span class='mathjax-inline'>\(p\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Prop \) </span><span class='ec-lmri-10x-x-109'>is empty.</span>
+</p>
+  </div>
+<!-- l. 982 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 985 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>The assumption <span class='mathjax-inline'>\(\World ^\top (\aw )\)</span> gives <span class='mathjax-inline'>\(\aw \models p\)</span> for every <span class='mathjax-inline'>\(p\)</span>, and in particular <span class='mathjax-inline'>\(\aw \models p\)</span> and <span class='mathjax-inline'>\(\aw \models \pneg p\)</span>, which together with the
+clause for negation is a contradiction for any <span class='mathjax-inline'>\(p \in \Prop \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  
+<!-- l. 991 --><p class='noindent'><span class='subsectionHead' id='the-actuality-operator'><span class='titlemark'>5.6. </span>   <a id='x1-120005.6'></a><span class='ec-lmbx-10x-x-109'>The actuality operator.</span></span>
+  In <span class='mathjax-inline'>\(\T \)</span> the actuality operator is definable. For a condition <span class='mathjax-inline'>\(P \subseteq \Dom \)</span> on indices, let </p><div class='mathjax-block'>\[ (\Act P)(w) \;:\Longleftrightarrow \; P(\at ). \]</div><p> The operator <span class='mathjax-inline'>\(\Act \)</span> is rigid and
+idempotent, and <span class='mathjax-inline'>\(\Box \Act P \leftrightarrow \Act P \leftrightarrow \Diamond \Act P\)</span> holds at every index. The actuality of a situation is the actualization of its
+possibility condition: for every index <span class='mathjax-inline'>\(w\)</span>, <span class='mathjax-inline'>\(\Actual (s)\)</span> holds if and only if <span class='mathjax-inline'>\(\Act \bigl (\lambda v.\,\forall p\,(s \models p \to \Obt (v,p))\bigr )(w)\)</span>.
+<!-- l. 1005 --></p><p class='indent'>  A condition <span class='mathjax-inline'>\(P\)</span> is <span class='ec-lmri-10x-x-109'>necessary </span>at <span class='mathjax-inline'>\(w\)</span> if <span class='mathjax-inline'>\((\Box P)(w)\)</span>, <span class='ec-lmri-10x-x-109'>impossible </span>at <span class='mathjax-inline'>\(w\)</span> if <span class='mathjax-inline'>\((\Box \neg P)(w)\)</span>, and <span class='ec-lmri-10x-x-109'>contingent </span>at <span class='mathjax-inline'>\(w\)</span> if <span class='mathjax-inline'>\((\Diamond P)(w)\)</span> and <span class='mathjax-inline'>\((\Diamond \neg P)(w)\)</span>.
+                                                                                     
+                                                                                     
+</p>
+  <div class='newtheorem'>
+<!-- l. 1009 --><p class='noindent'><span class='head'>
+<a id='x1-12001r5'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 5.5.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>, for every condition </span><span class='mathjax-inline'>\(P\) </span><span class='ec-lmri-10x-x-109'>and index </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(P(\at ) \leftrightarrow (\Act P)(\at )\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\Box (\lambda v.\, P(v) \leftrightarrow (\Act P)(v))(w)\) </span><span class='ec-lmri-10x-x-109'>holds if and only if </span><span class='mathjax-inline'>\(P\) </span><span class='ec-lmri-10x-x-109'>is necessary or impossible at </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>if </span><span class='mathjax-inline'>\(P\) </span><span class='ec-lmri-10x-x-109'>is contingent at </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\Box (\lambda v.\, P(v) \leftrightarrow (\Act P)(v))(w)\) </span><span class='ec-lmri-10x-x-109'>fails.</span></dd></dl>
+<!-- l. 1019 --><p class='noindent'><span class='ec-lmri-10x-x-109'>In particular, for every proposition </span><span class='mathjax-inline'>\(q\) </span><span class='ec-lmri-10x-x-109'>whose obtaining is contingent at </span><span class='mathjax-inline'>\(\at \)</span><span class='ec-lmri-10x-x-109'>, the condition </span><span class='mathjax-inline'>\(\Obt (\at ,q) \leftrightarrow \Act (\lambda v.\,\Obt (v,q))(\at )\) </span><span class='ec-lmri-10x-x-109'>holds but is not
+necessary.</span>
+</p>
+  </div>
+<!-- l. 1022 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1025 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>Part (i) is the definition of <span class='mathjax-inline'>\(\Act \)</span>. For (ii), the left-hand side states that <span class='mathjax-inline'>\(P(v) \leftrightarrow P(\at )\)</span> for every <span class='mathjax-inline'>\(v\)</span>. If <span class='mathjax-inline'>\(P(\at )\)</span>, then
+<span class='mathjax-inline'>\(P\)</span> is necessary at <span class='mathjax-inline'>\(w\)</span>; otherwise <span class='mathjax-inline'>\(P\)</span> is impossible at <span class='mathjax-inline'>\(w\)</span>. Conversely, a necessary or impossible condition
+is constant on <span class='mathjax-inline'>\(\Dom \)</span> and therefore agrees everywhere with its value at <span class='mathjax-inline'>\(\at \)</span>. Part (iii) follows from (ii),
+since a contingent condition is neither necessary nor impossible. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+  
+<!-- l. 1034 --><p class='noindent'><span class='subsectionHead' id='the-theory-as-a-model-of-the-logic-of-actuality'><span class='titlemark'>5.7. </span>   <a id='x1-130005.7'></a><span class='ec-lmbx-10x-x-109'>The theory as a model of the logic of actuality.</span></span>
+  The theory determines a model of the logic of Section <a href='#the-logic-of-actuality'>2<!-- tex4ht:ref: sec:logic  --></a>, with the propositions of <span class='mathjax-inline'>\(\T \)</span> as
+atoms.
+</p>
+  <div class='newtheorem'>
+<!-- l. 1039 --><p class='noindent'><span class='head'>
+<a id='x1-13001r6'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 5.6.</span>  </span>Let <span class='mathjax-inline'>\(\Mod _\T = \langle \Dom , \Dom \times \Dom , \at , V_\T \rangle \)</span>, with set of atoms <span class='mathjax-inline'>\(\Prop \)</span> and <span class='mathjax-inline'>\(V_\T (q) = \{v \in \Dom : \Obt (v,q)\}\)</span>. The translation <span class='mathjax-inline'>\(\tr {\cdot }\)</span> from <span class='mathjax-inline'>\(\Lang (\Prop )\)</span> to conditions on <span class='mathjax-inline'>\(\Dom \)</span> is
+defined by <span class='mathjax-inline'>\(\tr {q} = \lambda v.\,\Obt (v,q)\)</span>, by commutation with the Boolean connectives, and by <span class='mathjax-inline'>\(\tr {\Box \varphi } = \Box \tr {\varphi }\)</span> and <span class='mathjax-inline'>\(\tr {\Act \varphi } = \Act \tr {\varphi }\)</span>.
+</p>
+  </div>
+<!-- l. 1046 --><p class='indent'>
+                                                                                     
+                                                                                     
+</p>
+  <div class='newtheorem'>
+<!-- l. 1048 --><p class='noindent'><span class='head'>
+<a id='x1-13002r7'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 5.7.</span>  </span> <span class='ec-lmri-10x-x-109'>For every </span><span class='mathjax-inline'>\(\varphi \in \Lang (\Prop )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(v \in \Dom \)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Mod _\T , v \models \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\tr {\varphi }(v)\)</span><span class='ec-lmri-10x-x-109'>. Consequently, if </span><span class='mathjax-inline'>\(\RWv {\Kl _{\mathrm {u}}} \varphi \)</span><span class='ec-lmri-10x-x-109'>, then </span><span class='mathjax-inline'>\(\tr {\varphi }(\at )\) </span><span class='ec-lmri-10x-x-109'>is a theorem of </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 1054 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1057 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By induction on <span class='mathjax-inline'>\(\varphi \)</span>. The atomic case is the definition of <span class='mathjax-inline'>\(V_\T \)</span>, and the Boolean cases are
+immediate. In the case of <span class='mathjax-inline'>\(\Box \varphi \)</span>, both sides quantify over all of <span class='mathjax-inline'>\(\Dom \)</span>, and in the case of <span class='mathjax-inline'>\(\Act \varphi \)</span>, both sides
+reduce to the induction hypothesis at <span class='mathjax-inline'>\(\at \)</span>. For the second claim, <span class='mathjax-inline'>\(\Mod _\T \in \Kl _{\mathrm {u}}\)</span>, so <span class='mathjax-inline'>\(\Mod _\T , \at \models \varphi \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1065 --><p class='indent'>  Theorem <a href='#x1-13002r7'>5.7<!-- tex4ht:ref: thm:agreement  --></a> shows that the operator defined in <span class='mathjax-inline'>\(\T \)</span> is the actuality operator of Crossley and
+Humberstone, and that every formula real-world valid over universal models holds at the actual index
+of <span class='mathjax-inline'>\(\T \)</span>. By Theorem <a href='#x1-4002r9'>3.9<!-- tex4ht:ref: thm:s5-universal  --></a>(i), the same holds for every formula real-world valid over S5 models. The theory
+does not determine whether any proposition is contingent; this is settled in the model constructed in
+the next section.
+  
+</p>
+<!-- l. 1073 --><p class='noindent'><span class='subsectionHead' id='actualist-quantification'><span class='titlemark'>5.8. </span>   <a id='x1-140005.8'></a><span class='ec-lmbx-10x-x-109'>Actualist quantification.</span></span>
+  The quantifiers of <span class='mathjax-inline'>\(\T \)</span>, like those of Zalta’s theory, range over the single domain <span class='mathjax-inline'>\(\Dom \)</span>, which is the same at
+every index. Concreteness, however, is relative to an index, and the objects concrete at an index <span class='mathjax-inline'>\(v\)</span>, the
+set <span class='mathjax-inline'>\(\{x \in \Dom : \Conc (v,x)\}\)</span>, may vary with <span class='mathjax-inline'>\(v\)</span>. Quantification restricted to them is actualist quantification. For a binary
+condition <span class='mathjax-inline'>\(\varphi \)</span> on objects and indices, let </p><div class='mathjax-block'>\[ (\forall ^{\Conc } \varphi )(v) \;:\Longleftrightarrow \; \forall x\,(\Conc (v,x) \to \varphi (x,v)). \]</div><p> Write <span class='mathjax-inline'>\(\mathrm {AC}\)</span> for <span class='mathjax-inline'>\(\forall ^{\Conc }(\lambda x.\,\Act (\lambda v.\,\Conc (v,x)))\)</span>, “everything concrete is actually concrete”, and <span class='mathjax-inline'>\(\mathrm {CC}\)</span> for
+the commutation <span class='mathjax-inline'>\(\lambda w.\,\bigl (\Act (\forall ^{\Conc }\Conc ')(w) \leftrightarrow \forall ^{\Conc }(\lambda x.\,\Act (\Conc '(x)))(w)\bigr )\)</span>, where <span class='mathjax-inline'>\(\Conc '(x,v)\)</span> is <span class='mathjax-inline'>\(\Conc (v,x)\)</span>.
+  </p><div class='newtheorem'>
+<!-- l. 1093 --><p class='noindent'><span class='head'>
+<a id='x1-14001r8'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 5.8.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>, for every index </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\mathrm {AC}(\at )\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\mathrm {CC}(\at )\) </span><span class='ec-lmri-10x-x-109'>hold, and </span><span class='mathjax-inline'>\(\Box \forall ^{\Conc }\Conc '\) </span><span class='ec-lmri-10x-x-109'>holds at </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\((\Box \,\mathrm {AC})(w)\) </span><span class='ec-lmri-10x-x-109'>holds if and only if </span><span class='mathjax-inline'>\(\Conc (v,x) \to \Conc (\at ,x)\) </span><span class='ec-lmri-10x-x-109'>for all </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(x\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>if </span><span class='mathjax-inline'>\(\Conc (v,x)\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\neg \Conc (\at ,x)\) </span><span class='ec-lmri-10x-x-109'>for some </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(x\)</span><span class='ec-lmri-10x-x-109'>, then neither </span><span class='mathjax-inline'>\((\Box \,\mathrm {AC})(w)\) </span><span class='ec-lmri-10x-x-109'>nor </span><span class='mathjax-inline'>\((\Box \,\mathrm {CC})(w)\) </span><span class='ec-lmri-10x-x-109'>holds.</span></dd></dl>
+                                                                                     
+                                                                                     
+  </div>
+<!-- l. 1105 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1108 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) At <span class='mathjax-inline'>\(\at \)</span>, both <span class='mathjax-inline'>\(\mathrm {AC}\)</span> and <span class='mathjax-inline'>\(\mathrm {CC}\)</span> compare the objects concrete at <span class='mathjax-inline'>\(\at \)</span> with themselves, and <span class='mathjax-inline'>\(\forall ^{\Conc }\Conc '\)</span> holds at
+every index by definition. (ii) The left-hand side states that whatever is concrete at an index <span class='mathjax-inline'>\(v\)</span>
+is concrete at <span class='mathjax-inline'>\(\at \)</span>. (iii) The first claim follows from (ii). For the second, <span class='mathjax-inline'>\(\Act (\forall ^{\Conc }\Conc ')\)</span> holds at <span class='mathjax-inline'>\(v\)</span> by (i), but <span class='mathjax-inline'>\(\forall ^{\Conc }(\lambda y.\,\Act (\Conc '(y)))\)</span> fails
+at <span class='mathjax-inline'>\(v\)</span>, since <span class='mathjax-inline'>\(x\)</span> is concrete at <span class='mathjax-inline'>\(v\)</span> and not at <span class='mathjax-inline'>\(\at \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1118 --><p class='indent'>  Theorem <a href='#x1-14001r8'>5.8<!-- tex4ht:ref: thm:theory-quantified  --></a> is the counterpart in <span class='mathjax-inline'>\(\T \)</span> of Theorems <a href='#x1-5004r4'>4.4<!-- tex4ht:ref: thm:q-truths  --></a> and <a href='#x1-5010r6'>4.6<!-- tex4ht:ref: thm:q-separation  --></a>. The next theorem shows that it is an
+instance of them: <span class='mathjax-inline'>\(\mathrm {AC}\)</span> is the translation of <span class='mathjax-inline'>\(\forall y\,\Act E!y\)</span> into <span class='mathjax-inline'>\(\T \)</span>.
+</p>
+  <div class='newtheorem'>
+<!-- l. 1123 --><p class='noindent'><span class='head'>
+<a id='x1-14005r9'></a>
+<span class='ec-lmbx-10x-x-109'>Definition 5.9.</span>  </span>Let <span class='mathjax-inline'>\(\Pi \)</span> be a set of predicate symbols and let <span class='mathjax-inline'>\(I\)</span> assign to each <span class='mathjax-inline'>\(P \in \Pi \)</span> and index <span class='mathjax-inline'>\(v\)</span> a set
+<span class='mathjax-inline'>\(I(P,v)\)</span> of finite sequences of objects. The quantified model <span class='mathjax-inline'>\(\Mod ^\forall _{\T ,I} = \langle \Dom , \Dom \times \Dom , \at , \Dom , d_\T , I\rangle \)</span> has domains <span class='mathjax-inline'>\(d_\T (v) = \{x : \Conc (v,x)\}\)</span>. The translation <span class='mathjax-inline'>\(\tr {\cdot }_I\)</span> sends a
+formula of <span class='mathjax-inline'>\(\Lang ^\forall (\Pi )\)</span> and an assignment <span class='mathjax-inline'>\(g\)</span> to a condition on indices: <span class='mathjax-inline'>\(\tr {P(y_1,\ldots ,y_n)}_I^g(v)\)</span> is <span class='mathjax-inline'>\((g(y_1),\ldots ,g(y_n)) \in I(P,v)\)</span>, <span class='mathjax-inline'>\(\tr {y = z}_I^g\)</span> is <span class='mathjax-inline'>\(\lambda v.\,g(y) = g(z)\)</span>, <span class='mathjax-inline'>\(\tr {\forall y\,\varphi }_I^g\)</span> is <span class='mathjax-inline'>\(\forall ^{\Conc }(\lambda a\,v.\,\tr {\varphi }_I^{g[y\mapsto a]}(v))\)</span>, and the translation
+commutes with the Boolean connectives, <span class='mathjax-inline'>\(\Box \)</span> and <span class='mathjax-inline'>\(\Act \)</span>.
+</p>
+  </div>
+<!-- l. 1136 --><p class='indent'>
+</p>
+  <div class='newtheorem'>
+<!-- l. 1138 --><p class='noindent'><span class='head'>
+<a id='x1-14006r10'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 5.10.</span>  </span> <span class='ec-lmri-10x-x-109'>For every </span><span class='mathjax-inline'>\(\varphi \in \Lang ^\forall (\Pi )\)</span><span class='ec-lmri-10x-x-109'>, index </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>and assignment </span><span class='mathjax-inline'>\(g\)</span><span class='ec-lmri-10x-x-109'>, </span><span class='mathjax-inline'>\(\Mod ^\forall _{\T ,I}, v, g \models \varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\tr {\varphi }_I^g(v)\)</span><span class='ec-lmri-10x-x-109'>. Consequently, if </span><span class='mathjax-inline'>\(\RWv {\Kl ^\forall _{\mathrm {u}}} \varphi \)</span><span class='ec-lmri-10x-x-109'>, then
+</span><span class='mathjax-inline'>\(\tr {\varphi }_I^g(\at )\) </span><span class='ec-lmri-10x-x-109'>is a theorem of </span><span class='mathjax-inline'>\(\T \) </span><span class='ec-lmri-10x-x-109'>for every </span><span class='mathjax-inline'>\(I\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(g\)</span><span class='ec-lmri-10x-x-109'>. Moreover, </span><span class='mathjax-inline'>\(\tr {\forall y\,\Act E!y}_I^g(v)\) </span><span class='ec-lmri-10x-x-109'>holds if and only if </span><span class='mathjax-inline'>\(\mathrm {AC}(v)\)</span><span class='ec-lmri-10x-x-109'>.</span>
+</p>
+  </div>
+<!-- l. 1147 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1150 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By induction on <span class='mathjax-inline'>\(\varphi \)</span>, generalizing over <span class='mathjax-inline'>\(v\)</span> and <span class='mathjax-inline'>\(g\)</span>, as in Theorem <a href='#x1-13002r7'>5.7<!-- tex4ht:ref: thm:agreement  --></a>; in the case of <span class='mathjax-inline'>\(\forall y\,\varphi \)</span> both sides
+                                                                                     
+                                                                                     
+range over the objects concrete at <span class='mathjax-inline'>\(v\)</span>. The last claim holds by the first and Theorem <a href='#x1-5004r4'>4.4<!-- tex4ht:ref: thm:q-truths  --></a>(ii), since
+<span class='mathjax-inline'>\(E!y\)</span> holds at <span class='mathjax-inline'>\(v\)</span> under <span class='mathjax-inline'>\(g\)</span> exactly when <span class='mathjax-inline'>\(\Conc (v, g(y))\)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1157 --><p class='indent'>  The possibilist quantifier of <span class='mathjax-inline'>\(\T \)</span> commutes with <span class='mathjax-inline'>\(\Box \)</span>: for every binary condition <span class='mathjax-inline'>\(\varphi \)</span> and index <span class='mathjax-inline'>\(w\)</span>, <span class='mathjax-inline'>\(\forall x\,(\Box \varphi (x))(w) \leftrightarrow \Box (\lambda v.\,\forall x\,\varphi (x,v))(w)\)</span>, so both the
+Barcan formula <span class='cite'>[<a href='#Xbarcan1946'>1</a>]</span> and its converse hold for it. For the actualist quantifier they are conditions on the
+domains. Let <span class='mathjax-inline'>\(\mathrm {BF}_\varphi (w)\)</span> be <span class='mathjax-inline'>\(\forall ^{\Conc }(\lambda x.\,\Box \varphi (x))(w) \to (\Box \forall ^{\Conc }\varphi )(w)\)</span> and let <span class='mathjax-inline'>\(\mathrm {CBF}_\varphi (w)\)</span> be its converse.
+</p>
+  <div class='newtheorem'>
+<!-- l. 1168 --><p class='noindent'><span class='head'>
+<a id='x1-14007r11'></a>
+<span class='ec-lmbx-10x-x-109'>Proposition 5.11.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>, for every index </span><span class='mathjax-inline'>\(w\)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\mathrm {BF}_\varphi (w)\) </span><span class='ec-lmri-10x-x-109'>holds for every </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\Conc (v,x) \to \Conc (w,x)\) </span><span class='ec-lmri-10x-x-109'>for all </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(x\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\mathrm {CBF}_\varphi (w)\) </span><span class='ec-lmri-10x-x-109'>holds for every </span><span class='mathjax-inline'>\(\varphi \) </span><span class='ec-lmri-10x-x-109'>if and only if </span><span class='mathjax-inline'>\(\Conc (w,x) \to \Conc (v,x)\) </span><span class='ec-lmri-10x-x-109'>for all </span><span class='mathjax-inline'>\(v\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(x\)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 1177 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1180 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) Suppose that every possible domain is included in the domain at <span class='mathjax-inline'>\(w\)</span>, and that <span class='mathjax-inline'>\(\Box \varphi (x)\)</span> holds
+at <span class='mathjax-inline'>\(w\)</span> for every <span class='mathjax-inline'>\(x\)</span> concrete at <span class='mathjax-inline'>\(w\)</span>. If <span class='mathjax-inline'>\(x\)</span> is concrete at an index <span class='mathjax-inline'>\(v\)</span>, then <span class='mathjax-inline'>\(x\)</span> is concrete at <span class='mathjax-inline'>\(w\)</span>, so <span class='mathjax-inline'>\(\varphi (x,v)\)</span>; this gives <span class='mathjax-inline'>\(\Box \forall ^{\Conc }\varphi \)</span> at <span class='mathjax-inline'>\(w\)</span>.
+Conversely, take <span class='mathjax-inline'>\(\varphi (x,v) = \Conc (w,x)\)</span>: the antecedent holds trivially, and the consequent is the inclusion. (ii) If the
+domain at <span class='mathjax-inline'>\(w\)</span> is included in every domain, then <span class='mathjax-inline'>\(\Box \forall ^{\Conc }\varphi \)</span> yields <span class='mathjax-inline'>\(\varphi (x)\)</span> at every index for every <span class='mathjax-inline'>\(x\)</span> concrete at <span class='mathjax-inline'>\(w\)</span>.
+Conversely, take <span class='mathjax-inline'>\(\varphi = \Conc '\)</span>: the antecedent holds by Theorem <a href='#x1-14001r8'>5.8<!-- tex4ht:ref: thm:theory-quantified  --></a>(i), and the consequent is the inclusion.
+<span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1193 --><p class='indent'>  The theory does not decide whether the domain of concrete objects varies. The model of the next
+section shows that it may.
+  
+</p>
+  <h3 class='sectionHead' id='a-model-of-the-theory'><span class='titlemark'>6. </span>   <a id='x1-150006'></a>A model of the theory</h3>
+<!-- l. 1199 --><p class='noindent'>We construct a model <span class='mathjax-inline'>\(\N \)</span> of <span class='mathjax-inline'>\(\T \)</span>. Let <span class='mathjax-inline'>\(\mathbb {B} = \{0,1\}\)</span> be a set of two valuations, with <span class='mathjax-inline'>\(1\)</span> the actual valuation. A proposition
+is a pair <span class='mathjax-inline'>\(p = (|p|, t)\)</span> of a set <span class='mathjax-inline'>\(|p| \subseteq \mathbb {B}\)</span> of valuations and a <span class='ec-lmri-10x-x-109'>tag </span><span class='mathjax-inline'>\(t \in \{0,1\}\)</span>. For <span class='mathjax-inline'>\(b \in \mathbb {B}\)</span> let <span class='mathjax-inline'>\(S_b = \{p : b \in |p|\}\)</span>. </p>
+         <ul class='itemize1'>
+       <li class='itemize'>   <span class='mathjax-inline'>\(\Prop = \Pty = \mathcal {P}(\mathbb {B}) \times \{0,1\}\)</span>, and <span class='mathjax-inline'>\(\VAC \)</span> is the identity. The operations act on the sets of valuations as the Boolean
+       operations and combine the tags by maximum: <span class='mathjax-inline'>\(\pneg (P,t) = (\mathbb {B} \setminus P, t)\)</span>, <span class='mathjax-inline'>\((P,t) \pand (Q,u) = (P \cap Q, \max (t,u))\)</span>, <span class='mathjax-inline'>\((P,t) \por (Q,u) = (P \cup Q, \max (t,u))\)</span>, <span class='mathjax-inline'>\(p \pimp q = \pneg p \por q\)</span> and <span class='mathjax-inline'>\(p \piff q = (p \pimp q) \pand (q \pimp p)\)</span>.
+         </li>
+       <li class='itemize'>   <span class='mathjax-inline'>\(\Dom = \{\iota _b : b \in \mathbb {B}\} \sqcup \{\alpha _S : S \subseteq \Pty \}\)</span>. The elements <span class='mathjax-inline'>\(\iota _b\)</span> are the <span class='ec-lmri-10x-x-109'>indices </span>and the elements <span class='mathjax-inline'>\(\alpha _S\)</span> are the <span class='ec-lmri-10x-x-109'>abstract objects</span>.
+         </li>
+       <li class='itemize'>   <span class='mathjax-inline'>\(\Conc (w,\iota _b)\)</span> holds if and only if <span class='mathjax-inline'>\(w = \iota _0\)</span> or <span class='mathjax-inline'>\(b = 1\)</span>, and <span class='mathjax-inline'>\(\Conc (w,\alpha _S)\)</span> never holds. Thus only <span class='mathjax-inline'>\(\iota _1\)</span> is concrete at <span class='mathjax-inline'>\(\at \)</span>, and both
+       indices are concrete at <span class='mathjax-inline'>\(\iota _0\)</span>. <span class='mathjax-inline'>\(\Enc (\iota _b, F)\)</span> never holds, <span class='mathjax-inline'>\(\Enc (\alpha _S, F)\)</span> holds if and only if <span class='mathjax-inline'>\(F \in S\)</span>, and <span class='mathjax-inline'>\(\Encp (x,p)\)</span> holds if and only if <span class='mathjax-inline'>\(\Enc (x,p)\)</span>.
+         </li>
+       <li class='itemize'>   <span class='mathjax-inline'>\(x \models p\)</span> if and only if <span class='mathjax-inline'>\(\Encp (x,p)\)</span>; thus <span class='mathjax-inline'>\(\alpha _S \models p\)</span> if and only if <span class='mathjax-inline'>\(p \in S\)</span>.
+         </li>
+       <li class='itemize'>   <span class='mathjax-inline'>\(\Obt (\iota _b, p)\)</span> if and only if <span class='mathjax-inline'>\(b \in |p|\)</span>, and <span class='mathjax-inline'>\(\Obt (\alpha _S, p)\)</span> if and only if <span class='mathjax-inline'>\(1 \in |p|\)</span>.
+         </li>
+       <li class='itemize'>   <span class='mathjax-inline'>\(\at = \iota _1\)</span>.</li></ul>
+<!-- l. 1228 --><p class='noindent'>Obtaining ignores the tag. Since every property is of the form <span class='mathjax-inline'>\(\VAC (p)\)</span>, the situations of <span class='mathjax-inline'>\(\N \)</span> are exactly the
+abstract objects <span class='mathjax-inline'>\(\alpha _S\)</span>. The actual world is <span class='mathjax-inline'>\(\aw = \alpha _{S_1}\)</span>, since <span class='mathjax-inline'>\(\Obt (\iota _1, p)\)</span> if and only if <span class='mathjax-inline'>\(1 \in |p|\)</span>, and the meet and join of <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are <span class='mathjax-inline'>\(\alpha _{\{F : \Enc (x,F) \wedge \Enc (y,F)\}}\)</span> and
+<span class='mathjax-inline'>\(\alpha _{\{F : \Enc (x,F) \vee \Enc (y,F)\}}\)</span>.
+</p>
+  <div class='newtheorem'>
+<!-- l. 1235 --><p class='noindent'><span class='head'>
+<a id='x1-15001r1'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 6.1.</span>  </span> <span class='mathjax-inline'>\(\N \) </span><span class='ec-lmri-10x-x-109'>satisfies every axiom of </span><span class='mathjax-inline'>\(\T \)</span><span class='ec-lmri-10x-x-109'>. Consequently, </span><span class='mathjax-inline'>\(\T \) </span><span class='ec-lmri-10x-x-109'>is consistent relative to higher-order
+logic.</span>
+</p>
+  </div>
+<!-- l. 1239 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1242 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>We verify the axiom groups in turn. <a href='#x1-80011'>(T1)<!-- tex4ht:ref: ax:boolean  --></a> holds because <span class='mathjax-inline'>\(\mathcal {P}(\mathbb {B})\)</span> is a Boolean algebra, negation
+preserves tags, and maximum is commutative and associative. <a href='#x1-80022'>(T2)<!-- tex4ht:ref: ax:encoding  --></a> holds by definition. <a href='#x1-80033'>(T3)<!-- tex4ht:ref: ax:obtains  --></a>
+holds because, for fixed <span class='mathjax-inline'>\(v\)</span>, <span class='mathjax-inline'>\(\Obt (v,\cdot )\)</span> is membership of a fixed valuation, and because <span class='mathjax-inline'>\(\VAC \)</span> is the identity.
+For <a href='#x1-80044'>(T4)<!-- tex4ht:ref: ax:abstract  --></a>: every index is concrete at <span class='mathjax-inline'>\(\iota _0\)</span>, hence ordinary, and encodes no property; no <span class='mathjax-inline'>\(\alpha _S\)</span> is concrete
+at any index, so every <span class='mathjax-inline'>\(\alpha _S\)</span> is abstract. Comprehension for a condition <span class='mathjax-inline'>\(\varphi \)</span> is witnessed by <span class='mathjax-inline'>\(\alpha _{\{F : \varphi (F)\}}\)</span>, and abstract
+objects encoding the same properties have the same index set <span class='mathjax-inline'>\(S\)</span> and are therefore identical. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+                                                                                     
+                                                                                     
+  <div class='newtheorem'>
+<!-- l. 1257 --><p class='noindent'><span class='head'>
+<a id='x1-15002r2'></a>
+<span class='ec-lmbx-10x-x-109'>Theorem 6.2.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\N \)</span><span class='ec-lmri-10x-x-109'>:</span>
+         </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+    <span class='ec-lmri-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='mathjax-inline'>\(\aw = \alpha _{S_1}\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(\alpha _{S_0}\) </span><span class='ec-lmri-10x-x-109'>are distinct worlds;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>the proposition </span><span class='mathjax-inline'>\(c = (\{1\}, 0)\) </span><span class='ec-lmri-10x-x-109'>is contingent: it obtains at </span><span class='mathjax-inline'>\(\iota _1\) </span><span class='ec-lmri-10x-x-109'>and does not obtain at </span><span class='mathjax-inline'>\(\iota _0\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>the situation </span><span class='mathjax-inline'>\(\alpha _\varnothing \) </span><span class='ec-lmri-10x-x-109'>is partial and possible but is not a world, and </span><span class='mathjax-inline'>\(\alpha _\varnothing \partof \aw \) </span><span class='ec-lmri-10x-x-109'>with </span><span class='mathjax-inline'>\(\alpha _\varnothing \neq \aw \)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(iv)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>the situation </span><span class='mathjax-inline'>\(\alpha _{\Pty }\) </span><span class='ec-lmri-10x-x-109'>is not possible;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(v)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>there are both ordinary and abstract objects;</span>
+         </dd><dt class='enumerate-enumitem'>
+   <span class='ec-lmri-10x-x-109'>(vi)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>the propositions </span><span class='mathjax-inline'>\(c\) </span><span class='ec-lmri-10x-x-109'>and </span><span class='mathjax-inline'>\(c' = (\{1\}, 1)\) </span><span class='ec-lmri-10x-x-109'>are distinct but necessarily equivalent, and the possible situation
+       </span><span class='mathjax-inline'>\(\alpha _{\{c\}}\) </span><span class='ec-lmri-10x-x-109'>makes </span><span class='mathjax-inline'>\(c\) </span><span class='ec-lmri-10x-x-109'>true but not </span><span class='mathjax-inline'>\(c'\)</span><span class='ec-lmri-10x-x-109'>;</span>
+         </dd><dt class='enumerate-enumitem'>
+  <span class='ec-lmri-10x-x-109'>(vii)</span> </dt><dd class='enumerate-enumitem'><span class='ec-lmri-10x-x-109'>the domain of concrete objects grows: </span><span class='mathjax-inline'>\(\iota _0\) </span><span class='ec-lmri-10x-x-109'>is concrete at </span><span class='mathjax-inline'>\(\iota _0\) </span><span class='ec-lmri-10x-x-109'>but not at </span><span class='mathjax-inline'>\(\at \)</span><span class='ec-lmri-10x-x-109'>.</span></dd></dl>
+  </div>
+<!-- l. 1275 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1278 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>(i) The index <span class='mathjax-inline'>\(\iota _b\)</span> witnesses <span class='mathjax-inline'>\(\World (\alpha _{S_b})\)</span>, and <span class='mathjax-inline'>\(c \in S_1 \setminus S_0\)</span>. (ii) is immediate. (iii) <span class='mathjax-inline'>\(\alpha _\varnothing \)</span> makes neither <span class='mathjax-inline'>\(c\)</span> nor <span class='mathjax-inline'>\(\pneg c\)</span> true; it is
+possible because it makes nothing true; it is not a world by Theorem <a href='#x1-10001r2'>5.2<!-- tex4ht:ref: thm:worlds  --></a>(iii), since it is not
+maximal; and it encodes no property, so it is a part of every object. (iv) <span class='mathjax-inline'>\(\alpha _{\Pty }\)</span> makes both <span class='mathjax-inline'>\(c\)</span> and <span class='mathjax-inline'>\(\pneg c\)</span>
+true, so it is not consistent, and hence not possible by Theorem <a href='#x1-10001r2'>5.2<!-- tex4ht:ref: thm:worlds  --></a>(iv). (v) The indices are
+ordinary and the <span class='mathjax-inline'>\(\alpha _S\)</span> are abstract. (vi) <span class='mathjax-inline'>\(c\)</span> and <span class='mathjax-inline'>\(c'\)</span> differ in their tag, and <span class='mathjax-inline'>\(\Obt (v, c)\)</span> and <span class='mathjax-inline'>\(\Obt (v, c')\)</span> both depend only on <span class='mathjax-inline'>\(\{1\}\)</span>.
+The situation <span class='mathjax-inline'>\(\alpha _{\{c\}}\)</span> makes only <span class='mathjax-inline'>\(c\)</span> true, and <span class='mathjax-inline'>\(c\)</span> obtains at <span class='mathjax-inline'>\(\iota _1\)</span>. (vii) is immediate from the definition of <span class='mathjax-inline'>\(\Conc \)</span>. <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1293 --><p class='indent'>  By part (vi), the identities <a href='#x1-80011'>(T1)<!-- tex4ht:ref: ax:boolean  --></a> do not make the propositions of <span class='mathjax-inline'>\(\T \)</span> intensional: necessarily
+equivalent propositions may be distinct, and situations may distinguish them. Truth in a situation is
+therefore hyperintensional in <span class='mathjax-inline'>\(\N \)</span>, as in Zalta’s theory, although the propositional identities hold.
+Figure <a href='#some-situations-of-n-ordered-by-parthood-a-line-rises-from-a-part-to-a-whole-the-worlds-w-and-s-are-the-maximal-possible-situations-and-their-meet-makes-true-exactly-the-propositions-true-at-both-valuations-f-makes-everything-true-and-is-impossible-the-situations-c-and-c-are-distinct-although-c-and-c-are-necessarily-equivalent-a-dashed-arrow-leads-from-a-world-to-the-index-whose-obtaining-it-matches-the-indices-are-ordinary-objects-and-encode-nothing'>3<!-- tex4ht:ref: fig:situations  --></a> shows the situations of Theorem <a href='#x1-15002r2'>6.2<!-- tex4ht:ref: thm:nondegenerate  --></a> and their relations.
+</p>
+  <figure class='figure' id='x1-150103'><span id='some-situations-of-n-ordered-by-parthood-a-line-rises-from-a-part-to-a-whole-the-worlds-w-and-s-are-the-maximal-possible-situations-and-their-meet-makes-true-exactly-the-propositions-true-at-both-valuations-f-makes-everything-true-and-is-impossible-the-situations-c-and-c-are-distinct-although-c-and-c-are-necessarily-equivalent-a-dashed-arrow-leads-from-a-world-to-the-index-whose-obtaining-it-matches-the-indices-are-ordinary-objects-and-encode-nothing'></span> 
+
+                                                                                     
+                                                                                     
+
+                                                                                     
+                                                                                     
+<!-- l. 1303 --><p class='noindent'><img alt='[Picture]' src='main2x.svg' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 3: </span><span class='content'>Some situations of <span class='mathjax-inline'>\(\N \)</span>, ordered by parthood: a line rises from a part to a whole. The
+worlds <span class='mathjax-inline'>\(\aw \)</span> and <span class='mathjax-inline'>\(\alpha _{S_0}\)</span> are the maximal possible situations, and their meet makes true exactly the
+propositions true at both valuations; <span class='mathjax-inline'>\(\alpha _{\Pty }\)</span> makes everything true and is impossible. The situations <span class='mathjax-inline'>\(\alpha _{\{c\}}\)</span>
+and <span class='mathjax-inline'>\(\alpha _{\{c'\}}\)</span> are distinct, although <span class='mathjax-inline'>\(c\)</span> and <span class='mathjax-inline'>\(c'\)</span> are necessarily equivalent. A dashed arrow leads from a world
+to the index whose obtaining it matches; the indices are ordinary objects and encode nothing.</span></figcaption><!-- tex4ht:label?: x1-150103  -->
+                                                                                     
+                                                                                     
+  </figure>
+  <div class='newtheorem'>
+<!-- l. 1345 --><p class='noindent'><span class='head'>
+<a id='x1-15011r3'></a>
+<span class='ec-lmbx-10x-x-109'>Corollary 6.3.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\N \)</span><span class='ec-lmri-10x-x-109'>, the condition </span><span class='mathjax-inline'>\(\Obt (\at ,c) \leftrightarrow \Act (\lambda v.\,\Obt (v,c))(\at )\) </span><span class='ec-lmri-10x-x-109'>holds, but its necessitation fails: the proposition </span><span class='mathjax-inline'>\(c\) </span><span class='ec-lmri-10x-x-109'>does not
+obtain at the index </span><span class='mathjax-inline'>\(\iota _0\)</span><span class='ec-lmri-10x-x-109'>, although it actually obtains.</span>
+</p>
+  </div>
+<!-- l. 1351 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1354 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By Theorem <a href='#x1-12001r5'>5.5<!-- tex4ht:ref: thm:theory-actuality  --></a> and Theorem <a href='#x1-15002r2'>6.2<!-- tex4ht:ref: thm:nondegenerate  --></a>(ii). <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1358 --><p class='indent'>  Corollary <a href='#x1-15011r3'>6.3<!-- tex4ht:ref: cor:contingent-truth  --></a> exhibits the phenomenon of Section <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> in a model of the full theory, in which
+situations may be partial, there is more than one world, and ordinary and abstract objects coexist.
+By Proposition <a href='#x1-11001r3'>5.3<!-- tex4ht:ref: prop:collapse  --></a>, no model of <span class='mathjax-inline'>\(\T ^-\)</span> has two distinct worlds.
+</p>
+  <div class='newtheorem'>
+<!-- l. 1364 --><p class='noindent'><span class='head'>
+<a id='x1-15012r4'></a>
+<span class='ec-lmbx-10x-x-109'>Corollary 6.4.</span>  </span> <span class='ec-lmri-10x-x-109'>In </span><span class='mathjax-inline'>\(\N \)</span><span class='ec-lmri-10x-x-109'>, “everything concrete is actually concrete” holds at </span><span class='mathjax-inline'>\(\at \)</span><span class='ec-lmri-10x-x-109'>, but its necessitation
+fails, and so does the necessitation of the commutation </span><span class='mathjax-inline'>\(\mathrm {CC}\)</span><span class='ec-lmri-10x-x-109'>: the object </span><span class='mathjax-inline'>\(\iota _0\) </span><span class='ec-lmri-10x-x-109'>is concrete at </span><span class='mathjax-inline'>\(\iota _0\) </span><span class='ec-lmri-10x-x-109'>but not
+actually concrete.</span>
+</p>
+  </div>
+<!-- l. 1370 --><p class='indent'>
+</p>
+  <div class='proof'>
+<!-- l. 1373 --><p class='indent'>  <span class='head'>
+<span class='ec-lmri-10x-x-109'>Proof.</span> </span>By Theorem <a href='#x1-14001r8'>5.8<!-- tex4ht:ref: thm:theory-quantified  --></a> and Theorem <a href='#x1-15002r2'>6.2<!-- tex4ht:ref: thm:nondegenerate  --></a>(vii). <span class='qed'><span class='msam-10x-x-109'>□</span></span>
+</p>
+  </div>
+<!-- l. 1377 --><p class='indent'>  By Proposition <a href='#x1-14007r11'>5.11<!-- tex4ht:ref: prop:barcan  --></a>, both Barcan formulas fail in <span class='mathjax-inline'>\(\N \)</span> for the actualist quantifier: <span class='mathjax-inline'>\(\mathrm {BF}\)</span> fails at <span class='mathjax-inline'>\(\at \)</span>, for <span class='mathjax-inline'>\(\varphi (x,v) = \Conc (\at ,x)\)</span>,
+because <span class='mathjax-inline'>\(\iota _0\)</span> could be concrete without being actually concrete, and <span class='mathjax-inline'>\(\mathrm {CBF}\)</span> fails at <span class='mathjax-inline'>\(\iota _0\)</span>, for <span class='mathjax-inline'>\(\varphi = \Conc '\)</span>, because <span class='mathjax-inline'>\(\iota _0\)</span> is concrete
+there but not at <span class='mathjax-inline'>\(\at \)</span>. Both hold for the possibilist quantifier.
+                                                                                     
+                                                                                     
+</p><!-- l. 1384 --><p class='indent'>  The domains of concrete objects in <span class='mathjax-inline'>\(\N \)</span> are those of the model <span class='mathjax-inline'>\(\mathfrak {G}\)</span> of Section <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a>, with <span class='mathjax-inline'>\(\iota _b\)</span> in place of <span class='mathjax-inline'>\(b\)</span>. As
+there, the failure of necessitation in Corollary <a href='#x1-15012r4'>6.4<!-- tex4ht:ref: cor:q-contingent-truth  --></a> owes nothing to which propositions obtain: it is
+produced by the variation of the domain alone.
+  
+</p>
+  <h3 class='sectionHead' id='related-work'><span class='titlemark'>7. </span>   <a id='x1-160007'></a>Related work</h3>
+<!-- l. 1394 --><p class='noindent'>The actuality operator and its semantics are due to Crossley and Humberstone <span class='cite'>[<a href='#Xcrossley1977'>4</a>]</span>. The distinction
+between real-world and general validity, and the failure of necessitation for the former, are due
+to Davies and Humberstone <span class='cite'>[<a href='#Xdavies1980'>5</a>]</span>, who also introduced the operator “fixedly”. Kaplan’s
+logic of demonstratives <span class='cite'>[<a href='#Xkaplan1989'>9</a>]</span> exhibits a closely related phenomenon: sentences true in every
+context of utterance that nonetheless express contingent propositions. Zalta <span class='cite'>[<a href='#Xzalta1988'>16</a>]</span> argued that
+real-world validity explicates logical truth, so that some logical truths are not necessary;
+Hanson <span class='cite'>[<a href='#Xhanson2006'>8</a>]</span> defended general validity, and Nelson and Zalta <span class='cite'>[<a href='#Xnelson2012'>13</a>]</span> replied. The results of
+Section <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> are neutral between these positions. They make precise what each position is
+committed to, and they identify the necessary truth associated with the actuality biconditional
+(Corollary <a href='#x1-3017r7'>3.7<!-- tex4ht:ref: cor:actually-necessary  --></a>).
+</p><!-- l. 1410 --><p class='indent'>  The theory of Section <a href='#actuality-in-a-theory-of-situations-and-worlds'>5<!-- tex4ht:ref: sec:theory  --></a> follows Zalta’s theory of abstract objects <span class='cite'>[<a href='#Xzalta1983'>14</a>, <a href='#Xzalta1988book'>15</a>]</span> and his treatment of
+situations and worlds <span class='cite'>[<a href='#Xzalta1993'>17</a>]</span>. Fitelson and Zalta <span class='cite'>[<a href='#Xfitelson2007'>7</a>]</span> verified a number of theorems of situation and world
+theory with an automated reasoning system. Kirchner, Benzmüller and Zalta <span class='cite'>[<a href='#Xkirchner2019'>10</a>, <a href='#Xkirchner2020'>11</a>]</span> embedded the
+higher-order fragment of Zalta’s <span class='ec-lmri-10x-x-109'>Principia Logico-Metaphysica</span>, which includes an actuality operator,
+in Isabelle/HOL by the method of shallow semantical embeddings <span class='cite'>[<a href='#Xbenzmuller2013'>2</a>]</span>. Their embedding
+distinguishes modally strict theorems, to which necessitation applies, from theorems that
+depend on the axioms of actuality, and its construction led to the discovery and resolution
+of a paradox in the theory. The present work differs in treating real-world and general
+validity as properties of formulas relative to arbitrary classes of models, in characterizing
+exactly when the actuality biconditional is necessary, and in exhibiting the phenomenon in
+a model of a theory of situations that separates truth in a situation from truth at an
+index.
+</p><!-- l. 1428 --><p class='indent'>  Linsky and Zalta <span class='cite'>[<a href='#Xlinsky1994'>12</a>]</span> defended the simplest quantified modal logic, with a constant domain, the
+Barcan formula and its converse, by reading the contingency of existence as the contingency of
+concreteness: what could have been concrete is not thereby a merely possible object, but a necessarily
+existing object that is contingently nonconcrete. The treatment of quantification in Section <a href='#actualist-quantification'>5.8<!-- tex4ht:ref: sec:theory-quantified  --></a>
+formalizes this reading. The quantifiers of <span class='mathjax-inline'>\(\T \)</span> range over a constant domain and satisfy both
+Barcan formulas, while actualist quantification is quantification restricted to the concrete
+objects at an index; for it, the Barcan formulas are conditions on how the domains vary
+(Proposition <a href='#x1-14007r11'>5.11<!-- tex4ht:ref: prop:barcan  --></a>), and both fail in <span class='mathjax-inline'>\(\N \)</span>. The quantified contingent logical truths of Section <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a>
+then arise, as Linsky and Zalta’s reading predicts, from contingent concreteness alone
+(Corollary <a href='#x1-15012r4'>6.4<!-- tex4ht:ref: cor:q-contingent-truth  --></a>).
+  
+</p>
+  <h3 class='sectionHead' id='conclusion'><span class='titlemark'>8. </span>   <a id='x1-170008'></a>Conclusion</h3>
+<!-- l. 1447 --><p class='noindent'>For every class of models, general validity is closed under necessitation and real-world validity is not,
+and the two notions separate on every class containing a two-world model. The actuality
+biconditional is real-world valid, its necessitation holds exactly where its argument is
+                                                                                     
+                                                                                     
+constant, and its actualization is generally valid. These facts carry over to quantified modal
+logic with variable domains, where “everything actually exists” is real-world valid but
+not necessary, even when every predicate is rigid, while “everything exists” is generally
+valid.
+</p><!-- l. 1457 --><p class='indent'>  The same holds for the definable actuality operator of a theory of situations and worlds. That
+theory is a model of the logic of actuality, and it has a non-degenerate model in which the
+biconditional for a contingent proposition is true but not necessary. The theory requires truth in a
+situation to be distinguished from truth at an index. Situations, the actual world, and meet and join
+are defined as in Zalta’s theory, and the principles that govern them are theorems; the only postulate
+this adds to the theory of encoding and abstract objects is that equal vacuous properties have the
+same obtaining conditions, which in Zalta’s theory follows from <span class='mathjax-inline'>\(\beta \)</span>-conversion. Although
+the propositional identities hold, the theory does not make propositions intensional: its
+model has distinct but necessarily equivalent propositions, and situations that distinguish
+them.
+</p><!-- l. 1471 --><p class='indent'>  The domain of <span class='mathjax-inline'>\(\T \)</span> is constant, but concreteness is relative to an index, and actualist quantification
+over the concrete objects at an index is definable. With it, <span class='mathjax-inline'>\(\T \)</span> is a model of quantified modal logic with
+variable domains, and the quantified contingent truths of Section <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a> arise within the theory:
+“everything concrete is actually concrete” holds at the actual index, and in the model of <span class='mathjax-inline'>\(\T \)</span> it is not
+necessary. The possibilist quantifiers satisfy both Barcan formulas, as in the simplest quantified
+modal logic of Linsky and Zalta, while for the actualist quantifier the Barcan formulas
+are conditions on the domains, and both fail in the model. No postulate is needed for
+this.
+</p><!-- l. 1483 --><p class='indent'>  One direction remains. With a primitive exemplification relation satisfying <span class='mathjax-inline'>\(\beta \)</span>-conversion, the
+remaining postulate on vacuous properties should become derivable, as it is in Zalta’s
+theory.
+  
+</p>
+  <h3 class='sectionHead' id='mechanical-verification'><span class='titlemark'>Appendix A. </span>   <a id='x1-18000A'></a>Mechanical verification</h3>
+<!-- l. 1492 --><p class='noindent'>All definitions and results of Sections <a href='#the-logic-of-actuality'>2<!-- tex4ht:ref: sec:logic  --></a>–<a href='#a-model-of-the-theory'>6<!-- tex4ht:ref: sec:model  --></a> have been formalized and verified in the Lean 4 proof
+assistant <span class='cite'>[<a href='#Xdemoura2021'>6</a>]</span>, together with the correspondence of the schemas D, T, 4, B and 5 to seriality,
+reflexivity, transitivity, symmetry and euclideanness over an arbitrary frame, cited in Section <a href='#s-models-and-universal-models'>3.1<!-- tex4ht:ref: sec:s5-universal  --></a>.
+The formalization is available at <a class='url' href='https://github.com/HanielUlises/Possible-World-Semantics'><span class='ec-lmtt-10x-x-109'>https://github.com/HanielUlises/Possible-World-Semantics</span></a>.
+</p><!-- l. 1501 --><p class='indent'>  The logics of Sections <a href='#the-logic-of-actuality'>2<!-- tex4ht:ref: sec:logic  --></a> and <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a> are formalized as deep embeddings, and the results
+of Sections <a href='#validity-necessitation-and-the-actuality-biconditional'>3<!-- tex4ht:ref: sec:results  --></a> and <a href='#quantified-modal-logic'>4<!-- tex4ht:ref: sec:quantified  --></a> are proved for an arbitrary class of models using only the logic of
+the proof assistant. The theory <span class='mathjax-inline'>\(\T \)</span>, including the actualist quantification of Section <a href='#actualist-quantification'>5.8<!-- tex4ht:ref: sec:theory-quantified  --></a>, is
+formalized as a shallow embedding in which the sorts, the primitive vocabulary and the
+axioms <a href='#x1-80011'>(T1)<!-- tex4ht:ref: ax:boolean  --></a>–<a href='#x1-80044'>(T4)<!-- tex4ht:ref: ax:abstract  --></a> are postulated; there are 34 postulates in all. Objects, situations, the
+actual world, meet and join are defined, as in Section <a href='#actuality-in-a-theory-of-situations-and-worlds'>5<!-- tex4ht:ref: sec:theory  --></a>. Propositions <a href='#x1-11001r3'>5.3<!-- tex4ht:ref: prop:collapse  --></a> and <a href='#x1-11002r4'>5.4<!-- tex4ht:ref: prop:empty  --></a> are
+proved with the additional assumptions of the variant theories as explicit hypotheses.
+The primitives and axioms of <span class='mathjax-inline'>\(\T \)</span> are also bundled into a single structure, with one field for
+each postulate. The postulates themselves are shown to form an instance of it, each field
+being filled by the postulate of the same name, and a check run by the proof assistant
+confirms that every postulate is a field. The model <span class='mathjax-inline'>\(\N \)</span> is formalized independently of the
+postulates of <span class='mathjax-inline'>\(\T \)</span>, as a second instance of the same structure, using only the logic of the
+proof assistant. The proof assistant thus checks that each axiom holds in <span class='mathjax-inline'>\(\N \)</span> with exactly
+                                                                                     
+                                                                                     
+the statement it has in <span class='mathjax-inline'>\(\T \)</span>, and that the notions in terms of which Theorem <a href='#x1-15002r2'>6.2<!-- tex4ht:ref: thm:nondegenerate  --></a> and its
+corollaries are stated coincide with those of <span class='mathjax-inline'>\(\T \)</span>. Table <a href='#formal-counterparts-of-the-main-results'>1<!-- tex4ht:ref: tab:mech  --></a> lists the formal counterparts of the main
+results.
+                                                                                     
+                                                                                     
+</p><!-- l. 1527 --><p class='indent' id='formal-counterparts-of-the-main-results'>  <a id='x1-180011'></a></p><figure class='float'>
+                                                                                     
+                                                                                     
+<div class='tabular'>
+ <table class='tabular' id='TBL-1'><colgroup id='TBL-1-1g'><col id='TBL-1-1' /><col id='TBL-1-2' /></colgroup><tr id='TBL-1-1-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-1-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Result                      </span></td><td class='td10' id='TBL-1-1-2' style='white-space:normal; text-align:left;'> <span class='ec-lmr-10'>Formal counterpart                                                                        </span></td>
+</tr><tr id='TBL-1-2-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-2-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-3001r1'><span class='ec-lmr-10'>3.1</span><!-- tex4ht:ref: prop:closure  --></a>          </td><td class='td10' id='TBL-1-2-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>GValid.rwValid</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>RWValid.mp</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>GValid.mp</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>GValid.nec               </span></td>
+</tr><tr id='TBL-1-3-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-3-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-3005r2'><span class='ec-lmr-10'>3.2</span><!-- tex4ht:ref: thm:rw  --></a>              </td><td class='td10' id='TBL-1-3-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>actuality_rwValid                                             </span></td>
+</tr><tr id='TBL-1-4-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-4-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-3006r3'><span class='ec-lmr-10'>3.3</span><!-- tex4ht:ref: thm:characterization  --></a>              </td><td class='td10' id='TBL-1-4-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_box_actuality                                             </span></td>
+</tr><tr id='TBL-1-5-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-5-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Corollary </span><a href='#x1-3007r4'><span class='ec-lmr-10'>3.4</span><!-- tex4ht:ref: cor:universal  --></a>             </td><td class='td10' id='TBL-1-5-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_box_actuality_universal                                   </span></td>
+</tr><tr id='TBL-1-6-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-6-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-3008r5'><span class='ec-lmr-10'>3.5</span><!-- tex4ht:ref: thm:separation  --></a>              </td><td class='td10' id='TBL-1-6-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>actuality_not_gValid</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>box_actuality_not_rwValid</span><span class='ec-lmr-10'>,                        </span></td>
+</tr><tr id='TBL-1-7-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-7-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-7-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>rwValid_not_closed_under_nec</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>rwValid_strictly_weaker          </span></td>
+</tr><tr id='TBL-1-8-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-8-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-3013r6'><span class='ec-lmr-10'>3.6</span><!-- tex4ht:ref: prop:inert  --></a>          </td><td class='td10' id='TBL-1-8-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>rwValid_act_iff</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>gValid_act_iff</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>act_imp_box_act_gValid         </span></td>
+</tr><tr id='TBL-1-9-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-9-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Lemma </span><a href='#x1-4001r8'><span class='ec-lmr-10'>3.8</span><!-- tex4ht:ref: lem:cell  --></a>                </td><td class='td10' id='TBL-1-9-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_cell                                                      </span></td>
+</tr><tr id='TBL-1-10-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-10-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-4002r9'><span class='ec-lmr-10'>3.9</span><!-- tex4ht:ref: thm:s5-universal  --></a>              </td><td class='td10' id='TBL-1-10-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>rwValid_S5_iff_universal</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>gValid_S5_iff_universal</span><span class='ec-lmr-10'>,                     </span></td>
+</tr><tr id='TBL-1-11-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-11-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-11-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>act_imp_dia_gValid_universal</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>act_imp_dia_not_gValid_S5        </span></td>
+</tr><tr id='TBL-1-12-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-12-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-5003r3'><span class='ec-lmr-10'>4.3</span><!-- tex4ht:ref: prop:q-closure  --></a>          </td><td class='td10' id='TBL-1-12-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>RWValid.gen</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>GValid.gen</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>sat_box_actuality </span><span class='ec-lmr-10'>(quantified)                  </span></td>
+</tr><tr id='TBL-1-13-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-13-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-5004r4'><span class='ec-lmr-10'>4.4</span><!-- tex4ht:ref: thm:q-truths  --></a>              </td><td class='td10' id='TBL-1-13-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_commute</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>commute_gValid_constant</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>sat_allActual</span><span class='ec-lmr-10'>,                   </span></td>
+</tr><tr id='TBL-1-14-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-14-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-14-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_box_allActual</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>allActual_gValid_constant</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>allExist_gValid   </span></td>
+</tr><tr id='TBL-1-15-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-15-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-5010r6'><span class='ec-lmr-10'>4.6</span><!-- tex4ht:ref: thm:q-separation  --></a>              </td><td class='td10' id='TBL-1-15-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>allActual_not_gValid</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>box_allActual_not_rwValid</span><span class='ec-lmr-10'>,                        </span></td>
+</tr><tr id='TBL-1-16-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-16-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-16-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>commute_not_gValid</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>box_commute_not_rwValid                    </span></td>
+</tr><tr id='TBL-1-17-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-17-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-9001r1'><span class='ec-lmr-10'>5.1</span><!-- tex4ht:ref: prop:situations  --></a>          </td><td class='td10' id='TBL-1-17-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>situation_is_object</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>Enc_VAC_complete</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>situation_extensionality</span><span class='ec-lmr-10'>,</span></td>
+</tr><tr id='TBL-1-18-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-18-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-18-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>situation_closed_under_parthood</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>actualWorld_faithful</span><span class='ec-lmr-10'>,              </span></td>
+</tr><tr id='TBL-1-19-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-19-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-19-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>meet_situation</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>TrueIn_meet</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>SitJoin_situation</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>SitJoin_minimal </span></td>
+</tr><tr id='TBL-1-20-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-20-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-10001r2'><span class='ec-lmr-10'>5.2</span><!-- tex4ht:ref: thm:worlds  --></a>              </td><td class='td10' id='TBL-1-20-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>world_index</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>world_TrueIn_neg</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>world_maximal</span><span class='ec-lmr-10'>,                              </span></td>
+</tr><tr id='TBL-1-21-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-21-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-21-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>possible_consistent</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>worldhood_iff</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>actualWorld_is_world        </span></td>
+</tr><tr id='TBL-1-22-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-22-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-11001r3'><span class='ec-lmr-10'>5.3</span><!-- tex4ht:ref: prop:collapse  --></a>          </td><td class='td10' id='TBL-1-22-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>classical_truth_collapse</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>classical_truth_one_situation        </span></td>
+</tr><tr id='TBL-1-23-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-23-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-11002r4'><span class='ec-lmr-10'>5.4</span><!-- tex4ht:ref: prop:empty  --></a>          </td><td class='td10' id='TBL-1-23-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>tautological_worldhood_empty                                  </span></td>
+</tr><tr id='TBL-1-24-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-24-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-12001r5'><span class='ec-lmr-10'>5.5</span><!-- tex4ht:ref: thm:theory-actuality  --></a>              </td><td class='td10' id='TBL-1-24-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>actuality_truth</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>box_actuality_truth_iff</span><span class='ec-lmr-10'>,                                   </span></td>
+</tr><tr id='TBL-1-25-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-25-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-25-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>contingent_actuality_truth_not_necessary                      </span></td>
+</tr><tr id='TBL-1-26-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-26-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-13002r7'><span class='ec-lmr-10'>5.7</span><!-- tex4ht:ref: thm:agreement  --></a>              </td><td class='td10' id='TBL-1-26-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_theoryModel</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>rwValid_holds_actually                        </span></td>
+</tr><tr id='TBL-1-27-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-27-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-14001r8'><span class='ec-lmr-10'>5.8</span><!-- tex4ht:ref: thm:theory-quantified  --></a>              </td><td class='td10' id='TBL-1-27-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>everythingActuallyConcrete_actual</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>concreteCommute_actual</span><span class='ec-lmr-10'>,        </span></td>
+</tr><tr id='TBL-1-28-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-28-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-28-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>box_everythingConcrete</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>box_everythingActuallyConcrete_iff</span><span class='ec-lmr-10'>,       </span></td>
+</tr><tr id='TBL-1-29-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-29-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-29-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>everythingActuallyConcrete_not_necessary</span><span class='ec-lmr-10'>,                                  </span></td>
+</tr><tr id='TBL-1-30-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-30-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-30-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>concreteCommute_not_necessary                                 </span></td>
+</tr><tr id='TBL-1-31-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-31-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Proposition </span><a href='#x1-14007r11'><span class='ec-lmr-10'>5.11</span><!-- tex4ht:ref: prop:barcan  --></a>         </td><td class='td10' id='TBL-1-31-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>possibilist_barcan</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>barcan_iff</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>converseBarcan_iff</span><span class='ec-lmr-10'>,                    </span></td>
+</tr><tr id='TBL-1-32-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-32-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-32-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.barcan_fails</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>Model.converseBarcan_fails                 </span></td>
+</tr><tr id='TBL-1-33-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-33-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorem </span><a href='#x1-14006r10'><span class='ec-lmr-10'>5.10</span><!-- tex4ht:ref: thm:q-agreement  --></a>            </td><td class='td10' id='TBL-1-33-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_quantTheoryModel</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>rwValid_holds_actually_quantified</span><span class='ec-lmr-10'>,           </span></td>
+</tr><tr id='TBL-1-34-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-34-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-34-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>sat_allActual_theory                                          </span></td>
+</tr><tr id='TBL-1-35-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-35-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Theorems </span><a href='#x1-15001r1'><span class='ec-lmr-10'>6.1</span><!-- tex4ht:ref: thm:model  --></a> <span class='ec-lmr-10'>and </span><a href='#x1-15002r2'><span class='ec-lmr-10'>6.2</span><!-- tex4ht:ref: thm:nondegenerate  --></a>  </td><td class='td10' id='TBL-1-35-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Spec.Theory</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>developmentTheory</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>Model.theory</span><span class='ec-lmr-10'>,                              </span></td>
+</tr><tr id='TBL-1-36-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-36-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-36-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.consistent</span><span class='ec-lmr-10'>, </span><span class='ec-lmtt-10'>Model.nondegenerate</span><span class='ec-lmr-10'>,                                        </span></td>
+</tr><tr id='TBL-1-37-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-37-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-37-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.hyperintensional                                        </span></td>
+</tr><tr id='TBL-1-38-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-38-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Corollary </span><a href='#x1-15011r3'><span class='ec-lmr-10'>6.3</span><!-- tex4ht:ref: cor:contingent-truth  --></a>             </td><td class='td10' id='TBL-1-38-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.contingent_logical_truth                                </span></td>
+</tr><tr id='TBL-1-39-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-39-1' style='white-space:normal; text-align:left;'><span class='ec-lmr-10'>Corollary </span><a href='#x1-15012r4'><span class='ec-lmr-10'>6.4</span><!-- tex4ht:ref: cor:q-contingent-truth  --></a>             </td><td class='td10' id='TBL-1-39-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.quantified_contingent_logical_truth</span><span class='ec-lmr-10'>,                                </span></td>
+</tr><tr id='TBL-1-40-' style='vertical-align:baseline;'><td class='td01' id='TBL-1-40-1' style='white-space:normal; text-align:left;'>                    </td><td class='td10' id='TBL-1-40-2' style='white-space:normal; text-align:left;'> <span class='ec-lmtt-10'>Model.growing_domain                                          </span></td>
+
+</tr></table>                                                                 </div>
+<figcaption class='caption'><span class='id'>Table 1: </span><span class='content'>Formal counterparts of the main results.</span></figcaption><!-- tex4ht:label?: x1-180011  -->
+                                                                                     
+                                                                                     
+  </figure>
+  
+  <h3 class='sectionHead' id='references'>  <a id='x1-19000'></a>References</h3>
+<!-- l. 8 --><p class='noindent'>
+   </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
+ <span class='ec-lmr-9'>1.</span> </dt><dd><a id='Xbarcan1946'></a><span class='ec-lmr-9'>Ruth C. Barcan, </span><span class='ec-lmri-9'>A functional calculus of first order based on strict implication</span><span class='ec-lmr-9'>, The Journal of Symbolic
+   Logic </span><span class='ec-lmbx-9'>11 </span><span class='ec-lmr-9'>(1946), no. 1, 1–16.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>2.</span> </dt><dd><a id='Xbenzmuller2013'></a><span class='ec-lmr-9'>Christoph Benzmüller and Lawrence C. Paulson, </span><span class='ec-lmri-9'>Quantified multimodal logics in simple type theory</span><span class='ec-lmr-9'>, Logica
+   Universalis </span><span class='ec-lmbx-9'>7 </span><span class='ec-lmr-9'>(2013), no. 1, 7–20.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>3.</span> </dt><dd><a id='Xblackburn2001'></a><span class='ec-lmr-9'>Patrick Blackburn, Maarten de Rijke, and Yde Venema, </span><span class='ec-lmri-9'>Modal logic</span><span class='ec-lmr-9'>, Cambridge Tracts in Theoretical
+   Computer Science, vol. 53, Cambridge University Press, Cambridge, 2001.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>4.</span> </dt><dd><a id='Xcrossley1977'></a><span class='ec-lmr-9'>John N. Crossley and I. Lloyd Humberstone, </span><span class='ec-lmri-9'>The logic of “actually”</span><span class='ec-lmr-9'>, Reports on Mathematical Logic </span><span class='ec-lmbx-9'>8
+   </span><span class='ec-lmr-9'>(1977), 11–29.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>5.</span> </dt><dd><a id='Xdavies1980'></a><span class='ec-lmr-9'>Martin Davies and Lloyd Humberstone, </span><span class='ec-lmri-9'>Two notions of necessity</span><span class='ec-lmr-9'>, Philosophical Studies </span><span class='ec-lmbx-9'>38 </span><span class='ec-lmr-9'>(1980), no. 1,
+   1–30.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>6.</span> </dt><dd><a id='Xdemoura2021'></a><span class='ec-lmr-9'>Leonardo  de Moura  and  Sebastian  Ullrich,  </span><span class='ec-lmri-9'>The  Lean  4  theorem  prover  and  programming  language</span><span class='ec-lmr-9'>,
+   Automated  Deduction  –  CADE  28,  Lecture  Notes  in  Computer  Science,  vol.  12699,  Springer,  2021,
+   pp. 625–635.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>7.</span> </dt><dd><a id='Xfitelson2007'></a><span class='ec-lmr-9'>Branden Fitelson and Edward N. Zalta, </span><span class='ec-lmri-9'>Steps toward a computational metaphysics</span><span class='ec-lmr-9'>, Journal of Philosophical
+   Logic </span><span class='ec-lmbx-9'>36 </span><span class='ec-lmr-9'>(2007), no. 2, 227–247.</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>8.</span> </dt><dd><a id='Xhanson2006'></a><span class='ec-lmr-9'>William H. Hanson, </span><span class='ec-lmri-9'>Actuality, necessity, and logical truth</span><span class='ec-lmr-9'>, Philosophical Studies </span><span class='ec-lmbx-9'>130 </span><span class='ec-lmr-9'>(2006).</span>
+   </dd><dt>
+ <span class='ec-lmr-9'>9.</span> </dt><dd><a id='Xkaplan1989'></a><span class='ec-lmr-9'>David Kaplan, </span><span class='ec-lmri-9'>Demonstratives</span><span class='ec-lmr-9'>, Themes from Kaplan (Joseph Almog, John Perry, and Howard Wettstein,
+   eds.), Oxford University Press, 1989, pp. 481–563.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>10.</span> </dt><dd><a id='Xkirchner2019'></a><span class='ec-lmr-9'>Daniel  Kirchner,  Christoph  Benzmüller,  and  Edward N.  Zalta,  </span><span class='ec-lmri-9'>Computer  science  and  metaphysics:  A
+   cross-fertilization</span><span class='ec-lmr-9'>, Open Philosophy </span><span class='ec-lmbx-9'>2 </span><span class='ec-lmr-9'>(2019), no. 1.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>11.</span> </dt><dd><a id='Xkirchner2020'></a>_________ <span class='ec-lmr-9'>, </span><span class='ec-lmri-9'>Mechanizing Principia Logico-Metaphysica in functional type-theory</span><span class='ec-lmr-9'>, The Review of Symbolic Logic
+   </span><span class='ec-lmbx-9'>13 </span><span class='ec-lmr-9'>(2020), no. 1.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>12.</span> </dt><dd><a id='Xlinsky1994'></a><span class='ec-lmr-9'>Bernard  Linsky  and  Edward N.  Zalta,  </span><span class='ec-lmri-9'>In defense of the simplest quantified modal logic</span><span class='ec-lmr-9'>,  Philosophical
+   Perspectives </span><span class='ec-lmbx-9'>8 </span><span class='ec-lmr-9'>(1994), 431–458.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>13.</span> </dt><dd><a id='Xnelson2012'></a><span class='ec-lmr-9'>Michael Nelson and Edward N. Zalta, </span><span class='ec-lmri-9'>A defense of contingent logical truths</span><span class='ec-lmr-9'>, Philosophical Studies </span><span class='ec-lmbx-9'>157
+   </span><span class='ec-lmr-9'>(2012).</span>
+   </dd><dt>
+<span class='ec-lmr-9'>14.</span> </dt><dd><a id='Xzalta1983'></a><span class='ec-lmr-9'>Edward N. Zalta, </span><span class='ec-lmri-9'>Abstract objects: An introduction to axiomatic metaphysics</span><span class='ec-lmr-9'>, D. Reidel, Dordrecht, 1983.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>15.</span> </dt><dd><a id='Xzalta1988book'></a>_________ <span class='ec-lmr-9'>, </span><span class='ec-lmri-9'>Intensional logic and the metaphysics of intentionality</span><span class='ec-lmr-9'>, MIT Press, Cambridge, MA, 1988.</span>
+   </dd><dt>
+<span class='ec-lmr-9'>16.</span> </dt><dd><a id='Xzalta1988'></a>_________ <span class='ec-lmr-9'>, </span><span class='ec-lmri-9'>Logical and analytic truths that are not necessary</span><span class='ec-lmr-9'>, The Journal of Philosophy </span><span class='ec-lmbx-9'>85 </span><span class='ec-lmr-9'>(1988), no. 2,
+   57–74.</span>
+                                                                                     
+                                                                                     
+   </dd><dt>
+<span class='ec-lmr-9'>17.</span> </dt><dd><a id='Xzalta1993'></a>_________ <span class='ec-lmr-9'>, </span><span class='ec-lmri-9'>Twenty-five basic theorems in situation and world theory</span><span class='ec-lmr-9'>, Journal of Philosophical Logic </span><span class='ec-lmbx-9'>22 </span><span class='ec-lmr-9'>(1993),
+   no. 4, 385–428.</span>
+   </dd></dl></section>
+   
+</main>
+</body> 
+</html>

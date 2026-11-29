@@ -1,0 +1,76 @@
+/* Stylesheet for the web version of the paper, matching the
+   documentation page.  Loaded after the stylesheet of make4ht. */
+
+:root {
+  --ink:    #1a1814;
+  --paper:  #f7f4ee;
+  --rule:   #c8c2b4;
+  --accent: #4a3f2f;
+  --dim:    #6e6357;
+}
+
+html { font-size: 17px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0 16px 6rem;
+}
+
+.web-page { max-width: 720px; margin: 0 auto; overflow-wrap: break-word; }
+
+/* make4ht sets a size and family for each TeX font; keep only its
+   shape, weight and variant. */
+[class^="ec-"], [class*=" ec-"] { font-size: inherit !important; font-family: inherit !important; }
+[class^="ec-lmtt"] { font-family: 'JetBrains Mono', monospace !important; font-size: 0.86em !important; }
+
+.web-nav {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  padding: 1.2rem 0 0.8rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.8rem;
+  font-size: 0.92rem;
+}
+.web-nav a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.web-nav a:hover { border-color: var(--accent); }
+
+a { color: var(--accent); }
+
+.maketitle { text-align: left; border-top: 2px solid var(--ink); padding-top: 2rem; margin-bottom: 2rem; }
+.titleHead { font-size: 1.7rem; font-weight: 500; line-height: 1.25; text-transform: none; margin: 0 0 0.6rem; }
+.authors { color: var(--dim); margin-bottom: 1.4rem; }
+.abstract, .subjclass, .keywords { font-size: 0.95rem; }
+.subjclass, .keywords { line-height: 1.5; }
+.abstract { margin: 0 0 1rem; }
+
+h3.sectionHead { font-size: 1.25rem; font-weight: 600; margin: 2.6rem 0 0.8rem; }
+h4.subsectionHead { font-size: 1.05rem; font-weight: 600; margin: 2rem 0 0.6rem; }
+
+p.indent, p.noindent { margin: 0.7rem 0; text-indent: 0; }
+
+div.newtheorem, div.proof { margin: 1.1rem 0; }
+div.newtheorem .head { font-weight: 600; }
+div.proof { padding-left: 0.9rem; border-left: 2px solid var(--rule); }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+.figure { margin: 1.8rem 0; text-align: center; }
+.figure img { max-width: 100%; height: auto; }
+.caption { font-size: 0.92rem; color: var(--dim); text-align: left; }
+
+div.tabular { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.9rem; }
+td { padding: 0.15rem 0.6rem; vertical-align: top; }
+@media (max-width: 600px) {
+  td { white-space: normal !important; }
+  td [class^="ec-lmtt"] { overflow-wrap: anywhere; }
+}
+
+.thebibliography { font-size: 0.93rem; }
+.thebibliography p.bibitem { margin: 0.4rem 0; }
