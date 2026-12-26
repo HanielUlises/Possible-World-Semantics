@@ -33,6 +33,7 @@ flowchart TD
         Op["Operators · □ ◊"]
         AL["ActualityLogic · real-world vs general validity"]
         QA["QuantifiedActuality · variable domains"]
+        BC["BarcanCorrespondence · BF, CBF ↔ domains"]
     end
     subgraph S["Situation — worlds & lattice"]
         Def["Definitions · actualIndex · actualWorld"]
@@ -53,6 +54,7 @@ flowchart TD
     AL --> Act
     Act --> QAct
     QA --> QAct
+    QA --> BC
     subgraph X["Model — consistency"]
         Sat["Satisfiable · every axiom proved"]
     end
@@ -192,6 +194,17 @@ The last two rows settle the choice of a universal `R`. Each world of an S5 mode
 | "Everything actually exists", `∀x 𝒜E!x`, is real-world valid; `□∀x 𝒜E!x` holds exactly when no accessible world has an object that does not actually exist | `allActual_rwValid`, `sat_box_allActual` |
 | Neither is generally valid, nor is its necessitation real-world valid, in any class containing a two-world model with a growing domain | `commute_not_gValid`, `allActual_not_gValid`, `box_allActual_not_rwValid` |
 | "Everything exists", `∀x E!x`, is generally valid | `allExist_gValid` |
+
+**The Barcan formulas** (`Modality/BarcanCorrespondence.lean`). Frame correspondence for variable domains. A frame is a Kripke frame with a domain for each world, and a formula is valid on it when it is true at every world of every model on the frame, whatever the actual world and the interpretation of the predicates:
+
+| Result | Theorem |
+|---|---|
+| The Barcan formula `∀x□φ → □∀xφ` is true at a world on a frame exactly when the domains of the accessible worlds are included in its own, and valid exactly when domains do not grow along R | `barcan_trueAt_iff`, `barcan_valid_iff` |
+| The converse Barcan formula `□∀xφ → ∀x□φ` is true at a world exactly when its domain is included in those of the accessible worlds, and valid exactly when domains do not shrink along R | `converseBarcan_trueAt_iff`, `converseBarcan_valid_iff` |
+| On a symmetric frame the Barcan formula is valid exactly when its converse is; on a universal frame, either is valid exactly when the domain is constant | `barcan_valid_iff_converse_of_symmetric`, `barcan_valid_iff_constant_of_universal` |
+| Both are generally valid over constant domains; over universal models, `∀x□𝒜E!x → □∀x𝒜E!x` is not real-world valid and `□∀x E!x → ∀x□E!x` is not generally valid | `barcan_gValid_constant`, `barcan_act_not_rwValid`, `converseBarcan_not_gValid` |
+
+In each case the one-place instance `P x` already forces the frame condition. The theory's `barcan_iff` and `converseBarcan_iff` below are the shallow counterparts at an index, with the concrete objects as domains.
 
 **Quantification in the theory** (`Situation/QuantifiedActuality.lean`). The quantifiers of the theory, like Zalta's, range over the single domain `World`. Concreteness, however, is relative to an index (`Concrete v x`), so the objects concrete at an index form a domain that can vary. `AllConcrete` defines actualist quantification over that domain, with no new axiom:
 
@@ -396,7 +409,7 @@ Contributions are welcome, especially new proofs. Good entry points:
 
 | Item | Where | What it needs |
 |---|---|---|
-| Barcan correspondence | `Modality/QuantifiedActuality.lean` | Over variable-domain frames, prove that the Barcan formula is valid exactly on frames whose domains do not grow along R, and the converse Barcan formula exactly on those whose domains do not shrink. |
+| Exemplification | `Grounding/` | Add a primitive exemplification relation satisfying β-conversion and derive `VAC_congr` from it, as in Zalta's theory, so that the bridge between encoding and obtaining is a theorem rather than a postulate. |
 
 **Ground rules.**
 
