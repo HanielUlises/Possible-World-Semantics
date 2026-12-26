@@ -1,10 +1,13 @@
+import Spec.Cond
+
 /-
   THE THEORY AS A STRUCTURE
 
   `Spec.Theory` bundles the primitives of the development and its
   axioms.  Each field corresponds to exactly one `axiom` declaration in
   Grounding/, Modality/ and Situation/, under the same name and with
-  the same statement.  The file imports nothing, and both sides of the
+  the same statement.  The file imports only the syntax of conditions
+  (Spec/Cond.lean), and both sides of the
   consistency argument are checked against it by Lean:
 
   * `developmentTheory` (Situation/Specification.lean) fills every
@@ -60,7 +63,7 @@ structure Theory where
   Propn : Type
   Enc : World → Property → Prop
   Encp : World → Propn → Prop
-  VAC : Propn → Property
+  lam : Cond Property Propn → Property
   Concrete : World → World → Prop
   neg : Propn → Propn
   conj : Propn → Propn → Propn
@@ -78,7 +81,7 @@ structure Theory where
   disj_assoc : ∀ p q r : Propn, disj (disj p q) r = disj p (disj q r)
   TrueIn : World → Propn → Prop
   Encp_def : ∀ x : World, ∀ p : Propn,
-    Object Concrete x → (Encp x p ↔ ∃ F : Property, F = VAC p ∧ Enc x F)
+    Object Concrete x → (Encp x p ↔ ∃ F : Property, F = lam (.obt p) ∧ Enc x F)
   TrueIn_def : ∀ x : World, ∀ p : Propn,
     Object Concrete x → (TrueIn x p ↔ Encp x p)
   Obtains : World → Propn → Prop
@@ -90,7 +93,8 @@ structure Theory where
   Obtains_impl : ∀ (v : World) (p q : Propn),
     Obtains v (impl p q) ↔ (Obtains v p → Obtains v q)
   Exemplifies : World → World → Property → Prop
-  beta_VAC : ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p
+  beta_lam : ∀ (v x : World) (φ : Cond Property Propn),
+    Exemplifies v x (lam φ) ↔ φ.eval Exemplifies Concrete Obtains v (fun _ => x)
   ordinary_no_encoding : ∀ x : World,
     OrdinaryObject Concrete x → Box (fun _ => ¬ ∃ F : Property, Enc x F) x
   Comprehension : ∀ φ : Property → Prop,
@@ -105,6 +109,9 @@ namespace Theory
 variable (T : Theory)
 
 /-! ## Defined notions, over an arbitrary theory -/
+
+/-- The vacuous property `[λy p]`. -/
+def VAC (p : T.Propn) : T.Property := T.lam (.obt p)
 
 /-- Situations: abstract objects encoding only propositional properties. -/
 def Situation (x : T.World) : Prop :=
@@ -174,11 +181,47 @@ def ConverseBarcan (φ : T.World → T.World → Prop) : T.World → Prop :=
 
 /-! ## Consequences of the axioms, in every theory -/
 
+/-- β-conversion for vacuous properties: an instance of β-conversion. -/
+theorem beta_VAC (v x : T.World) (p : T.Propn) :
+    T.Exemplifies v x (T.VAC p) ↔ T.Obtains v p :=
+  T.beta_lam v x (.obt p)
+
 /-- Equal vacuous properties have the same obtaining conditions: a
     consequence of β-conversion, in every theory. -/
 theorem VAC_congr (p q : T.Propn) (h : T.VAC p = T.VAC q) (v : T.World) :
     T.Obtains v p ↔ T.Obtains v q :=
   (T.beta_VAC v v p).symm.trans (h ▸ T.beta_VAC v v q)
+
+/-- The Clark paradox.  No theory has a λ-operator on arbitrary
+    propositional functions satisfying β-conversion: the body of
+    `[λx ∃F(xF ∧ ¬Fx)]` can be encoded in such a function, and the
+    abstract object that encodes exactly this property exemplifies it
+    iff it does not.  Hence λ-abstraction must be restricted to
+    conditions without encoding, as `Cond` is. -/
+theorem no_unrestricted_abstraction (p : T.Propn) :
+    ¬ ∃ L : (T.World → T.Propn) → T.Property,
+      ∀ (v x : T.World) (f : T.World → T.Propn),
+        T.Exemplifies v x (L f) ↔ T.Obtains v (f x) := by
+  classical
+  rintro ⟨L, hL⟩
+  let v := T.actualIndex
+  let S : T.World → Prop := fun x => ∃ F, T.Enc x F ∧ ¬ T.Exemplifies v x F
+  let f : T.World → T.Propn := fun x =>
+    if S x then T.disj p (T.neg p) else T.conj p (T.neg p)
+  have hf : ∀ x, T.Obtains v (f x) ↔ S x := by
+    intro x
+    by_cases hx : S x
+    · simp only [f, if_pos hx, T.Obtains_disj, T.Obtains_neg]
+      exact ⟨fun _ => hx, fun _ => Classical.em _⟩
+    · simp only [f, if_neg hx, T.Obtains_conj, T.Obtains_neg]
+      exact ⟨fun h => absurd h.1 h.2, fun h => absurd h hx⟩
+  obtain ⟨a, _, ha⟩ := T.Comprehension (fun F => F = L f)
+  have hS : S a ↔ ¬ T.Exemplifies v a (L f) := by
+    constructor
+    · rintro ⟨F, hF, hn⟩
+      rwa [(ha F).mp hF] at hn
+    · exact fun hn => ⟨L f, (ha _).mpr rfl, hn⟩
+  exact iff_not_self (((hL v a f).trans (hf a)).trans hS)
 
 end Theory
 

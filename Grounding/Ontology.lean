@@ -1,3 +1,5 @@
+import Spec.Cond
+
 /-
   ontological primitives.
 
@@ -38,6 +40,16 @@ axiom Enc : World → Property → Prop
 axiom Encp : World → Propn → Prop
 
 /--
-  vacuous abstraction operator.
+  λ-abstraction.
+
+  `lam φ` is the property `[λx φ]`, abstracted from a condition φ
+  without encoding subformulas (Spec/Cond.lean).  Its exemplification
+  conditions are given by β-conversion (`beta_lam`, Grounding/Truth.lean).
 -/
-axiom VAC : Propn → Property
+axiom lam : Spec.Cond Property Propn → Property
+
+/--
+  vacuous abstraction: the property `[λy p]` of being such that p,
+  abstracted from the condition that p obtains.
+-/
+noncomputable def VAC (p : Propn) : Property := lam (.obt p)

@@ -36,11 +36,15 @@ import Spec.Theory
     tags, so the propositional identities hold; obtaining ignores the
     tag, so propositions that differ only in their tag are distinct but
     necessarily equivalent (`hyperintensional`).
-  * Properties are propositions and `VAC` is the identity, so every
-    property is propositional.
+  * Properties are λ-abstracts `lam φ` from conditions without encoding
+    (Spec/Cond.lean), so they are not propositions.  The vacuous
+    property `VAC p` is `lam (obt p)`.  Exemplification is defined
+    together with the truth of conditions, so that β-conversion holds
+    by definition (`beta_lam`).
   * Objects are either modal indices `idx v`, which encode nothing
     (the ordinary objects), or abstract objects `abs S`, one for each
-    set S of properties (the situations).  Abstract objects are
+    set S of properties; the situations are those whose properties are
+    all vacuous.  Abstract objects are
     concrete nowhere.  At the actual index only `idx true` is
     concrete; at the non-actual index both indices are, so the domain
     of concrete objects grows (`growing_domain`).
@@ -71,8 +75,11 @@ theorem Propn.ext' {p q : Propn} (h₁ : p.holds = q.holds) (h₂ : p.tag = q.ta
     p = q := by
   cases p; cases q; cases h₁; cases h₂; rfl
 
-/-- Every property is propositional. -/
-abbrev Property : Type := Propn
+/-- Properties: λ-abstracts from conditions without encoding.  The
+    conditions may mention properties, so the type is a nested
+    inductive. -/
+inductive Property where
+  | lam : Spec.Cond Property Propn → Property
 
 /-- Objects: modal indices (ordinary) and abstract objects, one per
     set of properties. -/
@@ -84,7 +91,12 @@ open World
 
 /-! ## Primitive relations and operators -/
 
-def VAC : Propn → Property := id
+/-- The vacuous property `[λy p]`. -/
+def VAC (p : Propn) : Property := .lam (.obt p)
+
+theorem VAC_inj {p q : Propn} (h : VAC p = VAC q) : p = q := by
+  injection h with h
+  injection h
 
 def Enc : World → Property → Prop
   | idx _, _ => False
@@ -115,13 +127,27 @@ def Obtains : World → Propn → Prop
   | idx v, p => p.holds v
   | abs _, p => p.holds true
 
-/-- Exemplification at an index: every property is propositional, and
-    an object exemplifies it at an index when it obtains there. -/
-def Exemplifies (v _ : World) (F : Property) : Prop := Obtains v F
-
 def Concrete (w : World) : World → Prop
   | idx b => w = idx false ∨ b = true
   | abs _ => False
+
+mutual
+/-- Exemplification at an index: x exemplifies `lam φ` at v when φ holds
+    at v with x as the value of its variables. -/
+def Exemplifies : World → World → Property → Prop
+  | v, x, .lam φ => holdsC φ v (fun _ => x)
+
+/-- Truth of a condition at an index under an assignment, defined
+    together with exemplification. -/
+def holdsC : Spec.Cond Property Propn → World → (Nat → World) → Prop
+  | .ex i F,   v, g => Exemplifies v (g i) F
+  | .conc i,   v, g => Concrete v (g i)
+  | .obt p,    v, _ => Obtains v p
+  | .neg φ,    v, g => ¬ holdsC φ v g
+  | .conj φ ψ, v, g => holdsC φ v g ∧ holdsC ψ v g
+  | .all i φ,  v, g => ∀ d : World, holdsC φ v (Spec.update g i d)
+  | .box φ,    _, g => ∀ u : World, holdsC φ u g
+end
 
 def actualIndex : World := idx true
 
@@ -220,8 +246,33 @@ theorem abs_abstract (S : Property → Prop) : A! (abs S) :=
 theorem not_abstract_idx (b : Val) : ¬ A! (idx b) :=
   fun h => h (idx_ordinary b)
 
-theorem abs_situation (S : Property → Prop) : Situation (abs S) :=
-  ⟨abs_abstract S, fun F _ => ⟨F, rfl⟩⟩
+theorem abs_situation (S : Property → Prop) (hS : ∀ F, S F → ∃ p, F = VAC p) :
+    Situation (abs S) :=
+  ⟨abs_abstract S, hS⟩
+
+/-- The vacuous properties of the propositions satisfying P. -/
+def vacOf (P : Propn → Prop) : Property → Prop :=
+  fun F => ∃ p : Propn, F = VAC p ∧ P p
+
+theorem vacOf_situation (P : Propn → Prop) : Situation (abs (vacOf P)) :=
+  abs_situation _ fun _ ⟨p, hp, _⟩ => ⟨p, hp⟩
+
+theorem TrueIn_vacOf (P : Propn → Prop) (p : Propn) : (abs (vacOf P) ⊨ p) ↔ P p :=
+  ⟨fun ⟨_, hq, hP⟩ => by rw [VAC_inj hq]; exact hP, fun h => ⟨p, rfl, h⟩⟩
+
+/-- The truth of a condition is its evaluation, in the sense of
+    `Spec.Cond.eval`, with the model's exemplification. -/
+theorem holdsC_iff (φ : Spec.Cond Property Propn) :
+    ∀ (v : World) (g : Nat → World),
+      holdsC φ v g ↔ φ.eval Exemplifies Concrete Obtains v g := by
+  induction φ with
+  | ex i F => intro v g; rw [holdsC]; exact Iff.rfl
+  | conc i => intro v g; rw [holdsC]; exact Iff.rfl
+  | obt p => intro v g; rw [holdsC]; exact Iff.rfl
+  | neg φ ih => intro v g; rw [holdsC]; exact not_congr (ih v g)
+  | conj φ ψ ihφ ihψ => intro v g; rw [holdsC]; exact and_congr (ihφ v g) (ihψ v g)
+  | all i φ ih => intro v g; rw [holdsC]; exact forall_congr' fun _ => ih v _
+  | box φ ih => intro v g; rw [holdsC]; exact forall_congr' fun u => ih u g
 
 /-! ## The axioms, proved -/
 
@@ -303,9 +354,16 @@ theorem Obtains_impl :
     exact ⟨fun h hp => h.elim (absurd hp) id,
       fun h => (Classical.em _).elim (fun hp => Or.inr (h hp)) Or.inl⟩
 
-theorem beta_VAC :
-  ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p :=
-  fun _ _ _ => Iff.rfl
+theorem beta_lam :
+  ∀ (v x : World) (φ : Spec.Cond Property Propn),
+    Exemplifies v x (.lam φ) ↔ φ.eval Exemplifies Concrete Obtains v (fun _ => x) := by
+  intro v x φ
+  rw [Exemplifies]
+  exact holdsC_iff φ v _
+
+/-- β-conversion for vacuous properties, an instance of `beta_lam`. -/
+theorem beta_VAC (v x : World) (p : Propn) : Exemplifies v x (VAC p) ↔ Obtains v p :=
+  beta_lam v x (.obt p)
 
 theorem ordinary_no_encoding :
   ∀ x : World, O! x → □ (fun _ => ¬ ∃ F : Property, Enc x F) x := by
@@ -343,7 +401,7 @@ noncomputable def theory : Spec.Theory where
   Propn := Propn
   Enc := Enc
   Encp := Encp
-  VAC := VAC
+  lam := Property.lam
   Concrete := Concrete
   neg := neg
   conj := conj
@@ -368,7 +426,7 @@ noncomputable def theory : Spec.Theory where
   Obtains_disj := Obtains_disj
   Obtains_impl := Obtains_impl
   Exemplifies := Exemplifies
-  beta_VAC := beta_VAC
+  beta_lam := beta_lam
   ordinary_no_encoding := ordinary_no_encoding
   Comprehension := Comprehension
   abstract_extensionality := abstract_extensionality
@@ -387,6 +445,7 @@ theorem Diamond_eq : (Diamond : (World → Prop) → World → Prop) = _root_.Sp
 theorem OrdinaryObject_eq : OrdinaryObject = _root_.Spec.OrdinaryObject Concrete := rfl
 theorem AbstractObject_eq : AbstractObject = _root_.Spec.AbstractObject Concrete := rfl
 theorem Object_eq : Object = _root_.Spec.Object Concrete := rfl
+theorem VAC_eq : VAC = theory.VAC := rfl
 theorem Situation_eq : Situation = theory.Situation := rfl
 theorem PartOf_eq : PartOf = theory.PartOf := rfl
 theorem Agree_eq : Agree = theory.Agree := rfl
@@ -418,18 +477,14 @@ end Spec
 
 /-- The actual world is the abstract object encoding what holds at the
     actual valuation. -/
-theorem actualWorld_eq : actualWorld = abs (fun F => F.holds true) := by
+theorem actualWorld_eq : actualWorld = abs (vacOf fun p => p.holds true) := by
   have spec := Classical.choose_spec
     (Comprehension (fun F => ∃ p : Propn, F = VAC p ∧ Obtains actualIndex p))
-  apply abstract_extensionality _ _ spec.1 (abs_abstract _)
-  intro F
-  refine (spec.2 F).trans ⟨fun ⟨p, hp, hob⟩ => ?_, fun h => ⟨F, rfl, h⟩⟩
-  subst hp
-  exact hob
+  exact abstract_extensionality _ _ spec.1 (abs_abstract _) spec.2
 
 /-- The world that makes true exactly what holds at the non-actual
     valuation. -/
-def otherWorld : World := abs (fun F => F.holds false)
+def otherWorld : World := abs (vacOf fun p => p.holds false)
 
 /-- A contingent proposition: true at the actual valuation only. -/
 def contingentProp : Propn := ⟨fun b => b = true, false⟩
@@ -438,21 +493,22 @@ def contingentProp : Propn := ⟨fun b => b = true, false⟩
 def emptySituation : World := abs (fun _ => False)
 
 /-- The situation that makes everything true. -/
-def trivialSituation : World := abs (fun _ => True)
+def trivialSituation : World := abs (vacOf fun _ => True)
 
 theorem actualWorld_is_world : Worldhood actualWorld := by
   rw [actualWorld_eq]
-  exact ⟨abs_situation _, diamond_intro (idx true) fun _ => Iff.rfl⟩
+  exact ⟨vacOf_situation _, diamond_intro (idx true) fun p => TrueIn_vacOf _ p⟩
 
 theorem otherWorld_is_world : Worldhood otherWorld :=
-  ⟨abs_situation _, diamond_intro (idx false) fun _ => Iff.rfl⟩
+  ⟨vacOf_situation _, diamond_intro (idx false) fun p => TrueIn_vacOf _ p⟩
 
 theorem worlds_distinct : actualWorld ≠ otherWorld := by
   rw [actualWorld_eq]
   intro h
-  have h' := congrFun (World.abs.inj h) contingentProp
-  have : (true = true) = (false = true) := h'
-  exact Bool.noConfusion (cast this rfl)
+  have h1 : abs (vacOf fun p => p.holds true) ⊨ contingentProp :=
+    (TrueIn_vacOf _ _).mpr rfl
+  rw [h] at h1
+  exact Bool.false_ne_true ((TrueIn_vacOf (fun p => p.holds false) contingentProp).mp h1)
 
 theorem contingent :
     ◊ (fun v => Obtains v contingentProp) actualIndex ∧
@@ -467,9 +523,10 @@ theorem emptySituation_strict_part :
     (emptySituation ⊴ actualWorld) ∧ emptySituation ≠ actualWorld := by
   rw [actualWorld_eq]
   refine ⟨fun _ h => h.elim, fun h => ?_⟩
-  have h' := congrFun (World.abs.inj h) contingentProp
-  have : False = (true = true) := h'
-  exact cast this.symm rfl
+  have h1 : abs (vacOf fun p => p.holds true) ⊨ contingentProp :=
+    (TrueIn_vacOf _ _).mpr rfl
+  rw [← h] at h1
+  exact h1
 
 theorem emptySituation_possible : Possible emptySituation :=
   diamond_intro (idx true) fun _ h => h.elim
@@ -488,7 +545,7 @@ theorem trivialSituation_impossible : ¬ Possible trivialSituation := by
   intro h
   obtain ⟨v, hv⟩ := diamond_elim h
   exact (Obtains_neg v contingentProp).mp
-    (hv (¬ₚ contingentProp) trivial) (hv contingentProp trivial)
+    (hv (¬ₚ contingentProp) ⟨_, rfl, trivial⟩) (hv contingentProp ⟨_, rfl, trivial⟩)
 
 theorem ordinary_and_abstract_exist :
     O! (idx true) ∧ A! actualWorld :=
@@ -544,7 +601,7 @@ theorem converseBarcan_fails :
 def variantProp : Propn := ⟨fun b => b = true, true⟩
 
 /-- The situation that makes `contingentProp` true and nothing else. -/
-def singletonSituation : World := abs (fun F => F = contingentProp)
+def singletonSituation : World := abs (vacOf fun p => p = contingentProp)
 
 /-- Propositions are hyperintensional: `contingentProp` and
     `variantProp` are distinct but necessarily equivalent, and a
@@ -556,12 +613,13 @@ theorem hyperintensional :
     (singletonSituation ⊨ contingentProp) ∧ ¬ (singletonSituation ⊨ variantProp) :=
   ⟨fun h => Bool.noConfusion (congrArg Propn.tag h),
    fun v _ => by cases v <;> exact Iff.rfl,
-   abs_situation _,
-   diamond_intro (idx true) fun _ h => by
-     have h' : _ = contingentProp := h
-     subst h'; rfl,
-   rfl,
-   fun h => Bool.noConfusion (congrArg Propn.tag h)⟩
+   vacOf_situation _,
+   diamond_intro (idx true) fun p h => by
+     obtain ⟨q, hq, rfl⟩ := h
+     rw [VAC_inj hq]
+     rfl,
+   ⟨_, rfl, rfl⟩,
+   fun ⟨_, hq, h⟩ => Bool.noConfusion (congrArg Propn.tag ((VAC_inj hq).trans h))⟩
 
 /-- Encoding and exemplification come apart in both directions.  The
     empty situation exemplifies `VAC contingentProp` at the actual index,
@@ -574,13 +632,34 @@ theorem encoding_exemplification_differ :
       ¬ Enc emptySituation (VAC contingentProp)) ∧
     (Enc trivialSituation (VAC (¬ₚ contingentProp)) ∧
       ¬ Exemplifies actualIndex trivialSituation (VAC (¬ₚ contingentProp))) :=
-  ⟨⟨rfl, id⟩, ⟨trivial, fun h => h rfl⟩⟩
+  ⟨⟨(beta_VAC _ _ _).mpr rfl, id⟩,
+   ⟨⟨_, rfl, trivial⟩, fun h => (beta_VAC _ _ _).mp h rfl⟩⟩
+
+/-- The property of being concrete, `[λx E!x]`. -/
+def concreteness : Property := .lam (.conc 0)
+
+/-- Properties are not propositions.  Whether an object exemplifies a
+    vacuous property does not depend on the object, but at the actual
+    index `idx true` exemplifies concreteness and the empty situation
+    does not; so concreteness is not `VAC p` for any p. -/
+theorem nonvacuous_property :
+    (Exemplifies actualIndex (idx true) concreteness ∧
+      ¬ Exemplifies actualIndex emptySituation concreteness) ∧
+    ∀ p : Propn, concreteness ≠ VAC p :=
+  ⟨⟨(beta_lam _ _ _).mpr (Or.inr rfl), fun h => (beta_lam _ _ _).mp h⟩,
+   fun p h => by
+     have e1 : Exemplifies actualIndex (idx true) concreteness :=
+       (beta_lam _ _ _).mpr (Or.inr rfl)
+     have e2 : ¬ Exemplifies actualIndex emptySituation concreteness :=
+       fun h' => (beta_lam _ _ _).mp h'
+     rw [h] at e1 e2
+     exact e2 ((beta_VAC _ _ _).mpr ((beta_VAC _ _ _).mp e1))⟩
 
 /-- A necessary proposition: it holds at every valuation. -/
 def necessaryProp : Propn := ⟨fun _ => True, false⟩
 
 /-- The situation that makes `necessaryProp` true and nothing else. -/
-def necessarySituation : World := abs (fun F => F = necessaryProp)
+def necessarySituation : World := abs (vacOf fun p => p = necessaryProp)
 
 /-- Ontological dependence, as in Grounding/Dependence.lean. -/
 def OntologicallyDepends (s s' : World) : Prop :=
@@ -601,10 +680,11 @@ theorem modal_dependence_not_dependence :
       actualIndex ∧
     ¬ OntologicallyDepends emptySituation necessarySituation :=
   ⟨fun v _ _ p hp => by
-     have h : p = necessaryProp := hp
-     subst h
+     obtain ⟨q, hq, rfl⟩ := hp
+     rw [VAC_inj hq]
      cases v <;> exact True.intro,
-   fun h => h emptySituation (abs_situation _) (fun _ h => h) necessaryProp rfl⟩
+   fun h => h emptySituation (abs_situation _ fun _ h => h.elim) (fun _ h => h)
+     (VAC necessaryProp) ⟨_, rfl, rfl⟩⟩
 
 /-- The model is non-degenerate. -/
 theorem nondegenerate :

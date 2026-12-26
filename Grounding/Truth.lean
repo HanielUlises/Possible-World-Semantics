@@ -93,15 +93,31 @@ axiom Obtains_impl :
 axiom Exemplifies : World → World → Property → Prop
 
 /--
-  β-conversion for vacuous properties.
+  β-conversion.
+
+  In Zalta's theory, `[λx φ]y ↔ φ[y/x]` for every condition φ without
+  encoding subformulas.  Relative to an index: x exemplifies `[λ φ]` at
+  v exactly when φ holds at v with x as the value of its variables.
+-/
+axiom beta_lam :
+  ∀ (v x : World) (φ : Spec.Cond Property Propn),
+    Exemplifies v x (lam φ) ↔ φ.eval Exemplifies Concrete Obtains v (fun _ => x)
+
+/-- Truth of a condition at an index under an assignment. -/
+abbrev Holds (φ : Spec.Cond Property Propn) (v : World) (g : Nat → World) : Prop :=
+  φ.eval Exemplifies Concrete Obtains v g
+
+/--
+  β-conversion for vacuous properties, an instance of `beta_lam`.
 
   `VAC p` is the property `[λy p]`.  In Zalta's theory β-conversion
   gives `[λy p]x ↔ p`: an object exemplifies the property of being such
   that p exactly when p.  Relative to an index: x exemplifies `VAC p`
-  at v exactly when p obtains at v.
+  at v exactly when p obtains at v.  It was formerly postulated.
 -/
-axiom beta_VAC :
-  ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p
+theorem beta_VAC (v x : World) (p : Propn) :
+    Exemplifies v x (VAC p) ↔ Obtains v p :=
+  beta_lam v x (.obt p)
 
 /-- Obtaining at an index is exemplification of the vacuous property,
     by any object whatever. -/

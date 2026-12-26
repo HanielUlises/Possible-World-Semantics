@@ -35,7 +35,7 @@ noncomputable def developmentTheory : Spec.Theory where
   Propn := _root_.Propn
   Enc := _root_.Enc
   Encp := _root_.Encp
-  VAC := _root_.VAC
+  lam := _root_.lam
   Concrete := _root_.Concrete
   neg := _root_.neg
   conj := _root_.conj
@@ -60,11 +60,19 @@ noncomputable def developmentTheory : Spec.Theory where
   Obtains_disj := _root_.Obtains_disj
   Obtains_impl := _root_.Obtains_impl
   Exemplifies := _root_.Exemplifies
-  beta_VAC := _root_.beta_VAC
+  beta_lam := _root_.beta_lam
   ordinary_no_encoding := _root_.ordinary_no_encoding
   Comprehension := _root_.Comprehension
   abstract_extensionality := _root_.abstract_extensionality
   actualIndex := _root_.actualIndex
+
+/-- The Clark paradox, in the development: no λ-operator on arbitrary
+    propositional functions satisfies β-conversion.  This is why `lam`
+    takes conditions without encoding rather than Lean functions. -/
+theorem no_unrestricted_abstraction (p : Propn) :
+    ¬ ∃ L : (World → Propn) → Property,
+      ∀ (v x : World) (f : World → Propn), Exemplifies v x (L f) ↔ Obtains v (f x) :=
+  developmentTheory.no_unrestricted_abstraction p
 
 /-! ## The definitions of the development are those of `Spec.Theory` -/
 
@@ -76,6 +84,7 @@ theorem Diamond_eq : (Diamond : (World → Prop) → World → Prop) = Spec.Diam
 theorem OrdinaryObject_eq : OrdinaryObject = Spec.OrdinaryObject Concrete := rfl
 theorem AbstractObject_eq : AbstractObject = Spec.AbstractObject Concrete := rfl
 theorem Object_eq : Object = Spec.Object Concrete := rfl
+theorem VAC_eq : VAC = developmentTheory.VAC := rfl
 theorem Situation_eq : Situation = developmentTheory.Situation := rfl
 theorem PartOf_eq : PartOf = developmentTheory.PartOf := rfl
 theorem Agree_eq : Agree = developmentTheory.Agree := rfl
