@@ -108,7 +108,7 @@ Actual(s)     :=  ∀p, s ⊨ p → Obtains @ p
 Possible(s)   :=  ◊(λv. ∀p, s ⊨ p → Obtains v p)
 ```
 
-The actual world is not postulated. `actualWorld` is the abstract object that `Comprehension` provides for the vacuous properties of what obtains at `@`, so that it encodes `VAC p` exactly when `Obtains @ p`. That it is a world faithful to `@` (`actualWorld_faithful`) is then a theorem. The one bridge it needs is `VAC_congr`: if `VAC p = VAC q`, then `p` and `q` obtain at the same indices. In Zalta's theory this follows from β-conversion; the development has no exemplification relation, so it is postulated directly.
+The actual world is not postulated. `actualWorld` is the abstract object that `Comprehension` provides for the vacuous properties of what obtains at `@`, so that it encodes `VAC p` exactly when `Obtains @ p`. That it is a world faithful to `@` (`actualWorld_faithful`) is then a theorem. The one bridge it needs is `VAC_congr`: if `VAC p = VAC q`, then `p` and `q` obtain at the same indices. As in Zalta's theory, this is a consequence of β-conversion. Objects exemplify properties at an index (`Exemplifies v x F`) as well as encoding them, and `beta_VAC` states that x exemplifies `VAC p`, the property `[λy p]`, at v exactly when `p` obtains at v. Truth in a situation is thus encoding of vacuous properties (`TrueIn_iff_Enc`), and obtaining is exemplification of them, by any object (`obtains_iff_exemplifies`). In the model the two come apart in both directions (`Model.encoding_exemplification_differ`).
 
 With these definitions the classical behaviour of truth at worlds, and the maximality and consistency of worlds, are theorems rather than postulates (`Situation/Worlds.lean`), and worlds are characterised as exactly the maximal possible situations (`worldhood_iff`).
 
@@ -238,7 +238,8 @@ Every `axiom` declaration in the codebase, grouped by file. Definitions and theo
 | `Encp_def`, `TrueIn_def` | `Grounding/Truth` | Prover9-verified metatheorems |
 | `Obtains` | `Grounding/Truth` | primitive relation: a proposition is the case at an index |
 | `Obtains_neg`, `Obtains_conj`, `Obtains_disj`, `Obtains_impl` | `Grounding/Truth` | classical clauses for obtaining |
-| `VAC_congr` | `Grounding/Truth` | equal vacuous properties have the same obtaining conditions |
+| `Exemplifies` | `Grounding/Truth` | primitive relation: an object exemplifies a property at an index |
+| `beta_VAC` | `Grounding/Truth` | β-conversion for vacuous properties: x exemplifies `[λy p]` at v iff p obtains at v |
 | `ordinary_no_encoding` | `Grounding/AbstractObjects` | axiom β (ordinary objects encode nothing) |
 | `Comprehension` | `Grounding/AbstractObjects` | comprehension for abstract objects |
 | `abstract_extensionality` | `Grounding/AbstractObjects` | constitutive postulate |
@@ -246,9 +247,9 @@ Every `axiom` declaration in the codebase, grouped by file. Definitions and theo
 
 The modal layer (`Modality/Frames`, `Modality/Operators`) has no axioms: `R`, `Box` and `Diamond` are definitions, and `K`, `T`, `Four`, `Five`, `Nec` and `PossNec` are theorems.
 
-Formerly postulated, now derived: `situation_is_object`, `Enc_VAC_complete` (`Grounding/Objects`); `SitJoin_situation`, `SitJoin_left`, `SitJoin_right`, `SitJoin_minimal` (`Grounding/StructuredProps`); `meet_situation`, `TrueIn_meet` (`Situation/Infimum`); `situation_extensionality` (`Situation/Extensionality`); `world_maximal`, `world_consistent`, `maximal_consistent_possible_is_world`, `actualWorld_is_world`, `actualWorld_faithful` (`Situation/Worlds`); `situation_extensionality_via_truth`, `situation_closed_under_parthood`, `actual_implies_possible`, `actual_consistent`, `consistent_downward_closed` (`Situation/Theorems`). Formerly primitive, now defined: `Object`, `Situation` (`Grounding/Objects`), `SitJoin` (`Grounding/StructuredProps`), `actualWorld` (`Situation/Definitions`) and `meet` (`Situation/Infimum`).
+Formerly postulated, now derived: `situation_is_object`, `Enc_VAC_complete` (`Grounding/Objects`); `SitJoin_situation`, `SitJoin_left`, `SitJoin_right`, `SitJoin_minimal` (`Grounding/StructuredProps`); `meet_situation`, `TrueIn_meet` (`Situation/Infimum`); `situation_extensionality` (`Situation/Extensionality`); `world_maximal`, `world_consistent`, `maximal_consistent_possible_is_world`, `actualWorld_is_world`, `actualWorld_faithful` (`Situation/Worlds`); `VAC_congr` (`Grounding/Truth`); `situation_extensionality_via_truth`, `situation_closed_under_parthood`, `actual_implies_possible`, `actual_consistent`, `consistent_downward_closed` (`Situation/Theorems`). Formerly primitive, now defined: `Object`, `Situation` (`Grounding/Objects`), `SitJoin` (`Grounding/StructuredProps`), `actualWorld` (`Situation/Definitions`) and `meet` (`Situation/Infimum`).
 
-`Obtains`, its four classical clauses and `actualWorld_faithful` were introduced on 2026-11-18 to repair [KI-1 and KI-5](#repaired-axioms), and were reviewed and accepted under the no-new-axioms rule. The four clauses relocate the former `TrueIn_neg`, `TrueIn_conj`, `TrueIn_disj` and `TrueIn_impl` from situated truth to obtaining. On 2026-11-22, `Object` and `Situation` were defined as in Zalta's theory and the former constant `actualWorld` was split into the primitive index `actualIndex` and a world defined by comprehension. This turned seven axioms into definitions or theorems, `actualWorld_faithful` among them, at the cost of one new axiom, `VAC_congr`, which was also reviewed and accepted. The meet and join of situations were then defined by comprehension as well, as the abstract objects encoding the properties that both, respectively either, of their arguments encode; this removed eight further axioms and added none.
+`Obtains`, its four classical clauses and `actualWorld_faithful` were introduced on 2026-11-18 to repair [KI-1 and KI-5](#repaired-axioms), and were reviewed and accepted under the no-new-axioms rule. The four clauses relocate the former `TrueIn_neg`, `TrueIn_conj`, `TrueIn_disj` and `TrueIn_impl` from situated truth to obtaining. On 2026-11-22, `Object` and `Situation` were defined as in Zalta's theory and the former constant `actualWorld` was split into the primitive index `actualIndex` and a world defined by comprehension. This turned seven axioms into definitions or theorems, `actualWorld_faithful` among them, at the cost of one new axiom, `VAC_congr`, which was also reviewed and accepted. The meet and join of situations were then defined by comprehension as well, as the abstract objects encoding the properties that both, respectively either, of their arguments encode; this removed eight further axioms and added none. On 2026-12-26, exemplification was added as a primitive with β-conversion for vacuous properties (`Exemplifies`, `beta_VAC`), and `VAC_congr` became a theorem, derived as in Zalta's theory. This adds one axiom on balance, and was reviewed and accepted: the bridge between encoding and obtaining is now an instance of a principle of Zalta's theory rather than a postulate of its own.
 
 ## Consistency and a Model
 
@@ -409,7 +410,7 @@ Contributions are welcome, especially new proofs. Good entry points:
 
 | Item | Where | What it needs |
 |---|---|---|
-| Exemplification | `Grounding/` | Add a primitive exemplification relation satisfying β-conversion and derive `VAC_congr` from it, as in Zalta's theory, so that the bridge between encoding and obtaining is a theorem rather than a postulate. |
+| λ-abstraction | `Grounding/`, `Model/` | Extend β-conversion beyond vacuous properties, to properties abstracted from propositional functions, with the restriction to encoding-free conditions that avoids the Clark paradox; the model needs properties that are not propositions. |
 
 **Ground rules.**
 
