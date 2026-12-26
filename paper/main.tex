@@ -51,6 +51,8 @@
 \newcommand{\Ord}{\mathrm{O!}}
 \newcommand{\Abs}{\mathrm{A!}}
 \newcommand{\partof}{\trianglelefteq}
+\newcommand{\dep}{\prec}
+\newcommand{\ObAt}{\mathrm{ObAt}}
 \newcommand{\meet}{\sqcap}
 \newcommand{\join}{\sqcup}
 \newcommand{\Prop}{\mathbb{P}}
@@ -184,7 +186,12 @@ quantified modal logic with these domains
 situation, which is partial, from truth at an index, which is
 classical. This distinction cannot be dropped: if truth in a situation
 is required to be classical, the theory admits at most one situation
-(Proposition~\ref{prop:collapse}).
+(Proposition~\ref{prop:collapse}). The same framework bears on
+ontological dependence: dependence between situations is rigid, and a
+situation cannot obtain without what it depends on
+(Proposition~\ref{prop:dependence}), but, as Fine argued against the
+modal analysis of dependence, the converse fails
+(Proposition~\ref{prop:fine}).
 
 Section~\ref{sec:logic} introduces the logic of actuality and the two
 notions of validity, Section~\ref{sec:results} establishes the
@@ -988,6 +995,64 @@ together with the clause for negation is a contradiction for any
 $p \in \Prop$.
 \end{proof}
 
+\subsection{Parthood and dependence}
+\label{sec:dependence}
+
+Following Fine \cite{fine1995}, a situation $s$ \emph{depends} on $s'$
+when $s$ cannot be included in a situation without $s'$ being included
+in it too. A situation \emph{obtains} at an index when everything true
+in it is the case there:
+\begin{align*}
+  s \dep s' &\;:\Longleftrightarrow\; \forall u\,
+    \bigl(\Sit(u) \wedge s \partof u \to s' \partof u\bigr)
+    &&\text{(dependence)}\\
+  \ObAt(s,v) &\;:\Longleftrightarrow\; \forall p\,
+    \bigl(s \models p \to \Obt(v,p)\bigr) &&\text{(obtaining)}
+\end{align*}
+Thus $\Actual(s)$ is $\ObAt(s,\at)$, and $\Poss(s)$ is
+$\Diamond(\lambda v.\,\ObAt(s,v))(\at)$.
+
+\begin{proposition}
+\label{prop:dependence}
+The following are theorems of $\T$, for every index $w$.
+\begin{enumerate}[label=(\roman*)]
+\item Parthood and dependence are rigid: if $s \partof s'$, then
+  $\Box(\lambda v.\, s \partof s')(w)$, and if $\neg(s \partof s')$,
+  then $\Box(\lambda v.\, \neg(s \partof s'))(w)$; likewise for
+  $\dep$. Neither is ever contingent.
+\item If $\Sit(s)$, then $s \dep s' \leftrightarrow s' \partof s$.
+\item If $\Sit(s)$, $\Sit(s')$ and $s \dep s'$, then
+  $\Box\bigl(\lambda v.\, \ObAt(s,v) \to \ObAt(s',v)\bigr)(w)$.
+  Consequently $\Actual(s) \to \Actual(s')$ and
+  $\Poss(s) \to \Poss(s')$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Parthood and dependence are defined without reference to an index.
+Since accessibility is universal, a condition that does not vary with
+the index is necessary, and possible, exactly when it holds.
+(ii) If $s \dep s'$, take $u = s$: since $s \partof s$, we get
+$s' \partof s$. Conversely, if $s' \partof s$ and $s \partof u$, then
+$s' \partof u$ by transitivity.
+(iii) By (ii), $s' \partof s$. If $s' \models p$, then
+$\Enc(s',\VAC(p))$ by~\ref{ax:encoding} and
+Proposition~\ref{prop:situations}(i), hence $\Enc(s,\VAC(p))$ and
+$s \models p$. So everything true in $s'$ is true in $s$, and
+$\ObAt(s,v)$ implies $\ObAt(s',v)$ at every index $v$. Taking
+$v = \at$ gives the claim for actuality, and the monotonicity of
+$\Diamond$ gives it for possibility.
+\end{proof}
+
+By part~(ii), dependence between situations is converse parthood: a
+situation depends on exactly its parts. Part~(iii) is the modal reading
+of dependence: necessarily, a situation does not obtain without what it
+depends on. Fine \cite{fine1994} argued that the modal analysis of
+dependence, which takes this condition to be sufficient, is too coarse:
+necessarily, Socrates exists only if his singleton exists, but Socrates
+does not depend on his singleton. The converse of~(iii) is accordingly
+not a theorem of $\T$ (Proposition~\ref{prop:fine}).
+
 \subsection{The actuality operator}
 
 In $\T$ the actuality operator is definable. For a condition
@@ -1388,6 +1453,33 @@ Corollary~\ref{cor:q-contingent-truth} owes nothing to which
 propositions obtain: it is produced by the variation of the domain
 alone.
 
+The model also separates dependence from its modal counterpart.
+
+\begin{proposition}
+\label{prop:fine}
+In $\N$, let $n = (\mathbb{B}, 0)$, a proposition that obtains at every
+index. Then
+$\Box\bigl(\lambda v.\, \ObAt(\alpha_\varnothing, v) \to
+\ObAt(\alpha_{\{n\}}, v)\bigr)(\at)$, but
+$\neg(\alpha_\varnothing \dep \alpha_{\{n\}})$.
+\end{proposition}
+
+\begin{proof}
+The only proposition true in $\alpha_{\{n\}}$ is $n$, which obtains at
+every index, so $\ObAt(\alpha_{\{n\}}, v)$ holds for every $v$. On the
+other hand, $\alpha_\varnothing$ is a situation with
+$\alpha_\varnothing \partof \alpha_\varnothing$, while
+$\alpha_{\{n\}} \partof \alpha_\varnothing$ fails, since
+$\alpha_\varnothing$ encodes no property.
+\end{proof}
+
+As in Fine's example, the failure turns on necessity: a situation that
+makes only necessary truths true obtains at every index, and so, by the
+modal criterion, every situation would depend on it. By
+Proposition~\ref{prop:dependence}(iii), the dependence of $\T$ implies
+its modal counterpart in every model, so the dependence of $\T$ is
+strictly finer than the modal one.
+
 \section{Related work}
 \label{sec:related}
 
@@ -1441,6 +1533,15 @@ contingent logical truths of Section~\ref{sec:quantified} then arise,
 as Linsky and Zalta's reading predicts, from contingent concreteness
 alone (Corollary~\ref{cor:q-contingent-truth}).
 
+Fine \cite{fine1994,fine1995} distinguished ontological dependence from
+its modal analysis, on which $x$ depends on $y$ when necessarily $x$
+does not exist without $y$, and argued that the latter is too coarse.
+The dependence of Section~\ref{sec:dependence} is defined by encoding
+rather than by necessity. It implies its modal counterpart, and the
+model $\N$ shows that the converse fails for the reason Fine gives:
+what makes only necessary truths true obtains necessarily, whether or
+not anything depends on it (Proposition~\ref{prop:fine}).
+
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -1479,6 +1580,12 @@ both Barcan formulas, as in the simplest quantified modal logic of
 Linsky and Zalta, while for the actualist quantifier the Barcan
 formulas are conditions on the domains, and both fail in the model. No
 postulate is needed for this.
+
+Dependence between situations, defined by encoding, is rigid and
+coincides with converse parthood. It implies that a situation cannot
+obtain without what it depends on, and the model shows that the
+converse fails, as Fine's argument against the modal analysis of
+dependence predicts.
 
 One direction remains. With a primitive exemplification relation
 satisfying $\beta$-conversion, the remaining postulate on vacuous
@@ -1553,6 +1660,9 @@ Theorem~\ref{thm:worlds} & \texttt{world\_index}, \texttt{world\_TrueIn\_neg}, \
  & \texttt{possible\_consistent}, \texttt{worldhood\_iff}, \texttt{actualWorld\_is\_world} \\
 Proposition~\ref{prop:collapse} & \texttt{classical\_truth\_collapse}, \texttt{classical\_truth\_one\_situation} \\
 Proposition~\ref{prop:empty} & \texttt{tautological\_worldhood\_empty} \\
+Proposition~\ref{prop:dependence} & \texttt{partOf\_rigid}, \texttt{depends\_rigid}, \texttt{partOf\_not\_contingent}, \\
+ & \texttt{depends\_not\_contingent}, \texttt{depends\_iff\_part}, \\
+ & \texttt{depends\_box\_obtains}, \texttt{depends\_actual}, \texttt{depends\_possible} \\
 Theorem~\ref{thm:theory-actuality} & \texttt{actuality\_truth}, \texttt{box\_actuality\_truth\_iff}, \\
  & \texttt{contingent\_actuality\_truth\_not\_necessary} \\
 Theorem~\ref{thm:agreement} & \texttt{sat\_theoryModel}, \texttt{rwValid\_holds\_actually} \\
@@ -1570,6 +1680,7 @@ Theorems~\ref{thm:model} and~\ref{thm:nondegenerate} & \texttt{Spec.Theory}, \te
 Corollary~\ref{cor:contingent-truth} & \texttt{Model.contingent\_logical\_truth} \\
 Corollary~\ref{cor:q-contingent-truth} & \texttt{Model.quantified\_contingent\_logical\_truth}, \\
  & \texttt{Model.growing\_domain} \\
+Proposition~\ref{prop:fine} & \texttt{Model.modal\_dependence\_not\_dependence} \\
 \bottomrule
 \end{tabular}
 \caption{Formal counterparts of the main results.}
