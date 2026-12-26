@@ -3,3 +3,4 @@ import Modality.Correspondence
 import Modality.Operators
 import Modality.ActualityLogic
 import Modality.QuantifiedActuality
+import Modality.BarcanCorrespondence
