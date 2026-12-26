@@ -559,6 +559,36 @@ theorem hyperintensional :
    rfl,
    fun h => Bool.noConfusion (congrArg Propn.tag h)⟩
 
+/-- A necessary proposition: it holds at every valuation. -/
+def necessaryProp : Propn := ⟨fun _ => True, false⟩
+
+/-- The situation that makes `necessaryProp` true and nothing else. -/
+def necessarySituation : World := abs (fun F => F = necessaryProp)
+
+/-- Ontological dependence, as in Grounding/Dependence.lean. -/
+def OntologicallyDepends (s s' : World) : Prop :=
+  ∀ u : World, Situation u → (s ⊴ u) → (s' ⊴ u)
+
+/-- Obtaining at an index, as in Grounding/Dependence.lean. -/
+def ObtainsAt (s v : World) : Prop :=
+  ∀ p : Propn, (s ⊨ p) → Obtains v p
+
+/-- Modal dependence does not imply ontological dependence, as Fine
+    argues against the modal analysis of dependence.  Necessarily, if
+    the empty situation obtains, so does `necessarySituation`, since
+    what it makes true obtains at every index; but the empty situation
+    does not depend on it, since it is not one of its parts.  The
+    converse holds in every model (`depends_box_obtains`). -/
+theorem modal_dependence_not_dependence :
+    □ (fun v => ObtainsAt emptySituation v → ObtainsAt necessarySituation v)
+      actualIndex ∧
+    ¬ OntologicallyDepends emptySituation necessarySituation :=
+  ⟨fun v _ _ p hp => by
+     have h : p = necessaryProp := hp
+     subst h
+     cases v <;> exact True.intro,
+   fun h => h emptySituation (abs_situation _) (fun _ h => h) necessaryProp rfl⟩
+
 /-- The model is non-degenerate. -/
 theorem nondegenerate :
     (Worldhood actualWorld ∧ Worldhood otherWorld ∧ actualWorld ≠ otherWorld) ∧

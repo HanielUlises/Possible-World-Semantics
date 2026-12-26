@@ -1,5 +1,6 @@
 import Grounding.Ontology
 import Grounding.Parthood
+import Situation.Definitions
 
 /-
   Ontological dependence between situations.
@@ -143,3 +144,123 @@ theorem not_foundational_iff_derivative (s : World) :
       · exact absurd ⟨s', hdep, hnp⟩ hnd
   · rintro ⟨s', hdep, hnpart⟩ hfound
     exact hnpart (hfound s' hdep)
+
+/-! ## Dependence and modality
+
+  Parthood and dependence are defined by encoding, which does not vary
+  with the index of evaluation, so both are rigid: they hold necessarily
+  when they hold, and their failures are necessary too.  Neither is ever
+  contingent.
+
+  On situations, dependence is converse parthood (`depends_iff_part`):
+  s ≺ s' holds exactly when s' is a part of s.  This yields the modal
+  reading of dependence in the tradition of Fine: if s depends on s',
+  then necessarily s does not obtain without s' (`depends_box_obtains`).
+  Actuality and possibility are therefore inherited along ≺
+  (`depends_actual`, `depends_possible`).
+-/
+
+/-- A condition that does not vary with the index is necessary exactly
+    when it holds. -/
+theorem box_const (P : Prop) (w : World) : □ (fun _ => P) w ↔ P :=
+  ⟨fun h => h w (R_refl w), fun h _ _ => h⟩
+
+/-- A condition that does not vary with the index is possible exactly
+    when it holds. -/
+theorem diamond_const (P : Prop) (w : World) : ◊ (fun _ => P) w ↔ P := by
+  rw [Diamond_iff_exists]
+  exact ⟨fun ⟨_, _, h⟩ => h, fun h => ⟨w, R_refl w, h⟩⟩
+
+/-- A condition that does not vary with the index is never contingent. -/
+theorem not_contingent_const (P : Prop) (w : World) :
+    ¬ Contingent (fun _ => P) w :=
+  fun ⟨hp, hnp⟩ => (diamond_const (¬ P) w).mp hnp ((diamond_const P w).mp hp)
+
+/-- Parthood is rigid: if s is part of s', it is necessarily so. -/
+theorem partOf_rigid (s s' : World) (w : World) (h : s ⊴ s') :
+    □ (fun _ => s ⊴ s') w :=
+  (box_const _ w).mpr h
+
+/-- Non-parthood is rigid: if s is not part of s', necessarily it is
+    not. -/
+theorem not_partOf_rigid (s s' : World) (w : World) (h : ¬ (s ⊴ s')) :
+    □ (fun _ => ¬ (s ⊴ s')) w :=
+  (box_const _ w).mpr h
+
+/-- Possible parthood is parthood: ◊(s ⊴ s') → □(s ⊴ s'). -/
+theorem partOf_dia_box (s s' : World) (w : World)
+    (h : ◊ (fun _ => s ⊴ s') w) : □ (fun _ => s ⊴ s') w :=
+  partOf_rigid s s' w ((diamond_const _ w).mp h)
+
+/-- Parthood is never contingent. -/
+theorem partOf_not_contingent (s s' : World) (w : World) :
+    ¬ Contingent (fun _ => s ⊴ s') w :=
+  not_contingent_const _ w
+
+/-- Dependence is rigid: if s depends on s', it does so necessarily. -/
+theorem depends_rigid (s s' : World) (w : World) (h : s ≺ s') :
+    □ (fun _ => s ≺ s') w :=
+  (box_const _ w).mpr h
+
+/-- Independence is rigid: if s does not depend on s', necessarily it
+    does not. -/
+theorem not_depends_rigid (s s' : World) (w : World) (h : ¬ (s ≺ s')) :
+    □ (fun _ => ¬ (s ≺ s')) w :=
+  (box_const _ w).mpr h
+
+/-- Dependence is never contingent. -/
+theorem depends_not_contingent (s s' : World) (w : World) :
+    ¬ Contingent (fun _ => s ≺ s') w :=
+  not_contingent_const _ w
+
+/-- Grounding is rigid: if s' grounds s, it does so necessarily. -/
+theorem weaklyGrounds_rigid (s s' : World) (w : World) (h : WeaklyGrounds s s') :
+    □ (fun _ => WeaklyGrounds s s') w :=
+  (box_const _ w).mpr h
+
+/-- On situations, dependence is converse parthood: a situation depends
+    on exactly its parts.  The forward direction instantiates the
+    definition of ≺ at s itself; the backward direction is
+    `whole_depends_on_part`. -/
+theorem depends_iff_part (s s' : World) (hs : Situation s) :
+    (s ≺ s') ↔ (s' ⊴ s) :=
+  ⟨fun h => h s hs (partOf_refl s), whole_depends_on_part s s'⟩
+
+/-- A situation s obtains at index v when everything true in s is the
+    case at v.  `Actual s` is obtaining at the actual index, and
+    `Possible s` is the possibility of obtaining. -/
+def ObtainsAt (s v : World) : Prop :=
+  ∀ p : Propn, (s ⊨ p) → Obtains v p
+
+theorem actual_iff_obtainsAt (s : World) : Actual s ↔ ObtainsAt s actualIndex :=
+  Iff.rfl
+
+theorem possible_iff_obtainsAt (s : World) :
+    Possible s ↔ ◊ (ObtainsAt s) actualIndex :=
+  Iff.rfl
+
+/-- A whole does not obtain without its parts: wherever a situation
+    obtains, so does each situation that is part of it. -/
+theorem obtainsAt_of_part (s s' v : World) (hs : Situation s) (hs' : Situation s')
+    (hpart : s' ⊴ s) (h : ObtainsAt s v) : ObtainsAt s' v :=
+  fun p hp => h p (part_truth_mono s' s hs' hs hpart p hp)
+
+/-- The modal reading of dependence: if a situation s depends on a
+    situation s', then necessarily, if s obtains, s' obtains. -/
+theorem depends_box_obtains (s s' : World) (hs : Situation s) (hs' : Situation s')
+    (hdep : s ≺ s') (w : World) :
+    □ (fun v => ObtainsAt s v → ObtainsAt s' v) w :=
+  fun v _ => obtainsAt_of_part s s' v hs hs' ((depends_iff_part s s' hs).mp hdep)
+
+/-- Dependence preserves actuality: what an actual situation depends on
+    is actual. -/
+theorem depends_actual (s s' : World) (hs : Situation s) (hs' : Situation s')
+    (hdep : s ≺ s') (h : Actual s) : Actual s' :=
+  depends_box_obtains s s' hs hs' hdep actualIndex actualIndex (R_refl _) h
+
+/-- Dependence preserves possibility: what a possible situation depends
+    on is possible. -/
+theorem depends_possible (s s' : World) (hs : Situation s) (hs' : Situation s')
+    (hdep : s ≺ s') (h : Possible s) : Possible s' :=
+  Diamond_monotone _ _ actualIndex
+    (fun v hv => depends_box_obtains s s' hs hs' hdep actualIndex v trivial hv) h
