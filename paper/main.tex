@@ -842,20 +842,27 @@ primitive vocabulary consists of:
 
 The \emph{conditions} are given by the grammar
 \[
-  \varphi \Coloneqq F y \mid E!y \mid p \mid \neg\varphi \mid
-  \varphi \wedge \varphi \mid \forall y\,\varphi \mid \Box\varphi
+  \varphi \Coloneqq F y \mid X y \mid E!y \mid p \mid \neg\varphi \mid
+  \varphi \wedge \varphi \mid \forall y\,\varphi \mid
+  \forall X\,\varphi \mid \Box\varphi
   \qquad (F \in \Pty,\ p \in \Prop),
 \]
-where $y$ ranges over a countable set of variables; $\Diamond\varphi$
-abbreviates $\neg\Box\neg\varphi$. A condition holds at an index $v$
+where $y$ ranges over a countable set of object variables and $X$ over
+property variables; $\Diamond\varphi$ abbreviates
+$\neg\Box\neg\varphi$, and $\exists$ is defined as usual. A condition holds at an index $v$
 under an assignment $g$ of objects to variables, written
 $v, g \Vdash \varphi$, as follows: $v, g \Vdash F y$ if
 $\Ex(v, g(y), F)$; $v, g \Vdash E!y$ if $\Conc(v, g(y))$;
 $v, g \Vdash p$ if $\Obt(v,p)$; the Boolean clauses are classical;
 $v, g \Vdash \forall y\,\varphi$ if $v, g[y \mapsto x] \Vdash \varphi$
-for every $x \in \Dom$; and $v, g \Vdash \Box\varphi$ if
-$u, g \Vdash \varphi$ for every $u \in \Dom$. Conditions contain no
-encoding. A $\lambda$-abstract binds every free variable of its body:
+for every $x \in \Dom$; $v, g \Vdash \forall X\,\varphi$ if
+$v, g \Vdash \varphi[G/X]$ for every $G \in \Pty$; and
+$v, g \Vdash \Box\varphi$ if $u, g \Vdash \varphi$ for every
+$u \in \Dom$. Conditions contain no encoding. The property quantifier
+is second order and impredicative: it ranges over all of $\Pty$,
+including the properties abstracted from conditions that contain it.
+Since it ranges over the fixed sort $\Pty$ and substitutes a property
+for a variable, $\Vdash$ is defined by recursion on conditions. A $\lambda$-abstract binds every free variable of its body:
 we write $v \Vdash \varphi[x]$ if $\varphi$ holds at $v$ under the
 assignment that sends every variable to $x$, and we write
 $[\lambda y\,\varphi]$ for $[\lambda\,\varphi]$ when $y$ is the only
@@ -998,6 +1005,9 @@ properties $F$, $G$.
   \leftrightarrow \Ex(v, x, F) \wedge \Ex(v, x, G)$.
 \item There is an abstract object that encodes exactly
   $[\lambda y\,E!y]$ and exemplifies it at no index.
+\item No object exemplifies $[\lambda y\,\forall X\,Xy]$ at any index,
+  and every object exemplifies $[\lambda y\,\exists X\,Xy]$ at every
+  index.
 \end{enumerate}
 \end{proposition}
 
@@ -1007,14 +1017,43 @@ universal, $v \Vdash (\Diamond E!y)[x]$ holds if and only if $x$ is
 concrete at some index. (iii) By~\ref{ax:abstract} there is an abstract
 object $a$ that encodes exactly $[\lambda y\,E!y]$. Being abstract, $a$
 is concrete at no index, so by~\ref{ax:beta} it exemplifies
-$[\lambda y\,E!y]$ at no index.
+$[\lambda y\,E!y]$ at no index. (iv) By~\ref{ax:beta}, instantiating
+the quantifier with $[\lambda y\,E!y]$ and with its complement, one of
+which every object exemplifies by~(ii).
 \end{proof}
 
 By part~(i), the ordinary and abstract objects, which $\T$ defines by
 conditions on indices, are also given by properties, as in Zalta's
 theory, where $\Ord$ and $\Abs$ are these $\lambda$-abstracts. By
 part~(iii), an abstract object may encode concreteness without being
-concrete: it is concrete only in the encoding sense.
+concrete: it is concrete only in the encoding sense. Part~(iv) uses the
+impredicativity of the property quantifier, which ranges over
+$[\lambda y\,\forall X\,Xy]$ itself. Impredicative instantiation also
+settles a modal question. Leibniz's superessentialism holds that every
+object has each of its properties necessarily.
+
+\begin{proposition}
+\label{prop:superessential}
+If $\Obt(v,p)$ and $\neg\Obt(u,p)$ for some proposition $p$ and indices
+$v$, $u$, then no object exemplifies
+$[\lambda y\,\forall X(Xy \to \Box Xy)]$ at any index.
+\end{proposition}
+
+\begin{proof}
+Suppose that $x$ exemplifies the property at $w$. By~\ref{ax:beta},
+every property that $x$ exemplifies at $w$ it exemplifies at every
+index. If $\Obt(w,p)$, then $x$ exemplifies $\VAC(p)$ at $w$, hence at
+$u$, so $\Obt(u,p)$. Otherwise $x$ exemplifies
+$[\lambda y\,\neg\VAC(p)y]$ at $w$, hence at $v$, so $\neg\Obt(v,p)$.
+Either way we have a contradiction.
+\end{proof}
+
+The proof instantiates the property quantifier with the vacuous
+property of a contingent proposition and with its complement: every
+object has these properties contingently. The theory does not decide
+whether any proposition is contingent, but its model does
+(Theorem~\ref{thm:nondegenerate}(ii)), so in the model nothing is
+superessential.
 
 \subsection{Situations and the actual world}
 
@@ -1474,11 +1513,10 @@ $S_b = \{p : b \in |p|\}$.
   $(P,t) \por (Q,u) = (P \cup Q, \max(t,u))$,
   $p \pimp q = \pneg p \por q$ and
   $p \piff q = (p \pimp q) \pand (q \pimp p)$.
-\item $\Pty$ is the set of formal $\lambda$-abstracts
-  $[\lambda\,\varphi]$, where $\varphi$ ranges over the conditions of
-  Section~\ref{sec:theory} built from properties in $\Pty$ and
-  propositions in $\Prop$; the two sets are defined together, by
-  induction. Thus $\VAC(p) = [\lambda\,p]$, and $\VAC$ is injective.
+\item There are three \emph{urelements}, $U = \{u_0, u_1, \star\}$.
+  $\Pty$ is the set of pairs $(e, t)$ of an \emph{extension}
+  $e \subseteq \mathbb{B} \times U$ and a \emph{tag}
+  $t \in \Prop \cup \{\ast\}$.
 \item $\Dom = \{\iota_b : b \in \mathbb{B}\} \sqcup
   \{\alpha_S : S \subseteq \Pty\}$. The elements $\iota_b$ are the
   \emph{indices} and the elements $\alpha_S$ are the \emph{abstract
@@ -1491,14 +1529,27 @@ $S_b = \{p : b \in |p|\}$.
 \item $x \models p$ if and only if $\Encp(x,p)$; thus
   $\alpha_S \models p$ if and only if $\VAC(p) \in S$.
 \item $\Obt(\iota_b, p)$ if and only if $b \in |p|$, and
-  $\Obt(\alpha_S, p)$ if and only if $1 \in |p|$; and
-  $\Ex(v, x, [\lambda\,\varphi])$ if and only if
-  $v \Vdash \varphi[x]$, where $\Vdash$ is defined as in
-  Section~\ref{sec:theory}, by recursion on conditions together with
-  $\Ex$.
+  $\Obt(\alpha_S, p)$ if and only if $1 \in |p|$.
+\item Each object has a valuation and a urelement:
+  $\mathrm{val}(\iota_b) = b$ and $\mathrm{val}(\alpha_S) = 1$;
+  $\pi(\iota_b) = u_b$, and every abstract object has the same proxy,
+  $\pi(\alpha_S) = \star$. Then $\Ex(v, x, (e,t))$ holds if and only if
+  $(\mathrm{val}(v), \pi(x)) \in e$.
+\item $[\lambda\,\varphi] = (\{(b,u) : b, u \Vdash_U \varphi\},
+  t_\varphi)$, where $t_\varphi = p$ if $\varphi$ is the proposition
+  $p$ and $t_\varphi = \ast$ otherwise, and $\Vdash_U$ evaluates
+  conditions at valuations under assignments of urelements, with the
+  clauses of Section~\ref{sec:theory}: $F y$ holds at $b$ if
+  $(b, g(y)) \in e_F$; $E!y$ holds if $b = 0$ or $g(y) = u_1$; $p$
+  holds if $b \in |p|$; the object quantifier ranges over $U$, the
+  property quantifier over $\Pty$, and $\Box$ over $\mathbb{B}$. Thus
+  $\VAC(p) = (\{(b,u) : b \in |p|\}, p)$, and $\VAC$ is injective.
 \item $\at = \iota_1$.
 \end{itemize}
-Obtaining ignores the tag. The situations of $\N$ are the abstract
+This is a model in the style of Aczel's models of object theory, on
+which the embedding of Kirchner, Benzm\"uller and Zalta is also based
+\cite{kirchner2020}. Obtaining ignores the tag of a proposition, and
+exemplification ignores the tag of a property. The situations of $\N$ are the abstract
 objects $\alpha_S$ with $S \subseteq \{\VAC(p) : p \in \Prop\}$. For
 $X \subseteq \Prop$ let $\sigma_X = \alpha_{\{\VAC(p) : p \in X\}}$;
 then $\sigma_X \models p$ if and only if $p \in X$. The actual world is $\aw = \sigma_{S_1}$, since
@@ -1525,8 +1576,16 @@ ordinary, and encodes no property; no $\alpha_S$ is concrete at any
 index, so every $\alpha_S$ is abstract. Comprehension for a condition
 $\varphi$ is witnessed by $\alpha_{\{F : \varphi(F)\}}$, and abstract
 objects encoding the same properties have the same index set $S$ and
-are therefore identical. \ref{ax:beta} holds by the definition of
-$\Ex$.
+are therefore identical. For~\ref{ax:beta}: concreteness, obtaining
+and exemplification depend on an index only through its valuation and
+on an object only through its urelement, and every valuation and every
+urelement is that of some object. By induction on conditions,
+$v, g \Vdash \varphi$ holds if and only if
+$\mathrm{val}(v), \pi \circ g \Vdash_U \varphi$; in particular
+$v \Vdash \varphi[x]$ if and only if $(\mathrm{val}(v), \pi(x))$ is in
+the extension of $[\lambda\,\varphi]$, that is, if and only if
+$\Ex(v, x, [\lambda\,\varphi])$. The induction covers the property
+quantifier, since on both sides it ranges over the same set $\Pty$.
 \end{proof}
 
 \begin{theorem}
@@ -1552,7 +1611,10 @@ In $\N$:
   $\at$;
 \item properties are not propositions: $[\lambda y\,E!y]$ is exemplified
   at $\at$ by $\iota_1$ but not by $\alpha_\varnothing$, so it is not
-  $\VAC(p)$ for any $p$.
+  $\VAC(p)$ for any $p$;
+\item identity of indiscernibles fails for exemplification: the
+  situations $\alpha_\varnothing$ and $\sigma_{\Prop}$ are distinct, but
+  exemplify the same properties at every index.
 \end{enumerate}
 \end{theorem}
 
@@ -1576,6 +1638,8 @@ every vacuous property.
 (ix) $\iota_1$ is concrete at $\at$ and $\alpha_\varnothing$ is not,
 while by~\ref{ax:beta} whether an object exemplifies $\VAC(p)$ does not
 depend on the object.
+(x) The two have the same proxy $\star$, but $\sigma_{\Prop}$ makes
+$c$ true and $\alpha_\varnothing$ does not.
 \end{proof}
 
 By part~(vi), the identities~\ref{ax:boolean} do not make the
@@ -1814,11 +1878,18 @@ obtain without what it depends on, and the model shows that the
 converse fails, as Fine's argument against the modal analysis of
 dependence predicts.
 
-One direction remains. The conditions of $\T$ quantify over objects
-but not over properties, whereas Zalta's $\lambda$-abstracts may also
-quantify over properties. Exemplification of such properties is
-impredicative, so a model of them cannot define it by recursion on
-conditions, as $\N$ does, and requires a different construction.
+The conditions of $\T$ may quantify over properties, impredicatively,
+and $\beta$-conversion for them is consistent: in the model, which
+follows Aczel, exemplification sees only a proxy of each abstract
+object, so the property quantifier ranges over a fixed set and the
+truth of a condition is defined by recursion. With it, $\T$ refutes
+superessentialism as soon as some proposition is contingent, and the
+model shows that abstract objects are individuated by what they encode,
+not by what they exemplify.
+
+One direction remains. The properties of $\T$ are one-place, whereas
+Zalta's theory has relations of every arity, abstracted by
+$\lambda$-expressions that bind several variables.
 
 \appendix
 
@@ -1845,7 +1916,8 @@ the primitive vocabulary and the axioms~\ref{ax:boolean}--\ref{ax:beta}
 are postulated; there are 35 postulates in all. The conditions of
 Section~\ref{sec:theory} are an inductive type with no constructor for
 encoding, a deep embedding within the shallow one, shared by $\T$ and
-by $\N$; the vacuous properties, objects, situations, the actual world,
+by $\N$; the property quantifier is written in higher-order abstract
+syntax, with a Lean function from properties to conditions as its body; the vacuous properties, objects, situations, the actual world,
 meet and join are defined, as in Section~\ref{sec:theory}. Propositions
 \ref{prop:collapse} and~\ref{prop:empty} are proved with the additional
 assumptions of the variant theories as explicit hypotheses. The
@@ -1859,12 +1931,12 @@ using only the logic of the proof assistant. The proof assistant thus
 checks that each axiom holds in $\N$ with exactly the statement it has
 in $\T$, and that the notions in terms of which
 Theorem~\ref{thm:nondegenerate} and its corollaries are stated
-coincide with those of $\T$. Table~\ref{tab:mech} lists the formal counterparts of the
-main results.
+coincide with those of $\T$. Tables~\ref{tab:mech} and~\ref{tab:mech-theory} list the formal
+counterparts of the main results.
 
 \begin{table}[ht]
 \centering
-\footnotesize
+\small
 \begin{tabular}{@{}ll@{}}
 \toprule
 Result & Formal counterpart \\
@@ -1888,11 +1960,30 @@ Theorem~\ref{thm:barcan} & \texttt{barcan\_trueAt\_iff}, \texttt{barcan\_valid\_
  & \texttt{converseBarcan\_valid\_iff}, \texttt{barcan\_valid\_iff\_converse\_of\_symmetric}, \\
  & \texttt{barcan\_valid\_iff\_constant\_of\_universal}, \texttt{barcan\_gValid\_constant}, \\
  & \texttt{barcan\_act\_not\_rwValid}, \texttt{converseBarcan\_not\_gValid} \\
-Lemma~\ref{lem:vac} & \texttt{beta\_lam}, \texttt{beta\_VAC}, \texttt{VAC\_congr}, \texttt{Spec.Theory.VAC\_congr} \\
-Proposition~\ref{prop:clark} & \texttt{Spec.Theory.no\_unrestricted\_abstraction}, \texttt{no\_unrestricted\_abstraction} \\
+\bottomrule
+\end{tabular}
+\caption{Formal counterparts of the results of
+Sections~\ref{sec:logic}--\ref{sec:quantified}.}
+\label{tab:mech}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Formal counterpart \\
+\midrule
+Lemma~\ref{lem:vac} & \texttt{beta\_lam}, \texttt{beta\_VAC}, \texttt{VAC\_congr}, \\
+ & \texttt{Spec.Theory.VAC\_congr} \\
+Proposition~\ref{prop:clark} & \texttt{Spec.Theory.no\_unrestricted\_abstraction}, \\
+ & \texttt{no\_unrestricted\_abstraction} \\
 Proposition~\ref{prop:abstraction} & \texttt{exemplifies\_ordinary\_iff}, \texttt{exemplifies\_abstract\_iff}, \\
  & \texttt{exemplifies\_compl\_iff}, \texttt{exemplifies\_meet\_iff}, \\
- & \texttt{encodes\_concreteness\_not\_exemplifies} \\
+ & \texttt{encodes\_concreteness\_not\_exemplifies}, \\
+ & \texttt{not\_exemplifies\_everything}, \texttt{exemplifies\_something} \\
+Proposition~\ref{prop:superessential} & \texttt{Spec.Theory.no\_superessential}, \texttt{no\_superessential}, \\
+ & \texttt{Model.no\_superessential} \\
 Proposition~\ref{prop:situations} & \texttt{situation\_is\_object}, \texttt{Enc\_VAC\_complete}, \texttt{situation\_extensionality}, \\
  & \texttt{situation\_closed\_under\_parthood}, \texttt{actualWorld\_faithful}, \\
  & \texttt{meet\_situation}, \texttt{TrueIn\_meet}, \texttt{SitJoin\_situation}, \texttt{SitJoin\_minimal} \\
@@ -1916,15 +2007,18 @@ Theorem~\ref{thm:q-agreement} & \texttt{sat\_quantTheoryModel}, \texttt{rwValid\
  & \texttt{sat\_allActual\_theory} \\
 Theorems~\ref{thm:model} and~\ref{thm:nondegenerate} & \texttt{Spec.Theory}, \texttt{developmentTheory}, \texttt{Model.theory}, \\
  & \texttt{Model.consistent}, \texttt{Model.nondegenerate}, \texttt{Model.hyperintensional}, \\
- & \texttt{Model.encoding\_exemplification\_differ}, \texttt{Model.nonvacuous\_property} \\
+ & \texttt{Model.encoding\_exemplification\_differ}, \\
+ & \texttt{Model.nonvacuous\_property}, \texttt{Model.indiscernible\_abstracta}, \\
+ & \texttt{Model.beta\_lam}, \texttt{Model.eval\_iff\_evalU} \\
 Corollary~\ref{cor:contingent-truth} & \texttt{Model.contingent\_logical\_truth} \\
 Corollary~\ref{cor:q-contingent-truth} & \texttt{Model.quantified\_contingent\_logical\_truth}, \\
  & \texttt{Model.growing\_domain} \\
 Proposition~\ref{prop:fine} & \texttt{Model.modal\_dependence\_not\_dependence} \\
 \bottomrule
 \end{tabular}
-\caption{Formal counterparts of the main results.}
-\label{tab:mech}
+\caption{Formal counterparts of the results of
+Sections~\ref{sec:theory} and~\ref{sec:model}.}
+\label{tab:mech-theory}
 \end{table}
 
 \bibliographystyle{amsplain}
