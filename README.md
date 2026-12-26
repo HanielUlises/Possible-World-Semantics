@@ -379,13 +379,24 @@ purely derived results (no new postulates beyond those tabulated above):
   and the exhaustiveness of the foundational/derivative dichotomy
   (`not_foundational_iff_derivative`).
 
+- **Dependence and modality** (`Grounding/Dependence`). Parthood, dependence
+  and grounding are rigid: they hold necessarily when they hold, and are never
+  contingent (`partOf_rigid`, `depends_rigid`, `partOf_not_contingent`). On
+  situations, dependence is converse parthood (`depends_iff_part`), so a
+  situation cannot obtain without what it depends on
+  (`depends_box_obtains`), and actuality and possibility are inherited along
+  ≺ (`depends_actual`, `depends_possible`). The converse fails, as Fine argues
+  against the modal analysis of dependence: in the model, every situation
+  necessarily obtains along with a situation of necessary truths without
+  depending on it (`Model.modal_dependence_not_dependence`).
+
 ## Contributing
 
 Contributions are welcome, especially new proofs. Good entry points:
 
 | Item | Where | What it needs |
 |---|---|---|
-| Dependence and modality | `Grounding/Dependence.lean` | State and prove modal facts about ≺ and ⊴, such as rigidity of parthood. |
+| Barcan correspondence | `Modality/QuantifiedActuality.lean` | Over variable-domain frames, prove that the Barcan formula is valid exactly on frames whose domains do not grow along R, and the converse Barcan formula exactly on those whose domains do not shrink. |
 
 **Ground rules.**
 
