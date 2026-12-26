@@ -160,7 +160,11 @@ same generally valid ones (Theorem~\ref{thm:s5-universal}). The results
 extend to
 first-order modal logic with variable domains, where the domains
 themselves give rise to contingent logical truths, such as
-``everything actually exists'' (Section~\ref{sec:quantified}).
+``everything actually exists'' (Section~\ref{sec:quantified}). There
+the Barcan formula and its converse correspond to domains that do not
+grow and do not shrink along accessibility, and with $\Act$ the
+Barcan formula fails to be real-world valid even over universal models
+(Theorem~\ref{thm:barcan}).
 
 Our second aim is to show that the phenomenon arises within a
 substantive metaphysical theory, and not merely in arbitrary Kripke
@@ -722,6 +726,83 @@ object that does not actually exist. In $\mathfrak{G}$ every predicate
 is rigid, so the failure of necessitation owes nothing to contingent
 atomic facts; it is produced by the variation of the domains alone.
 
+\subsection{The Barcan formulas}
+\label{sec:barcan}
+
+The variation of the domains is measured by the Barcan formula
+$\mathrm{BF}$, $\forall y\,\Box\varphi \to \Box\forall y\,\varphi$,
+and its converse $\mathrm{CBF}$,
+$\Box\forall y\,\varphi \to \forall y\,\Box\varphi$
+\cite{barcan1946}. A \emph{frame with variable domains} is a tuple
+$\mathfrak{F} = \langle W, R, D, d\rangle$ as in a quantified model,
+and a model on $\mathfrak{F}$ is a quantified model
+$\langle W, R, \at, D, d, I\rangle$ for some $\at \in W$ and some
+$I$. A formula is \emph{true at} a world $w$ of $\mathfrak{F}$ if it
+holds at $w$ in every model on $\mathfrak{F}$ under every assignment,
+and \emph{valid on} $\mathfrak{F}$ if it is true at every world. The
+correspondence between the Barcan formulas and conditions on the
+domains is well known \cite{fitting1998}; we record it because, with
+$\Act$, it separates the two notions of validity.
+
+\begin{theorem}
+\label{thm:barcan}
+Let $\Pi$ be nonempty, let $\mathfrak{F} = \langle W, R, D, d\rangle$
+be a frame with variable domains, and let $w \in W$.
+\begin{enumerate}[label=(\roman*)]
+\item Every instance of $\mathrm{BF}$ is true at $w$ if and only if
+  $d(v) \subseteq d(w)$ whenever $wRv$. Hence $\mathrm{BF}$ is valid
+  on $\mathfrak{F}$ if and only if domains do not grow along $R$.
+\item Every instance of $\mathrm{CBF}$ is true at $w$ if and only if
+  $d(w) \subseteq d(v)$ whenever $wRv$. Hence $\mathrm{CBF}$ is valid
+  on $\mathfrak{F}$ if and only if domains do not shrink along $R$.
+\item If $R$ is symmetric, $\mathrm{BF}$ is valid on $\mathfrak{F}$ if
+  and only if $\mathrm{CBF}$ is. If $R$ is universal, either is valid
+  on $\mathfrak{F}$ if and only if $d$ is constant.
+\item $\mathrm{BF}$ and $\mathrm{CBF}$ are generally valid in
+  $\Kl^\forall_{\mathrm{c}}$. If $\mathfrak{G} \in \Kl$, then
+  $\forall y\,\Box\Act E!y \to \Box\forall y\,\Act E!y$ is not
+  real-world valid in $\Kl$, and
+  $\Box\forall y\,E!y \to \forall y\,\Box E!y$ is not generally valid
+  in $\Kl$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Suppose the inclusion holds, and that $\forall y\,\Box\varphi$
+holds at $w$ under $g$. If $wRv$ and $a \in d(v)$, then $a \in d(w)$,
+so $\Box\varphi$ holds at $w$ under $g[y \mapsto a]$, and $\varphi$
+holds at $v$ under $g[y \mapsto a]$. Conversely, suppose that $wRv$,
+$a \in d(v)$ and $a \notin d(w)$. Let $P \in \Pi$, and let $I(P,u)$
+be the set of sequences whose entries lie in $d(w)$, for every $u$.
+Then $P(y)$ holds at every world under $g[y \mapsto b]$ for each
+$b \in d(w)$, so $\forall y\,\Box P(y)$ holds at $w$; but $P(y)$ fails
+at $v$ under $g[y \mapsto a]$, so $\Box\forall y\,P(y)$ fails at $w$.
+(ii) The first direction is as in (i). Conversely, let $I(P,u)$ be the
+set of sequences whose entries lie in $d(u)$. Then
+$\Box\forall y\,P(y)$ holds at $w$, and if $wRv$ and
+$a \in d(w) \setminus d(v)$, then $\Box P(y)$ fails at $w$ under
+$g[y \mapsto a]$.
+(iii) If $R$ is symmetric, each inclusion for the pair $(w,v)$ is the
+other for $(v,w)$. If $R$ is universal, the inclusions hold for all
+pairs of worlds.
+(iv) The first claim follows from (i) and (ii). In $\mathfrak{G}$,
+$\Act E!y$ holds at every world under $g[y \mapsto 1]$, so
+$\forall y\,\Box\Act E!y$ holds at $1$; but at $0$ the object $0$ does
+not actually exist, so $\Box\forall y\,\Act E!y$ fails at $1$. At $0$,
+$\Box\forall y\,E!y$ holds by Theorem~\ref{thm:q-truths}(iii), but
+$0 \in d_G(0)$ does not exist at $1$, so $\forall y\,\Box E!y$ fails at
+$0$.
+\end{proof}
+
+By part~(iii), for universal accessibility the two Barcan formulas
+stand or fall together, with the constancy of the domain; the instances
+in part~(iv) fail in $\mathfrak{G}$ because its domain grows from $1$
+to $0$, and so shrinks from $0$ to $1$. They contain no predicate
+symbol, so they fail in $\mathfrak{G}$ itself, where every predicate
+is trivial. The first is a Barcan formula that fails at the actual
+world: unlike $\forall y\,\Act E!y$, it is not even a logical truth in
+the real-world sense.
+
 \section{Actuality in a theory of situations and worlds}
 \label{sec:theory}
 
@@ -1255,8 +1336,11 @@ Theorem~\ref{thm:theory-quantified}(i), and the consequent is the
 inclusion.
 \end{proof}
 
-The theory does not decide whether the domain of concrete objects
-varies. The model of the next section shows that it may.
+Proposition~\ref{prop:barcan} is the counterpart in $\T$, at a single
+index, of Theorem~\ref{thm:barcan}(i) and~(ii), with the objects
+concrete at an index as its domain and accessibility universal. The
+theory does not decide whether the domain of concrete objects varies.
+The model of the next section shows that it may.
 
 \section{A model of the theory}
 \label{sec:model}
@@ -1653,6 +1737,10 @@ Theorem~\ref{thm:q-truths} & \texttt{sat\_commute}, \texttt{commute\_gValid\_con
  & \texttt{sat\_box\_allActual}, \texttt{allActual\_gValid\_constant}, \texttt{allExist\_gValid} \\
 Theorem~\ref{thm:q-separation} & \texttt{allActual\_not\_gValid}, \texttt{box\_allActual\_not\_rwValid}, \\
  & \texttt{commute\_not\_gValid}, \texttt{box\_commute\_not\_rwValid} \\
+Theorem~\ref{thm:barcan} & \texttt{barcan\_trueAt\_iff}, \texttt{barcan\_valid\_iff}, \texttt{converseBarcan\_trueAt\_iff}, \\
+ & \texttt{converseBarcan\_valid\_iff}, \texttt{barcan\_valid\_iff\_converse\_of\_symmetric}, \\
+ & \texttt{barcan\_valid\_iff\_constant\_of\_universal}, \texttt{barcan\_gValid\_constant}, \\
+ & \texttt{barcan\_act\_not\_rwValid}, \texttt{converseBarcan\_not\_gValid} \\
 Proposition~\ref{prop:situations} & \texttt{situation\_is\_object}, \texttt{Enc\_VAC\_complete}, \texttt{situation\_extensionality}, \\
  & \texttt{situation\_closed\_under\_parthood}, \texttt{actualWorld\_faithful}, \\
  & \texttt{meet\_situation}, \texttt{TrueIn\_meet}, \texttt{SitJoin\_situation}, \texttt{SitJoin\_minimal} \\
