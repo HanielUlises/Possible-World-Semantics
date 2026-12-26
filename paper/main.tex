@@ -40,6 +40,7 @@
 \newcommand{\Obj}{\mathrm{Obj}}
 \newcommand{\Enc}{\mathrm{Enc}}
 \newcommand{\Encp}{\mathrm{Enc}_{\mathrm{p}}}
+\newcommand{\Ex}{\mathrm{Ex}}
 \newcommand{\Obt}{\mathrm{Ob}}
 \newcommand{\Conc}{\mathrm{E}}
 \newcommand{\VAC}{\mathrm{vac}}
@@ -826,6 +827,9 @@ primitive vocabulary consists of:
   $\Conc(w,x)$ expresses that $x$ is concrete at the index $w$;
 \item encoding relations $\Enc \subseteq \Dom \times \Pty$ and
   $\Encp \subseteq \Dom \times \Prop$;
+\item an \emph{exemplification} relation
+  $\Ex \subseteq \Dom \times \Dom \times \Pty$, where $\Ex(v,x,F)$
+  expresses that $x$ exemplifies $F$ at the index $v$;
 \item \emph{truth in a situation}, $\models\ \subseteq \Dom \times
   \Prop$, written $s \models p$;
 \item \emph{obtaining at an index}, $\Obt \subseteq \Dom \times
@@ -879,7 +883,8 @@ universally quantified.
     \Obt(v, p \por q) &\leftrightarrow \Obt(v,p) \vee \Obt(v,q), &
     \Obt(v, p \pimp q) &\leftrightarrow (\Obt(v,p) \to \Obt(v,q)).
   \end{align*}
-  If $\VAC(p) = \VAC(q)$, then $\Obt(v,p) \leftrightarrow \Obt(v,q)$.
+  Moreover, $\Ex(v, x, \VAC(p)) \leftrightarrow \Obt(v,p)$ for every
+  object $x$.
 \item \label{ax:abstract} \emph{Abstract objects.} Ordinary objects
   necessarily encode no property:
   $\Ord(x) \to \Box(\lambda w.\,\neg\exists F\,\Enc(x,F))(x)$. For
@@ -893,12 +898,32 @@ universally quantified.
 Axiom group~\ref{ax:obtains} imposes the classical truth conditions on
 obtaining and not on truth in a situation, so that the latter may be
 partial; Proposition~\ref{prop:collapse} shows that this is
-unavoidable. The last clause of~\ref{ax:obtains} states that equal
-vacuous properties have the same obtaining conditions. In Zalta's theory
-it follows from $\beta$-conversion: an object exemplifies the property
-of being such that $p$ if and only if $p$. Since $\T$ has no
-exemplification relation, the consequence is postulated directly. It is
-weaker than injectivity of $\VAC$.
+unavoidable. The last clause of~\ref{ax:obtains} is
+$\beta$-conversion for vacuous properties. The property $\VAC(p)$ is
+$[\lambda y\, p]$, and in Zalta's theory $\beta$-conversion gives
+$[\lambda y\, p]x \leftrightarrow p$: an object exemplifies the property
+of being such that $p$ if and only if $p$. Relative to an index, $x$
+exemplifies $\VAC(p)$ at $v$ if and only if $p$ obtains at $v$. By
+\ref{ax:encoding}, truth in an object is encoding of vacuous
+properties; by~\ref{ax:obtains}, obtaining is exemplification of them,
+by any object whatever. The difference between truth in a situation,
+which is partial, and obtaining, which is classical, is thus the
+difference between encoding and exemplification.
+
+\begin{lemma}
+\label{lem:vac}
+If $\VAC(p) = \VAC(q)$, then $\Obt(v,p) \leftrightarrow \Obt(v,q)$ for
+every index $v$.
+\end{lemma}
+
+\begin{proof}
+By~\ref{ax:obtains}, $\Obt(v,p) \leftrightarrow \Ex(v,v,\VAC(p))
+\leftrightarrow \Ex(v,v,\VAC(q)) \leftrightarrow \Obt(v,q)$.
+\end{proof}
+
+As in Zalta's theory, Lemma~\ref{lem:vac} is a consequence of
+$\beta$-conversion. It is weaker than injectivity of $\VAC$, and is
+compatible with necessarily equivalent but distinct propositions.
 
 \subsection{Situations and the actual world}
 
@@ -950,8 +975,8 @@ identical by~\ref{ax:abstract}.
 of the form $\VAC(p)$.
 (iv) $\aw$ is abstract and encodes only properties of the form
 $\VAC(p)$. Moreover, $\aw \models p$ if and only if
-$\Obt(\at, q)$ for some $q$ with $\VAC(p) = \VAC(q)$, which by the last
-clause of~\ref{ax:obtains} is equivalent to $\Obt(\at, p)$.
+$\Obt(\at, q)$ for some $q$ with $\VAC(p) = \VAC(q)$, which by
+Lemma~\ref{lem:vac} is equivalent to $\Obt(\at, p)$.
 (v) The meet and join of situations are abstract and encode only
 properties encoded by $s$ or $s'$, hence only properties of the form
 $\VAC(p)$. The truth condition of the meet follows from
@@ -1371,7 +1396,8 @@ $S_b = \{p : b \in |p|\}$.
 \item $x \models p$ if and only if $\Encp(x,p)$; thus
   $\alpha_S \models p$ if and only if $p \in S$.
 \item $\Obt(\iota_b, p)$ if and only if $b \in |p|$, and
-  $\Obt(\alpha_S, p)$ if and only if $1 \in |p|$.
+  $\Obt(\alpha_S, p)$ if and only if $1 \in |p|$; and
+  $\Ex(v, x, F)$ if and only if $\Obt(v, F)$.
 \item $\at = \iota_1$.
 \end{itemize}
 Obtaining ignores the tag. Since every property is of the form
@@ -1394,7 +1420,8 @@ algebra, negation preserves tags, and maximum is commutative and
 associative.
 \ref{ax:encoding} holds by definition.
 \ref{ax:obtains} holds because, for fixed $v$, $\Obt(v,\cdot)$ is
-membership of a fixed valuation, and because $\VAC$ is the identity.
+membership of a fixed valuation, and because $\VAC$ is the identity and
+$\Ex(v,x,F)$ is $\Obt(v,F)$.
 For~\ref{ax:abstract}: every index is concrete at $\iota_0$, hence
 ordinary, and encodes no property; no $\alpha_S$ is concrete at any
 index, so every $\alpha_S$ is abstract. Comprehension for a condition
@@ -1419,7 +1446,11 @@ In $\N$:
   necessarily equivalent, and the possible situation $\alpha_{\{c\}}$
   makes $c$ true but not $c'$;
 \item the domain of concrete objects grows: $\iota_0$ is concrete at
-  $\iota_0$ but not at $\at$.
+  $\iota_0$ but not at $\at$;
+\item encoding and exemplification come apart: $\alpha_\varnothing$
+  exemplifies $\VAC(c)$ at $\at$ but does not encode it, and
+  $\alpha_{\Pty}$ encodes $\VAC(\pneg c)$ but does not exemplify it at
+  $\at$.
 \end{enumerate}
 \end{theorem}
 
@@ -1437,6 +1468,9 @@ consistent, and hence not possible by Theorem~\ref{thm:worlds}(iv).
 $\Obt(v, c')$ both depend only on $\{1\}$. The situation
 $\alpha_{\{c\}}$ makes only $c$ true, and $c$ obtains at $\iota_1$.
 (vii) is immediate from the definition of $\Conc$.
+(viii) $c$ obtains at $\iota_1$ and $\pneg c$ does not, while
+$\alpha_\varnothing$ encodes no property and $\alpha_{\Pty}$ encodes
+every property.
 \end{proof}
 
 By part~(vi), the identities~\ref{ax:boolean} do not make the
@@ -1646,9 +1680,12 @@ for a contingent proposition is true but not necessary. The theory
 requires truth in a situation to be distinguished from truth at an
 index. Situations, the actual world, and meet and join are defined as
 in Zalta's theory, and the principles that govern them are theorems;
-the only postulate this adds to the theory of encoding and abstract
-objects is that equal vacuous properties have the same obtaining
-conditions, which in Zalta's theory follows from $\beta$-conversion.
+the only principle this adds to the theory of encoding and abstract
+objects is $\beta$-conversion for vacuous properties, from which, as in
+Zalta's theory, equal vacuous properties have the same obtaining
+conditions. Truth in a situation is encoding of vacuous properties, and
+obtaining is exemplification of them; the model shows that the two come
+apart.
 Although the propositional identities hold, the theory does not make
 propositions intensional: its model has distinct but necessarily
 equivalent propositions, and situations that distinguish them.
@@ -1671,9 +1708,11 @@ obtain without what it depends on, and the model shows that the
 converse fails, as Fine's argument against the modal analysis of
 dependence predicts.
 
-One direction remains. With a primitive exemplification relation
-satisfying $\beta$-conversion, the remaining postulate on vacuous
-properties should become derivable, as it is in Zalta's theory.
+One direction remains. $\T$ assumes $\beta$-conversion only for
+vacuous properties. Extending it to properties abstracted from
+arbitrary conditions requires Zalta's restriction to conditions without
+encoding subformulas, which blocks the Clark paradox, and a model in
+which properties are not propositions.
 
 \appendix
 
@@ -1697,7 +1736,7 @@ The theory $\T$, including the actualist quantification of
 Section~\ref{sec:theory-quantified}, is formalized as a shallow
 embedding in which the sorts,
 the primitive vocabulary and the axioms~\ref{ax:boolean}--\ref{ax:abstract}
-are postulated; there are 34 postulates in all. Objects, situations,
+are postulated; there are 35 postulates in all. Objects, situations,
 the actual world, meet and join are defined, as in
 Section~\ref{sec:theory}. Propositions
 \ref{prop:collapse} and~\ref{prop:empty} are proved with the additional
@@ -1741,6 +1780,7 @@ Theorem~\ref{thm:barcan} & \texttt{barcan\_trueAt\_iff}, \texttt{barcan\_valid\_
  & \texttt{converseBarcan\_valid\_iff}, \texttt{barcan\_valid\_iff\_converse\_of\_symmetric}, \\
  & \texttt{barcan\_valid\_iff\_constant\_of\_universal}, \texttt{barcan\_gValid\_constant}, \\
  & \texttt{barcan\_act\_not\_rwValid}, \texttt{converseBarcan\_not\_gValid} \\
+Lemma~\ref{lem:vac} & \texttt{beta\_VAC}, \texttt{VAC\_congr}, \texttt{Spec.Theory.VAC\_congr} \\
 Proposition~\ref{prop:situations} & \texttt{situation\_is\_object}, \texttt{Enc\_VAC\_complete}, \texttt{situation\_extensionality}, \\
  & \texttt{situation\_closed\_under\_parthood}, \texttt{actualWorld\_faithful}, \\
  & \texttt{meet\_situation}, \texttt{TrueIn\_meet}, \texttt{SitJoin\_situation}, \texttt{SitJoin\_minimal} \\
@@ -1763,8 +1803,8 @@ Proposition~\ref{prop:barcan} & \texttt{possibilist\_barcan}, \texttt{barcan\_if
 Theorem~\ref{thm:q-agreement} & \texttt{sat\_quantTheoryModel}, \texttt{rwValid\_holds\_actually\_quantified}, \\
  & \texttt{sat\_allActual\_theory} \\
 Theorems~\ref{thm:model} and~\ref{thm:nondegenerate} & \texttt{Spec.Theory}, \texttt{developmentTheory}, \texttt{Model.theory}, \\
- & \texttt{Model.consistent}, \texttt{Model.nondegenerate}, \\
- & \texttt{Model.hyperintensional} \\
+ & \texttt{Model.consistent}, \texttt{Model.nondegenerate}, \texttt{Model.hyperintensional}, \\
+ & \texttt{Model.encoding\_exemplification\_differ} \\
 Corollary~\ref{cor:contingent-truth} & \texttt{Model.contingent\_logical\_truth} \\
 Corollary~\ref{cor:q-contingent-truth} & \texttt{Model.quantified\_contingent\_logical\_truth}, \\
  & \texttt{Model.growing\_domain} \\
