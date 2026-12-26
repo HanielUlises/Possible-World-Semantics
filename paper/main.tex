@@ -174,7 +174,10 @@ tradition of Zalta's theory of abstract objects
 \cite{zalta1983,zalta1993}. As in Zalta's theory, situations are
 abstract objects that encode only propositional properties, and the
 actual world is obtained by comprehension
-(Proposition~\ref{prop:situations}). The actuality operator is
+(Proposition~\ref{prop:situations}). Properties are abstracted from
+conditions without encoding, and objects exemplify them by
+$\beta$-conversion; the restriction is necessary, by the Clark paradox
+(Proposition~\ref{prop:clark}). The actuality operator is
 definable without further axioms (Section~\ref{sec:theory}). Read as a
 model of the logic of actuality, the theory validates every real-world
 valid formula at its actual world (Theorem~\ref{thm:agreement}), and it
@@ -821,8 +824,8 @@ primitive vocabulary consists of:
 \begin{enumerate}[label=(\alph*)]
 \item operations $\pneg\colon \Prop \to \Prop$ and
   $\pand, \por, \pimp, \piff\colon \Prop \times \Prop \to \Prop$;
-\item a map $\VAC\colon \Prop \to \Pty$, sending $p$ to the property
-  of being such that $p$;
+\item a \emph{$\lambda$-operator}, sending each condition $\varphi$
+  (defined below) to a property $[\lambda\,\varphi] \in \Pty$;
 \item a relation $\Conc \subseteq \Dom \times \Dom$, where
   $\Conc(w,x)$ expresses that $x$ is concrete at the index $w$;
 \item encoding relations $\Enc \subseteq \Dom \times \Pty$ and
@@ -836,6 +839,29 @@ primitive vocabulary consists of:
   \Prop$, where $\Obt(v,p)$ expresses that $p$ is the case at $v$;
 \item a constant $\at \in \Dom$, the actual index.
 \end{enumerate}
+
+The \emph{conditions} are given by the grammar
+\[
+  \varphi \Coloneqq F y \mid E!y \mid p \mid \neg\varphi \mid
+  \varphi \wedge \varphi \mid \forall y\,\varphi \mid \Box\varphi
+  \qquad (F \in \Pty,\ p \in \Prop),
+\]
+where $y$ ranges over a countable set of variables; $\Diamond\varphi$
+abbreviates $\neg\Box\neg\varphi$. A condition holds at an index $v$
+under an assignment $g$ of objects to variables, written
+$v, g \Vdash \varphi$, as follows: $v, g \Vdash F y$ if
+$\Ex(v, g(y), F)$; $v, g \Vdash E!y$ if $\Conc(v, g(y))$;
+$v, g \Vdash p$ if $\Obt(v,p)$; the Boolean clauses are classical;
+$v, g \Vdash \forall y\,\varphi$ if $v, g[y \mapsto x] \Vdash \varphi$
+for every $x \in \Dom$; and $v, g \Vdash \Box\varphi$ if
+$u, g \Vdash \varphi$ for every $u \in \Dom$. Conditions contain no
+encoding. A $\lambda$-abstract binds every free variable of its body:
+we write $v \Vdash \varphi[x]$ if $\varphi$ holds at $v$ under the
+assignment that sends every variable to $x$, and we write
+$[\lambda y\,\varphi]$ for $[\lambda\,\varphi]$ when $y$ is the only
+free variable of $\varphi$. The \emph{vacuous
+property} $\VAC(p)$ is $[\lambda\,p]$, the property of being such that
+$p$, which Zalta writes $[\lambda y\,p]$.
 
 The modal operators act on conditions on indices. Accessibility is
 universal: for $P \subseteq \Dom$, $(\Box P)(w)$ holds if and only if
@@ -864,7 +890,7 @@ We use the following abbreviations:
 
 \subsection{Axioms}
 
-The axioms of $\T$ fall into four groups. Free variables are
+The axioms of $\T$ fall into five groups. Free variables are
 universally quantified.
 
 \begin{enumerate}[label=(T\arabic*), leftmargin=3.2em]
@@ -883,8 +909,6 @@ universally quantified.
     \Obt(v, p \por q) &\leftrightarrow \Obt(v,p) \vee \Obt(v,q), &
     \Obt(v, p \pimp q) &\leftrightarrow (\Obt(v,p) \to \Obt(v,q)).
   \end{align*}
-  Moreover, $\Ex(v, x, \VAC(p)) \leftrightarrow \Obt(v,p)$ for every
-  object $x$.
 \item \label{ax:abstract} \emph{Abstract objects.} Ordinary objects
   necessarily encode no property:
   $\Ord(x) \to \Box(\lambda w.\,\neg\exists F\,\Enc(x,F))(x)$. For
@@ -893,22 +917,29 @@ universally quantified.
   $\exists x\,(\Abs(x) \wedge \forall F\,(\Enc(x,F) \leftrightarrow
   \varphi(F)))$. Abstract objects that encode the same properties are
   identical.
+\item \label{ax:beta} \emph{$\beta$-conversion.} For every condition
+  $\varphi$, index $v$ and object $x$,
+  $\Ex(v, x, [\lambda\,\varphi]) \leftrightarrow v \Vdash \varphi[x]$.
 \end{enumerate}
 
 Axiom group~\ref{ax:obtains} imposes the classical truth conditions on
 obtaining and not on truth in a situation, so that the latter may be
 partial; Proposition~\ref{prop:collapse} shows that this is
-unavoidable. The last clause of~\ref{ax:obtains} is
-$\beta$-conversion for vacuous properties. The property $\VAC(p)$ is
-$[\lambda y\, p]$, and in Zalta's theory $\beta$-conversion gives
-$[\lambda y\, p]x \leftrightarrow p$: an object exemplifies the property
-of being such that $p$ if and only if $p$. Relative to an index, $x$
-exemplifies $\VAC(p)$ at $v$ if and only if $p$ obtains at $v$. By
-\ref{ax:encoding}, truth in an object is encoding of vacuous
-properties; by~\ref{ax:obtains}, obtaining is exemplification of them,
-by any object whatever. The difference between truth in a situation,
-which is partial, and obtaining, which is classical, is thus the
-difference between encoding and exemplification.
+unavoidable.
+
+\subsection{Abstraction and exemplification}
+\label{sec:abstraction}
+
+Axiom~\ref{ax:beta} is $\beta$-conversion, which in Zalta's theory is
+$[\lambda x\,\varphi]y \leftrightarrow \varphi[y/x]$ for every
+$\varphi$ without encoding subformulas. For the vacuous property it
+gives $\Ex(v, x, \VAC(p)) \leftrightarrow \Obt(v,p)$: an object
+exemplifies the property of being such that $p$ at $v$ if and only if
+$p$ obtains at $v$. By~\ref{ax:encoding}, truth in an object is
+encoding of vacuous properties; by~\ref{ax:beta}, obtaining is
+exemplification of them, by any object whatever. The difference between
+truth in a situation, which is partial, and obtaining, which is
+classical, is thus the difference between encoding and exemplification.
 
 \begin{lemma}
 \label{lem:vac}
@@ -917,13 +948,73 @@ every index $v$.
 \end{lemma}
 
 \begin{proof}
-By~\ref{ax:obtains}, $\Obt(v,p) \leftrightarrow \Ex(v,v,\VAC(p))
+By~\ref{ax:beta}, $\Obt(v,p) \leftrightarrow \Ex(v,v,\VAC(p))
 \leftrightarrow \Ex(v,v,\VAC(q)) \leftrightarrow \Obt(v,q)$.
 \end{proof}
 
 As in Zalta's theory, Lemma~\ref{lem:vac} is a consequence of
 $\beta$-conversion. It is weaker than injectivity of $\VAC$, and is
 compatible with necessarily equivalent but distinct propositions.
+
+The restriction of $\lambda$-abstraction to conditions is necessary.
+In a higher-order metalanguage, a function from objects to propositions
+may depend on what an object encodes, although no proposition does.
+
+\begin{proposition}
+\label{prop:clark}
+Let $\T^{\lambda}$ extend $\T$ by an operation $L$ that assigns a
+property to every function $f\colon \Dom \to \Prop$, with
+$\Ex(v, x, L(f)) \leftrightarrow \Obt(v, f(x))$ for all $v$, $x$ and
+$f$. If $\Prop$ is nonempty, $\T^{\lambda}$ is inconsistent.
+\end{proposition}
+
+\begin{proof}
+Let $p \in \Prop$, $\top = p \por \pneg p$ and $\bot = p \pand \pneg p$,
+so that by~\ref{ax:obtains} $\top$ obtains and $\bot$ does not, at
+every index. Let $f(x) = \top$ if
+$\exists F\,(\Enc(x,F) \wedge \neg\Ex(\at,x,F))$ and $f(x) = \bot$
+otherwise, and let $K = L(f)$. Then $\Ex(\at, x, K)$ if and only if
+$\exists F\,(\Enc(x,F) \wedge \neg\Ex(\at,x,F))$. By~\ref{ax:abstract}
+there is an abstract object $a$ that encodes exactly $K$, and then
+$\Ex(\at, a, K) \leftrightarrow \neg\Ex(\at, a, K)$.
+\end{proof}
+
+Proposition~\ref{prop:clark} is the Clark paradox \cite{clark1978} for
+the property $[\lambda x\,\exists F(xF \wedge \neg Fx)]$, which is why
+Zalta excludes encoding from the bodies of $\lambda$-abstracts. The
+conditions of $\T$ state the exclusion syntactically. Within them,
+abstraction yields the properties by which Zalta defines the two kinds
+of object, and shows the two modes of predication apart.
+
+\begin{proposition}
+\label{prop:abstraction}
+The following are theorems of $\T$, for every index $v$, object $x$ and
+properties $F$, $G$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Ex(v, x, [\lambda y\,\Diamond E!y]) \leftrightarrow \Ord(x)$ and
+  $\Ex(v, x, [\lambda y\,\neg\Diamond E!y]) \leftrightarrow \Abs(x)$.
+\item $\Ex(v, x, [\lambda y\,\neg F y]) \leftrightarrow
+  \neg\Ex(v, x, F)$ and $\Ex(v, x, [\lambda y\,(F y \wedge G y)])
+  \leftrightarrow \Ex(v, x, F) \wedge \Ex(v, x, G)$.
+\item There is an abstract object that encodes exactly
+  $[\lambda y\,E!y]$ and exemplifies it at no index.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) and (ii) follow from~\ref{ax:beta}; in (i), since accessibility is
+universal, $v \Vdash (\Diamond E!y)[x]$ holds if and only if $x$ is
+concrete at some index. (iii) By~\ref{ax:abstract} there is an abstract
+object $a$ that encodes exactly $[\lambda y\,E!y]$. Being abstract, $a$
+is concrete at no index, so by~\ref{ax:beta} it exemplifies
+$[\lambda y\,E!y]$ at no index.
+\end{proof}
+
+By part~(i), the ordinary and abstract objects, which $\T$ defines by
+conditions on indices, are also given by properties, as in Zalta's
+theory, where $\Ord$ and $\Abs$ are these $\lambda$-abstracts. By
+part~(iii), an abstract object may encode concreteness without being
+concrete: it is concrete only in the encoding sense.
 
 \subsection{Situations and the actual world}
 
@@ -1376,14 +1467,18 @@ pair $p = (|p|, t)$ of a set $|p| \subseteq \mathbb{B}$ of valuations
 and a \emph{tag} $t \in \{0,1\}$. For $b \in \mathbb{B}$ let
 $S_b = \{p : b \in |p|\}$.
 \begin{itemize}
-\item $\Prop = \Pty = \mathcal{P}(\mathbb{B}) \times \{0,1\}$, and
-  $\VAC$ is the identity. The operations act on the sets of valuations
+\item $\Prop = \mathcal{P}(\mathbb{B}) \times \{0,1\}$. The operations act on the sets of valuations
   as the Boolean operations and combine the tags by maximum:
   $\pneg(P,t) = (\mathbb{B} \setminus P, t)$,
   $(P,t) \pand (Q,u) = (P \cap Q, \max(t,u))$,
   $(P,t) \por (Q,u) = (P \cup Q, \max(t,u))$,
   $p \pimp q = \pneg p \por q$ and
   $p \piff q = (p \pimp q) \pand (q \pimp p)$.
+\item $\Pty$ is the set of formal $\lambda$-abstracts
+  $[\lambda\,\varphi]$, where $\varphi$ ranges over the conditions of
+  Section~\ref{sec:theory} built from properties in $\Pty$ and
+  propositions in $\Prop$; the two sets are defined together, by
+  induction. Thus $\VAC(p) = [\lambda\,p]$, and $\VAC$ is injective.
 \item $\Dom = \{\iota_b : b \in \mathbb{B}\} \sqcup
   \{\alpha_S : S \subseteq \Pty\}$. The elements $\iota_b$ are the
   \emph{indices} and the elements $\alpha_S$ are the \emph{abstract
@@ -1392,17 +1487,21 @@ $S_b = \{p : b \in |p|\}$.
   $b = 1$, and $\Conc(w,\alpha_S)$ never holds. Thus only $\iota_1$
   is concrete at $\at$, and both indices are concrete at $\iota_0$.
   $\Enc(\iota_b, F)$ never holds, $\Enc(\alpha_S, F)$ holds if and only
-  if $F \in S$, and $\Encp(x,p)$ holds if and only if $\Enc(x,p)$.
+  if $F \in S$, and $\Encp(x,p)$ holds if and only if $\Enc(x,\VAC(p))$.
 \item $x \models p$ if and only if $\Encp(x,p)$; thus
-  $\alpha_S \models p$ if and only if $p \in S$.
+  $\alpha_S \models p$ if and only if $\VAC(p) \in S$.
 \item $\Obt(\iota_b, p)$ if and only if $b \in |p|$, and
   $\Obt(\alpha_S, p)$ if and only if $1 \in |p|$; and
-  $\Ex(v, x, F)$ if and only if $\Obt(v, F)$.
+  $\Ex(v, x, [\lambda\,\varphi])$ if and only if
+  $v \Vdash \varphi[x]$, where $\Vdash$ is defined as in
+  Section~\ref{sec:theory}, by recursion on conditions together with
+  $\Ex$.
 \item $\at = \iota_1$.
 \end{itemize}
-Obtaining ignores the tag. Since every property is of the form
-$\VAC(p)$, the situations of $\N$ are exactly the abstract objects
-$\alpha_S$. The actual world is $\aw = \alpha_{S_1}$, since
+Obtaining ignores the tag. The situations of $\N$ are the abstract
+objects $\alpha_S$ with $S \subseteq \{\VAC(p) : p \in \Prop\}$. For
+$X \subseteq \Prop$ let $\sigma_X = \alpha_{\{\VAC(p) : p \in X\}}$;
+then $\sigma_X \models p$ if and only if $p \in X$. The actual world is $\aw = \sigma_{S_1}$, since
 $\Obt(\iota_1, p)$ if and only if $1 \in |p|$, and the meet and join of
 $x$ and $y$ are $\alpha_{\{F : \Enc(x,F) \wedge \Enc(y,F)\}}$ and
 $\alpha_{\{F : \Enc(x,F) \vee \Enc(y,F)\}}$.
@@ -1420,57 +1519,63 @@ algebra, negation preserves tags, and maximum is commutative and
 associative.
 \ref{ax:encoding} holds by definition.
 \ref{ax:obtains} holds because, for fixed $v$, $\Obt(v,\cdot)$ is
-membership of a fixed valuation, and because $\VAC$ is the identity and
-$\Ex(v,x,F)$ is $\Obt(v,F)$.
+membership of a fixed valuation.
 For~\ref{ax:abstract}: every index is concrete at $\iota_0$, hence
 ordinary, and encodes no property; no $\alpha_S$ is concrete at any
 index, so every $\alpha_S$ is abstract. Comprehension for a condition
 $\varphi$ is witnessed by $\alpha_{\{F : \varphi(F)\}}$, and abstract
 objects encoding the same properties have the same index set $S$ and
-are therefore identical.
+are therefore identical. \ref{ax:beta} holds by the definition of
+$\Ex$.
 \end{proof}
 
 \begin{theorem}
 \label{thm:nondegenerate}
 In $\N$:
 \begin{enumerate}[label=(\roman*)]
-\item $\aw = \alpha_{S_1}$ and $\alpha_{S_0}$ are distinct worlds;
+\item $\aw = \sigma_{S_1}$ and $\sigma_{S_0}$ are distinct worlds;
 \item the proposition $c = (\{1\}, 0)$ is contingent: it obtains at
   $\iota_1$ and does not obtain at $\iota_0$;
 \item the situation $\alpha_\varnothing$ is partial and possible but is
   not a world, and $\alpha_\varnothing \partof \aw$ with
   $\alpha_\varnothing \neq \aw$;
-\item the situation $\alpha_{\Pty}$ is not possible;
+\item the situation $\sigma_{\Prop}$ is not possible;
 \item there are both ordinary and abstract objects;
 \item the propositions $c$ and $c' = (\{1\}, 1)$ are distinct but
-  necessarily equivalent, and the possible situation $\alpha_{\{c\}}$
+  necessarily equivalent, and the possible situation $\sigma_{\{c\}}$
   makes $c$ true but not $c'$;
 \item the domain of concrete objects grows: $\iota_0$ is concrete at
   $\iota_0$ but not at $\at$;
 \item encoding and exemplification come apart: $\alpha_\varnothing$
   exemplifies $\VAC(c)$ at $\at$ but does not encode it, and
-  $\alpha_{\Pty}$ encodes $\VAC(\pneg c)$ but does not exemplify it at
-  $\at$.
+  $\sigma_{\Prop}$ encodes $\VAC(\pneg c)$ but does not exemplify it at
+  $\at$;
+\item properties are not propositions: $[\lambda y\,E!y]$ is exemplified
+  at $\at$ by $\iota_1$ but not by $\alpha_\varnothing$, so it is not
+  $\VAC(p)$ for any $p$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) The index $\iota_b$ witnesses $\World(\alpha_{S_b})$, and
+(i) The index $\iota_b$ witnesses $\World(\sigma_{S_b})$, and
 $c \in S_1 \setminus S_0$. (ii) is immediate.
 (iii) $\alpha_\varnothing$ makes neither $c$ nor $\pneg c$ true; it is
 possible because it makes nothing true; it is not a world by
 Theorem~\ref{thm:worlds}(iii), since it is not maximal; and it encodes
 no property, so it is a part of every object.
-(iv) $\alpha_{\Pty}$ makes both $c$ and $\pneg c$ true, so it is not
+(iv) $\sigma_{\Prop}$ makes both $c$ and $\pneg c$ true, so it is not
 consistent, and hence not possible by Theorem~\ref{thm:worlds}(iv).
 (v) The indices are ordinary and the $\alpha_S$ are abstract.
 (vi) $c$ and $c'$ differ in their tag, and $\Obt(v, c)$ and
 $\Obt(v, c')$ both depend only on $\{1\}$. The situation
-$\alpha_{\{c\}}$ makes only $c$ true, and $c$ obtains at $\iota_1$.
+$\sigma_{\{c\}}$ makes only $c$ true, and $c$ obtains at $\iota_1$.
 (vii) is immediate from the definition of $\Conc$.
 (viii) $c$ obtains at $\iota_1$ and $\pneg c$ does not, while
-$\alpha_\varnothing$ encodes no property and $\alpha_{\Pty}$ encodes
-every property.
+$\alpha_\varnothing$ encodes no property and $\sigma_{\Prop}$ encodes
+every vacuous property.
+(ix) $\iota_1$ is concrete at $\at$ and $\alpha_\varnothing$ is not,
+while by~\ref{ax:beta} whether an object exemplifies $\VAC(p)$ does not
+depend on the object.
 \end{proof}
 
 By part~(vi), the identities~\ref{ax:boolean} do not make the
@@ -1488,12 +1593,12 @@ relations.
     idx/.style={draw, font=\small, minimum size=7mm, inner sep=1pt},
     part/.style={semithick},
     wit/.style={-{Stealth[length=2mm]}, dashed, thin}]
-  \node[sit] (top)  at (0,3.6)  {$\alpha_{\Pty}$};
-  \node[sit] (w1)   at (-1.6,2.4) {$\aw = \alpha_{S_1}$};
-  \node[sit] (w0)   at (1.6,2.4)  {$\alpha_{S_0}$};
-  \node[sit] (c)    at (-2.9,1.2) {$\alpha_{\{c\}}$};
-  \node[sit] (cp)   at (-1.6,1.2) {$\alpha_{\{c'\}}$};
-  \node[sit] (m)    at (0.4,1.2)  {$\aw \meet \alpha_{S_0}$};
+  \node[sit] (top)  at (0,3.6)  {$\sigma_{\Prop}$};
+  \node[sit] (w1)   at (-1.6,2.4) {$\aw = \sigma_{S_1}$};
+  \node[sit] (w0)   at (1.6,2.4)  {$\sigma_{S_0}$};
+  \node[sit] (c)    at (-2.9,1.2) {$\sigma_{\{c\}}$};
+  \node[sit] (cp)   at (-1.6,1.2) {$\sigma_{\{c'\}}$};
+  \node[sit] (m)    at (0.4,1.2)  {$\aw \meet \sigma_{S_0}$};
   \node[sit] (bot)  at (-0.9,0)   {$\alpha_\varnothing$};
   \draw[part] (top) -- (w1);
   \draw[part] (top) -- (w0);
@@ -1514,11 +1619,11 @@ relations.
   \node[font=\footnotesize, left=1mm of w1, xshift=1mm, yshift=-3.5mm] {world};
 \end{tikzpicture}
 \caption{Some situations of $\N$, ordered by parthood: a line rises
-from a part to a whole. The worlds $\aw$ and $\alpha_{S_0}$ are the
+from a part to a whole. The worlds $\aw$ and $\sigma_{S_0}$ are the
 maximal possible situations, and their meet makes true exactly the
-propositions true at both valuations; $\alpha_{\Pty}$ makes everything
-true and is impossible. The situations $\alpha_{\{c\}}$ and
-$\alpha_{\{c'\}}$ are distinct, although $c$ and $c'$ are necessarily
+propositions true at both valuations; $\sigma_{\Prop}$ makes everything
+true and is impossible. The situations $\sigma_{\{c\}}$ and
+$\sigma_{\{c'\}}$ are distinct, although $c$ and $c'$ are necessarily
 equivalent. A dashed arrow leads from a world to the index whose
 obtaining it matches; the indices are ordinary objects and encode
 nothing.}
@@ -1578,16 +1683,16 @@ The model also separates dependence from its modal counterpart.
 In $\N$, let $n = (\mathbb{B}, 0)$, a proposition that obtains at every
 index. Then
 $\Box\bigl(\lambda v.\, \ObAt(\alpha_\varnothing, v) \to
-\ObAt(\alpha_{\{n\}}, v)\bigr)(\at)$, but
-$\neg(\alpha_\varnothing \dep \alpha_{\{n\}})$.
+\ObAt(\sigma_{\{n\}}, v)\bigr)(\at)$, but
+$\neg(\alpha_\varnothing \dep \sigma_{\{n\}})$.
 \end{proposition}
 
 \begin{proof}
-The only proposition true in $\alpha_{\{n\}}$ is $n$, which obtains at
-every index, so $\ObAt(\alpha_{\{n\}}, v)$ holds for every $v$. On the
+The only proposition true in $\sigma_{\{n\}}$ is $n$, which obtains at
+every index, so $\ObAt(\sigma_{\{n\}}, v)$ holds for every $v$. On the
 other hand, $\alpha_\varnothing$ is a situation with
 $\alpha_\varnothing \partof \alpha_\varnothing$, while
-$\alpha_{\{n\}} \partof \alpha_\varnothing$ fails, since
+$\sigma_{\{n\}} \partof \alpha_\varnothing$ fails, since
 $\alpha_\varnothing$ encodes no property.
 \end{proof}
 
@@ -1681,9 +1786,10 @@ requires truth in a situation to be distinguished from truth at an
 index. Situations, the actual world, and meet and join are defined as
 in Zalta's theory, and the principles that govern them are theorems;
 the only principle this adds to the theory of encoding and abstract
-objects is $\beta$-conversion for vacuous properties, from which, as in
-Zalta's theory, equal vacuous properties have the same obtaining
-conditions. Truth in a situation is encoding of vacuous properties, and
+objects is $\beta$-conversion, for $\lambda$-abstracts from conditions
+without encoding, from which, as in Zalta's theory, equal vacuous
+properties have the same obtaining conditions. The restriction to such
+conditions is necessary, by the Clark paradox. Truth in a situation is encoding of vacuous properties, and
 obtaining is exemplification of them; the model shows that the two come
 apart.
 Although the propositional identities hold, the theory does not make
@@ -1708,11 +1814,11 @@ obtain without what it depends on, and the model shows that the
 converse fails, as Fine's argument against the modal analysis of
 dependence predicts.
 
-One direction remains. $\T$ assumes $\beta$-conversion only for
-vacuous properties. Extending it to properties abstracted from
-arbitrary conditions requires Zalta's restriction to conditions without
-encoding subformulas, which blocks the Clark paradox, and a model in
-which properties are not propositions.
+One direction remains. The conditions of $\T$ quantify over objects
+but not over properties, whereas Zalta's $\lambda$-abstracts may also
+quantify over properties. Exemplification of such properties is
+impredicative, so a model of them cannot define it by recursion on
+conditions, as $\N$ does, and requires a different construction.
 
 \appendix
 
@@ -1735,10 +1841,12 @@ arbitrary class of models using only the logic of the proof assistant.
 The theory $\T$, including the actualist quantification of
 Section~\ref{sec:theory-quantified}, is formalized as a shallow
 embedding in which the sorts,
-the primitive vocabulary and the axioms~\ref{ax:boolean}--\ref{ax:abstract}
-are postulated; there are 35 postulates in all. Objects, situations,
-the actual world, meet and join are defined, as in
-Section~\ref{sec:theory}. Propositions
+the primitive vocabulary and the axioms~\ref{ax:boolean}--\ref{ax:beta}
+are postulated; there are 35 postulates in all. The conditions of
+Section~\ref{sec:theory} are an inductive type with no constructor for
+encoding, a deep embedding within the shallow one, shared by $\T$ and
+by $\N$; the vacuous properties, objects, situations, the actual world,
+meet and join are defined, as in Section~\ref{sec:theory}. Propositions
 \ref{prop:collapse} and~\ref{prop:empty} are proved with the additional
 assumptions of the variant theories as explicit hypotheses. The
 primitives and axioms of $\T$ are also bundled into a single structure,
@@ -1756,7 +1864,7 @@ main results.
 
 \begin{table}[ht]
 \centering
-\small
+\footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
 Result & Formal counterpart \\
@@ -1780,7 +1888,11 @@ Theorem~\ref{thm:barcan} & \texttt{barcan\_trueAt\_iff}, \texttt{barcan\_valid\_
  & \texttt{converseBarcan\_valid\_iff}, \texttt{barcan\_valid\_iff\_converse\_of\_symmetric}, \\
  & \texttt{barcan\_valid\_iff\_constant\_of\_universal}, \texttt{barcan\_gValid\_constant}, \\
  & \texttt{barcan\_act\_not\_rwValid}, \texttt{converseBarcan\_not\_gValid} \\
-Lemma~\ref{lem:vac} & \texttt{beta\_VAC}, \texttt{VAC\_congr}, \texttt{Spec.Theory.VAC\_congr} \\
+Lemma~\ref{lem:vac} & \texttt{beta\_lam}, \texttt{beta\_VAC}, \texttt{VAC\_congr}, \texttt{Spec.Theory.VAC\_congr} \\
+Proposition~\ref{prop:clark} & \texttt{Spec.Theory.no\_unrestricted\_abstraction}, \texttt{no\_unrestricted\_abstraction} \\
+Proposition~\ref{prop:abstraction} & \texttt{exemplifies\_ordinary\_iff}, \texttt{exemplifies\_abstract\_iff}, \\
+ & \texttt{exemplifies\_compl\_iff}, \texttt{exemplifies\_meet\_iff}, \\
+ & \texttt{encodes\_concreteness\_not\_exemplifies} \\
 Proposition~\ref{prop:situations} & \texttt{situation\_is\_object}, \texttt{Enc\_VAC\_complete}, \texttt{situation\_extensionality}, \\
  & \texttt{situation\_closed\_under\_parthood}, \texttt{actualWorld\_faithful}, \\
  & \texttt{meet\_situation}, \texttt{TrueIn\_meet}, \texttt{SitJoin\_situation}, \texttt{SitJoin\_minimal} \\
@@ -1804,7 +1916,7 @@ Theorem~\ref{thm:q-agreement} & \texttt{sat\_quantTheoryModel}, \texttt{rwValid\
  & \texttt{sat\_allActual\_theory} \\
 Theorems~\ref{thm:model} and~\ref{thm:nondegenerate} & \texttt{Spec.Theory}, \texttt{developmentTheory}, \texttt{Model.theory}, \\
  & \texttt{Model.consistent}, \texttt{Model.nondegenerate}, \texttt{Model.hyperintensional}, \\
- & \texttt{Model.encoding\_exemplification\_differ} \\
+ & \texttt{Model.encoding\_exemplification\_differ}, \texttt{Model.nonvacuous\_property} \\
 Corollary~\ref{cor:contingent-truth} & \texttt{Model.contingent\_logical\_truth} \\
 Corollary~\ref{cor:q-contingent-truth} & \texttt{Model.quantified\_contingent\_logical\_truth}, \\
  & \texttt{Model.growing\_domain} \\
