@@ -36,11 +36,15 @@ import Spec.Theory
     tags, so the propositional identities hold; obtaining ignores the
     tag, so propositions that differ only in their tag are distinct but
     necessarily equivalent (`hyperintensional`).
-  * Properties are λ-abstracts `lam φ` from conditions without encoding
-    (Spec/Cond.lean), so they are not propositions.  The vacuous
-    property `VAC p` is `lam (obt p)`.  Exemplification is defined
-    together with the truth of conditions, so that β-conversion holds
-    by definition (`beta_lam`).
+  * Properties follow Aczel's models of object theory.  A property is an
+    extension, a set of pairs of a valuation and a urelement, with an
+    intensional tag; exemplification looks only at the valuation of the
+    index and at the urelement of the object, which for an abstract
+    object is a common proxy.  `lam φ` is the extension of φ, and the
+    vacuous property `VAC p` is `lam (obt p)`, tagged with p.  Since
+    conditions without encoding cannot tell apart objects with the same
+    proxy (`eval_iff_evalU`), β-conversion holds for every condition,
+    second-order ones included (`beta_lam`).
   * Objects are either modal indices `idx v`, which encode nothing
     (the ordinary objects), or abstract objects `abs S`, one for each
     set S of properties; the situations are those whose properties are
@@ -75,11 +79,51 @@ theorem Propn.ext' {p q : Propn} (h₁ : p.holds = q.holds) (h₂ : p.tag = q.ta
     p = q := by
   cases p; cases q; cases h₁; cases h₂; rfl
 
-/-- Properties: λ-abstracts from conditions without encoding.  The
-    conditions may mention properties, so the type is a nested
-    inductive. -/
-inductive Property where
-  | lam : Spec.Cond Property Propn → Property
+/-- Urelements: what exemplification sees of an object.  The two
+    indices are their own urelements; every abstract object has the
+    single proxy `star`. -/
+inductive U where
+  | ord  : Val → U
+  | star : U
+
+/-- Concreteness of urelements at a valuation: both indices are concrete
+    at the non-actual valuation, only `ord true` at the actual one, and
+    `star` never. -/
+def ConcU (b : Val) : U → Prop
+  | .ord c => b = false ∨ c = true
+  | .star  => False
+
+/-- Properties, after Aczel: an extension, a set of pairs of a valuation
+    and a urelement, together with an intensional tag.  The tag of a
+    vacuous property `VAC p` is p, so that `VAC` is injective and
+    propositions stay hyperintensional in situations. -/
+structure Property where
+  ext : Val → U → Prop
+  tag : Option Propn
+
+/-- Truth of a condition at a valuation, under an assignment of
+    urelements to variables.  The property quantifier ranges over the
+    fixed type `Property`, so the definition is by structural recursion
+    on the condition, impredicativity notwithstanding. -/
+def evalU : Spec.Cond Property Propn → Val → (Nat → U) → Prop
+  | .ex i F,   b, g => F.ext b (g i)
+  | .conc i,   b, g => ConcU b (g i)
+  | .obt p,    b, _ => p.holds b
+  | .neg φ,    b, g => ¬ evalU φ b g
+  | .conj φ ψ, b, g => evalU φ b g ∧ evalU ψ b g
+  | .all i φ,  b, g => ∀ u : U, evalU φ b (Spec.update g i u)
+  | .allP k,   b, g => ∀ F : Property, evalU (k F) b g
+  | .box φ,    _, g => ∀ c : Val, evalU φ c g
+
+/-- The tag of an abstract: the proposition, for a vacuous one. -/
+def tagOf : Spec.Cond Property Propn → Option Propn
+  | .obt p => some p
+  | _      => none
+
+/-- λ-abstraction: the extension of `[λ φ]` is the set of pairs at which
+    φ holds with the urelement as the value of its variables. -/
+def lam (φ : Spec.Cond Property Propn) : Property :=
+  ⟨fun b u => evalU φ b (fun _ => u), tagOf φ⟩
 
 /-- Objects: modal indices (ordinary) and abstract objects, one per
     set of properties. -/
@@ -92,11 +136,10 @@ open World
 /-! ## Primitive relations and operators -/
 
 /-- The vacuous property `[λy p]`. -/
-def VAC (p : Propn) : Property := .lam (.obt p)
+def VAC (p : Propn) : Property := lam (.obt p)
 
-theorem VAC_inj {p q : Propn} (h : VAC p = VAC q) : p = q := by
-  injection h with h
-  injection h
+theorem VAC_inj {p q : Propn} (h : VAC p = VAC q) : p = q :=
+  Option.some.inj (congrArg Property.tag h)
 
 def Enc : World → Property → Prop
   | idx _, _ => False
@@ -131,23 +174,21 @@ def Concrete (w : World) : World → Prop
   | idx b => w = idx false ∨ b = true
   | abs _ => False
 
-mutual
-/-- Exemplification at an index: x exemplifies `lam φ` at v when φ holds
-    at v with x as the value of its variables. -/
-def Exemplifies : World → World → Property → Prop
-  | v, x, .lam φ => holdsC φ v (fun _ => x)
+/-- The urelement of an object: an index is its own, and every abstract
+    object has the proxy `star`. -/
+def proxy : World → U
+  | idx b => .ord b
+  | abs _ => .star
 
-/-- Truth of a condition at an index under an assignment, defined
-    together with exemplification. -/
-def holdsC : Spec.Cond Property Propn → World → (Nat → World) → Prop
-  | .ex i F,   v, g => Exemplifies v (g i) F
-  | .conc i,   v, g => Concrete v (g i)
-  | .obt p,    v, _ => Obtains v p
-  | .neg φ,    v, g => ¬ holdsC φ v g
-  | .conj φ ψ, v, g => holdsC φ v g ∧ holdsC ψ v g
-  | .all i φ,  v, g => ∀ d : World, holdsC φ v (Spec.update g i d)
-  | .box φ,    _, g => ∀ u : World, holdsC φ u g
-end
+/-- The valuation of an index: abstract objects, as indices, behave like
+    the actual one. -/
+def valOf : World → Val
+  | idx b => b
+  | abs _ => true
+
+/-- Exemplification at an index: x exemplifies F at v when the pair of
+    the valuation of v and the proxy of x is in the extension of F. -/
+def Exemplifies (v x : World) (F : Property) : Prop := F.ext (valOf v) (proxy x)
 
 def actualIndex : World := idx true
 
@@ -260,19 +301,68 @@ theorem vacOf_situation (P : Propn → Prop) : Situation (abs (vacOf P)) :=
 theorem TrueIn_vacOf (P : Propn → Prop) (p : Propn) : (abs (vacOf P) ⊨ p) ↔ P p :=
   ⟨fun ⟨_, hq, hP⟩ => by rw [VAC_inj hq]; exact hP, fun h => ⟨p, rfl, h⟩⟩
 
-/-- The truth of a condition is its evaluation, in the sense of
-    `Spec.Cond.eval`, with the model's exemplification. -/
-theorem holdsC_iff (φ : Spec.Cond Property Propn) :
+theorem concrete_iff (w x : World) : Concrete w x ↔ ConcU (valOf w) (proxy x) := by
+  cases x with
+  | abs _ => exact Iff.rfl
+  | idx c =>
+    cases w with
+    | idx b =>
+      show (idx b = idx false ∨ c = true) ↔ (b = false ∨ c = true)
+      exact ⟨fun h => h.imp_left World.idx.inj, fun h => h.imp_left (congrArg idx)⟩
+    | abs _ =>
+      show (abs _ = idx false ∨ c = true) ↔ (true = false ∨ c = true)
+      exact ⟨fun h => h.imp_left (fun h' => World.noConfusion h'),
+             fun h => h.imp_left (fun h' => Bool.noConfusion h')⟩
+
+theorem obtains_iff (v : World) (p : Propn) : Obtains v p ↔ p.holds (valOf v) := by
+  cases v <;> exact Iff.rfl
+
+theorem proxy_update (g : Nat → World) (i : Nat) (d : World) :
+    (fun j => proxy (Spec.update g i d j)) = Spec.update (fun j => proxy (g j)) i (proxy d) := by
+  funext j
+  unfold Spec.update
+  split <;> rfl
+
+theorem proxy_surjective (u : U) : ∃ x : World, proxy x = u := by
+  cases u with
+  | ord b => exact ⟨idx b, rfl⟩
+  | star => exact ⟨abs (fun _ => False), rfl⟩
+
+/-- Conditions without encoding cannot tell apart objects with the same
+    proxy, nor indices with the same valuation: the truth of a condition
+    is its truth at the valuation of the index, under the proxies of the
+    values of its variables.  This is why every condition defines a
+    property, second-order ones included. -/
+theorem eval_iff_evalU (φ : Spec.Cond Property Propn) :
     ∀ (v : World) (g : Nat → World),
-      holdsC φ v g ↔ φ.eval Exemplifies Concrete Obtains v g := by
+      φ.eval Exemplifies Concrete Obtains v g ↔ evalU φ (valOf v) (fun j => proxy (g j)) := by
   induction φ with
-  | ex i F => intro v g; rw [holdsC]; exact Iff.rfl
-  | conc i => intro v g; rw [holdsC]; exact Iff.rfl
-  | obt p => intro v g; rw [holdsC]; exact Iff.rfl
-  | neg φ ih => intro v g; rw [holdsC]; exact not_congr (ih v g)
-  | conj φ ψ ihφ ihψ => intro v g; rw [holdsC]; exact and_congr (ihφ v g) (ihψ v g)
-  | all i φ ih => intro v g; rw [holdsC]; exact forall_congr' fun _ => ih v _
-  | box φ ih => intro v g; rw [holdsC]; exact forall_congr' fun u => ih u g
+  | ex i F => intro v g; exact Iff.rfl
+  | conc i => intro v g; exact concrete_iff v (g i)
+  | obt p => intro v g; exact obtains_iff v p
+  | neg φ ih => intro v g; exact not_congr (ih v g)
+  | conj φ ψ ihφ ihψ => intro v g; exact and_congr (ihφ v g) (ihψ v g)
+  | all i φ ih =>
+    intro v g
+    show (∀ d : World, _) ↔ ∀ u : U, _
+    constructor
+    · intro h u
+      obtain ⟨d, rfl⟩ := proxy_surjective u
+      have := (ih v (Spec.update g i d)).mp (h d)
+      rwa [proxy_update] at this
+    · intro h d
+      have := h (proxy d)
+      rw [← proxy_update] at this
+      exact (ih v _).mpr this
+  | allP k ih => intro v g; exact forall_congr' fun F => ih F v g
+  | box φ ih =>
+    intro v g
+    show (∀ u : World, _) ↔ ∀ c : Val, _
+    constructor
+    · intro h c
+      exact (ih (idx c) g).mp (h (idx c))
+    · intro h u
+      exact (ih u g).mpr (h (valOf u))
 
 /-! ## The axioms, proved -/
 
@@ -356,10 +446,8 @@ theorem Obtains_impl :
 
 theorem beta_lam :
   ∀ (v x : World) (φ : Spec.Cond Property Propn),
-    Exemplifies v x (.lam φ) ↔ φ.eval Exemplifies Concrete Obtains v (fun _ => x) := by
-  intro v x φ
-  rw [Exemplifies]
-  exact holdsC_iff φ v _
+    Exemplifies v x (lam φ) ↔ φ.eval Exemplifies Concrete Obtains v (fun _ => x) :=
+  fun v x φ => (eval_iff_evalU φ v (fun _ => x)).symm
 
 /-- β-conversion for vacuous properties, an instance of `beta_lam`. -/
 theorem beta_VAC (v x : World) (p : Propn) : Exemplifies v x (VAC p) ↔ Obtains v p :=
@@ -401,7 +489,7 @@ noncomputable def theory : Spec.Theory where
   Propn := Propn
   Enc := Enc
   Encp := Encp
-  lam := Property.lam
+  lam := lam
   Concrete := Concrete
   neg := neg
   conj := conj
@@ -636,7 +724,7 @@ theorem encoding_exemplification_differ :
    ⟨⟨_, rfl, trivial⟩, fun h => (beta_VAC _ _ _).mp h rfl⟩⟩
 
 /-- The property of being concrete, `[λx E!x]`. -/
-def concreteness : Property := .lam (.conc 0)
+def concreteness : Property := lam (.conc 0)
 
 /-- Properties are not propositions.  Whether an object exemplifies a
     vacuous property does not depend on the object, but at the actual
@@ -654,6 +742,26 @@ theorem nonvacuous_property :
        fun h' => (beta_lam _ _ _).mp h'
      rw [h] at e1 e2
      exact e2 ((beta_VAC _ _ _).mpr ((beta_VAC _ _ _).mp e1))⟩
+
+/-- Identity of indiscernibles fails for exemplification.  The empty and
+    the trivial situation are distinct, but they exemplify the same
+    properties at every index, since they have the same proxy; they are
+    told apart only by what they encode. -/
+theorem indiscernible_abstracta :
+    emptySituation ≠ trivialSituation ∧
+    ∀ (v : World) (F : Property),
+      Exemplifies v emptySituation F ↔ Exemplifies v trivialSituation F := by
+  refine ⟨fun h => ?_, fun _ _ => Iff.rfl⟩
+  have ht : trivialSituation ⊨ contingentProp := ⟨_, rfl, trivial⟩
+  rw [← h] at ht
+  exact ht
+
+/-- In the model, nothing has all its properties necessarily, since
+    `contingentProp` is contingent. -/
+theorem no_superessential (w x : World) :
+    ¬ Exemplifies w x (lam theory.superessential) :=
+  theory.no_superessential contingentProp (idx true) (idx false) rfl
+    (fun h => Bool.noConfusion h) w x
 
 /-- A necessary proposition: it holds at every valuation. -/
 def necessaryProp : Propn := ⟨fun _ => True, false⟩

@@ -74,6 +74,14 @@ theorem no_unrestricted_abstraction (p : Propn) :
       ∀ (v x : World) (f : World → Propn), Exemplifies v x (L f) ↔ Obtains v (f x) :=
   developmentTheory.no_unrestricted_abstraction p
 
+/-- Against superessentialism, in the development: if some proposition
+    obtains at one index and not at another, no object exemplifies
+    `[λx ∀F(Fx → □Fx)]`. -/
+theorem no_superessential (p : Propn) (v u : World)
+    (hv : Obtains v p) (hu : ¬ Obtains u p) (w x : World) :
+    ¬ Exemplifies w x (lam developmentTheory.superessential) :=
+  developmentTheory.no_superessential p v u hv hu w x
+
 /-! ## The definitions of the development are those of `Spec.Theory` -/
 
 namespace Specification

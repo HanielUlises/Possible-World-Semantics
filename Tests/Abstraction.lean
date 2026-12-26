@@ -35,3 +35,22 @@ example (T : Spec.Theory) (p : T.Propn) :
 
 -- In the model, properties are not propositions.
 #check_only_core_axioms Model.nonvacuous_property
+
+-- Second-order conditions: quantification over properties, impredicative.
+example (v x : World) : ¬ Exemplifies v x everything ∧ Exemplifies v x something :=
+  ⟨not_exemplifies_everything v x, exemplifies_something v x⟩
+
+-- If anything is contingent, nothing has all its properties necessarily,
+-- in every theory, hence in the development.
+example (p : Propn) (v u : World) (hv : Obtains v p) (hu : ¬ Obtains u p) (w x : World) :
+    ¬ Exemplifies w x (lam developmentTheory.superessential) :=
+  no_superessential p v u hv hu w x
+
+#check_only_core_axioms Spec.Theory.no_superessential
+
+-- In the model, β-conversion holds for second-order conditions, nothing is
+-- superessential, and distinct abstract objects are indiscernible by
+-- exemplification.
+#check_only_core_axioms Model.beta_lam
+#check_only_core_axioms Model.no_superessential
+#check_only_core_axioms Model.indiscernible_abstracta

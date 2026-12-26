@@ -9,7 +9,18 @@
   cannot express "without encoding" for Lean predicates, so conditions
   are given by a syntax that has no encoding constructor: exemplification
   of a property, concreteness, obtaining of a proposition, negation,
-  conjunction, quantification over objects and necessity.
+  conjunction, quantification over objects and over properties, and
+  necessity.
+
+  Quantification over properties is second order, and impredicative:
+  `∀F φ` ranges over every property, including those abstracted from
+  conditions that themselves quantify over properties.  It is written
+  in higher-order abstract syntax: the body is a Lean function from
+  properties to conditions, so no property variables are needed.  Such
+  a body may inspect the property it is given, but never the object of
+  which the condition is evaluated, which enters only through object
+  variables; the model in Model/Satisfiable.lean shows that β-conversion
+  for all these conditions is consistent with the other axioms.
 
   Variables are natural numbers.  A λ-abstract binds every free
   variable of its body: `x` exemplifies `[λ φ]` at `v` when φ holds at
@@ -33,6 +44,9 @@ inductive Cond (P Q : Type) where
   | conj : Cond P Q → Cond P Q → Cond P Q
   /-- Quantification over all objects. -/
   | all  : Nat → Cond P Q → Cond P Q
+  /-- Quantification over all properties, in higher-order abstract
+      syntax. -/
+  | allP : (P → Cond P Q) → Cond P Q
   /-- Necessity, over the universal relation. -/
   | box  : Cond P Q → Cond P Q
 
@@ -50,6 +64,7 @@ def Cond.eval {W P Q : Type} (Ex : W → W → P → Prop) (Conc : W → W → P
   | .neg φ,    v, g => ¬ Cond.eval Ex Conc Ob φ v g
   | .conj φ ψ, v, g => Cond.eval Ex Conc Ob φ v g ∧ Cond.eval Ex Conc Ob ψ v g
   | .all i φ,  v, g => ∀ d : W, Cond.eval Ex Conc Ob φ v (update g i d)
+  | .allP k,   v, g => ∀ F : P, Cond.eval Ex Conc Ob (k F) v g
   | .box φ,    _, g => ∀ u : W, Cond.eval Ex Conc Ob φ u g
 
 end Spec

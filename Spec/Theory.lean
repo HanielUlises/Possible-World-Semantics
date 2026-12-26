@@ -179,6 +179,11 @@ def Barcan (φ : T.World → T.World → Prop) : T.World → Prop :=
 def ConverseBarcan (φ : T.World → T.World → Prop) : T.World → Prop :=
   fun w => Box (T.AllConcrete φ) w → ∀ x : T.World, T.Concrete w x → Box (φ x) w
 
+/-- Superessentialism: x has every property it has, necessarily;
+    `∀F (Fx → □Fx)`.  A second-order condition. -/
+def superessential : Cond T.Property T.Propn :=
+  .allP fun F => .neg (.conj (.ex 0 F) (.neg (.box (.ex 0 F))))
+
 /-! ## Consequences of the axioms, in every theory -/
 
 /-- β-conversion for vacuous properties: an instance of β-conversion. -/
@@ -222,6 +227,24 @@ theorem no_unrestricted_abstraction (p : T.Propn) :
       rwa [(ha F).mp hF] at hn
     · exact fun hn => ⟨L f, (ha _).mpr rfl, hn⟩
   exact iff_not_self (((hL v a f).trans (hf a)).trans hS)
+
+/-- Against superessentialism.  If some proposition obtains at one index
+    and not at another, no object exemplifies `[λx ∀F(Fx → □Fx)]` at any
+    index.  The proof instantiates the impredicative quantifier with the
+    vacuous property of that proposition and with its complement, which
+    are had contingently by every object. -/
+theorem no_superessential (p : T.Propn) (v u : T.World)
+    (hv : T.Obtains v p) (hu : ¬ T.Obtains u p) (w x : T.World) :
+    ¬ T.Exemplifies w x (T.lam T.superessential) := by
+  intro h
+  rw [T.beta_lam] at h
+  have key : ∀ F, T.Exemplifies w x F → ∀ u', T.Exemplifies u' x F :=
+    fun F hF => Classical.byContradiction fun hn => h F ⟨hF, hn⟩
+  rcases Classical.em (T.Obtains w p) with hw | hw
+  · exact hu ((T.beta_VAC u x p).mp (key _ ((T.beta_VAC w x p).mpr hw) u))
+  · have hC : ∀ y, T.Exemplifies y x (T.lam (.neg (.ex 0 (T.VAC p)))) ↔ ¬ T.Obtains y p :=
+      fun y => (T.beta_lam y x _).trans (not_congr (T.beta_VAC y x p))
+    exact (hC v).mp (key _ ((hC w).mpr hw) v) hv
 
 end Theory
 

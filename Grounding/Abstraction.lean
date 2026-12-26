@@ -18,6 +18,11 @@ import Grounding.AbstractObjects
   * Encoding and exemplification come apart: the abstract object that
     encodes exactly the property of being concrete does not exemplify it
     at any index (`encodes_concreteness_not_exemplifies`).
+  * Conditions may quantify over properties, impredicatively.  Nothing
+    exemplifies every property, and everything exemplifies some property
+    (`not_exemplifies_everything`, `exemplifies_something`); if anything
+    is contingent, nothing has all its properties necessarily
+    (`no_superessential`, Situation/Specification.lean).
   * The restriction to conditions without encoding is necessary: a
     λ-operator on arbitrary propositional functions is inconsistent with
     comprehension, by the Clark paradox (`no_unrestricted_abstraction`,
@@ -88,3 +93,29 @@ theorem encodes_concreteness_not_exemplifies :
       ∀ v, ¬ Exemplifies v x concreteness := by
   obtain ⟨x, hx, henc⟩ := Comprehension (fun F => F = concreteness)
   exact ⟨x, henc, fun v => abstract_not_exemplifies_concreteness v x hx⟩
+
+/-! ## Second-order conditions -/
+
+/-- The property of exemplifying every property, `[λx ∀F Fx]`.  Its
+    condition quantifies over all properties, itself included. -/
+noncomputable def everything : Property := lam (.allP fun F => .ex 0 F)
+
+/-- The property of exemplifying some property, `[λx ∃F Fx]`. -/
+noncomputable def something : Property := lam (.neg (.allP fun F => .neg (.ex 0 F)))
+
+/-- Nothing exemplifies every property: instantiate the quantifier with
+    concreteness and with its complement. -/
+theorem not_exemplifies_everything (v x : World) : ¬ Exemplifies v x everything := by
+  intro h
+  rw [everything, beta_lam] at h
+  have h1 : Exemplifies v x concreteness := h concreteness
+  have h2 : Exemplifies v x (compl concreteness) := h (compl concreteness)
+  exact (exemplifies_compl_iff v x concreteness).mp h2 h1
+
+/-- Everything exemplifies some property. -/
+theorem exemplifies_something (v x : World) : Exemplifies v x something := by
+  rw [something, beta_lam]
+  intro h
+  rcases Classical.em (Exemplifies v x concreteness) with hc | hc
+  · exact h concreteness hc
+  · exact h (compl concreteness) ((exemplifies_compl_iff v x concreteness).mpr hc)
