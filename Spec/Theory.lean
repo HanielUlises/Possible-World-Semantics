@@ -89,8 +89,8 @@ structure Theory where
     Obtains v (disj p q) ↔ Obtains v p ∨ Obtains v q
   Obtains_impl : ∀ (v : World) (p q : Propn),
     Obtains v (impl p q) ↔ (Obtains v p → Obtains v q)
-  VAC_congr : ∀ (p q : Propn), VAC p = VAC q →
-    ∀ v : World, Obtains v p ↔ Obtains v q
+  Exemplifies : World → World → Property → Prop
+  beta_VAC : ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p
   ordinary_no_encoding : ∀ x : World,
     OrdinaryObject Concrete x → Box (fun _ => ¬ ∃ F : Property, Enc x F) x
   Comprehension : ∀ φ : Property → Prop,
@@ -171,6 +171,14 @@ def Barcan (φ : T.World → T.World → Prop) : T.World → Prop :=
 /-- The converse Barcan formula for the actualist quantifier. -/
 def ConverseBarcan (φ : T.World → T.World → Prop) : T.World → Prop :=
   fun w => Box (T.AllConcrete φ) w → ∀ x : T.World, T.Concrete w x → Box (φ x) w
+
+/-! ## Consequences of the axioms, in every theory -/
+
+/-- Equal vacuous properties have the same obtaining conditions: a
+    consequence of β-conversion, in every theory. -/
+theorem VAC_congr (p q : T.Propn) (h : T.VAC p = T.VAC q) (v : T.World) :
+    T.Obtains v p ↔ T.Obtains v q :=
+  (T.beta_VAC v v p).symm.trans (h ▸ T.beta_VAC v v q)
 
 end Theory
 

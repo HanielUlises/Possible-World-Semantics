@@ -115,6 +115,10 @@ def Obtains : World → Propn → Prop
   | idx v, p => p.holds v
   | abs _, p => p.holds true
 
+/-- Exemplification at an index: every property is propositional, and
+    an object exemplifies it at an index when it obtains there. -/
+def Exemplifies (v _ : World) (F : Property) : Prop := Obtains v F
+
 def Concrete (w : World) : World → Prop
   | idx b => w = idx false ∨ b = true
   | abs _ => False
@@ -299,10 +303,9 @@ theorem Obtains_impl :
     exact ⟨fun h hp => h.elim (absurd hp) id,
       fun h => (Classical.em _).elim (fun hp => Or.inr (h hp)) Or.inl⟩
 
-theorem VAC_congr :
-  ∀ (p q : Propn), VAC p = VAC q →
-    ∀ v : World, Obtains v p ↔ Obtains v q :=
-  fun _ _ h _ => by simp only [VAC, id] at h; subst h; exact Iff.rfl
+theorem beta_VAC :
+  ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p :=
+  fun _ _ _ => Iff.rfl
 
 theorem ordinary_no_encoding :
   ∀ x : World, O! x → □ (fun _ => ¬ ∃ F : Property, Enc x F) x := by
@@ -364,7 +367,8 @@ noncomputable def theory : Spec.Theory where
   Obtains_conj := Obtains_conj
   Obtains_disj := Obtains_disj
   Obtains_impl := Obtains_impl
-  VAC_congr := VAC_congr
+  Exemplifies := Exemplifies
+  beta_VAC := beta_VAC
   ordinary_no_encoding := ordinary_no_encoding
   Comprehension := Comprehension
   abstract_extensionality := abstract_extensionality
@@ -558,6 +562,19 @@ theorem hyperintensional :
      subst h'; rfl,
    rfl,
    fun h => Bool.noConfusion (congrArg Propn.tag h)⟩
+
+/-- Encoding and exemplification come apart in both directions.  The
+    empty situation exemplifies `VAC contingentProp` at the actual index,
+    since `contingentProp` obtains there, but does not encode it; the
+    trivial situation encodes `VAC (¬ₚ contingentProp)` but does not
+    exemplify it there.  Hence truth in a situation, which is encoding,
+    and obtaining, which is exemplification, differ. -/
+theorem encoding_exemplification_differ :
+    (Exemplifies actualIndex emptySituation (VAC contingentProp) ∧
+      ¬ Enc emptySituation (VAC contingentProp)) ∧
+    (Enc trivialSituation (VAC (¬ₚ contingentProp)) ∧
+      ¬ Exemplifies actualIndex trivialSituation (VAC (¬ₚ contingentProp))) :=
+  ⟨⟨rfl, id⟩, ⟨trivial, fun h => h rfl⟩⟩
 
 /-- A necessary proposition: it holds at every valuation. -/
 def necessaryProp : Propn := ⟨fun _ => True, false⟩

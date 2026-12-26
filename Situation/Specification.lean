@@ -59,7 +59,8 @@ noncomputable def developmentTheory : Spec.Theory where
   Obtains_conj := _root_.Obtains_conj
   Obtains_disj := _root_.Obtains_disj
   Obtains_impl := _root_.Obtains_impl
-  VAC_congr := _root_.VAC_congr
+  Exemplifies := _root_.Exemplifies
+  beta_VAC := _root_.beta_VAC
   ordinary_no_encoding := _root_.ordinary_no_encoding
   Comprehension := _root_.Comprehension
   abstract_extensionality := _root_.abstract_extensionality

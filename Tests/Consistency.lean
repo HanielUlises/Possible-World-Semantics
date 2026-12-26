@@ -18,7 +18,7 @@ example : ∀ s₁ s₂ : World,
 
 -- The actual world is faithful to the actual index.  This is derived
 -- from its definition by comprehension: the only axioms beyond the
--- primitives are `Comprehension`, `VAC_congr`, `TrueIn_def` and
+-- primitives are `Comprehension`, `beta_VAC`, `TrueIn_def` and
 -- `Encp_def`.
 example : Situation actualWorld ∧
     ∀ p : Propn, (actualWorld ⊨ p) ↔ Obtains actualIndex p :=

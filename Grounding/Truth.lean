@@ -76,19 +76,59 @@ axiom Obtains_impl :
   ∀ (v : World) (p q : Propn),
     Obtains v (p →ₚ q) ↔ (Obtains v p → Obtains v q)
 
+/-
+  EXEMPLIFICATION
+
+  Objects stand in two predicative relations to properties.  They
+  encode properties (`Enc`), which does not vary with the index, and
+  they exemplify them at an index (`Exemplifies v x F`, "x exemplifies
+  F at v").  Truth in a situation is encoding of vacuous properties
+  (`TrueIn_iff_Enc`); obtaining at an index is exemplification of them
+  (`obtains_iff_exemplifies`).  The partiality of the one and the
+  classical behaviour of the other are thus the difference between
+  encoding and exemplification.
+-/
+
+/-- x exemplifies F at index v. -/
+axiom Exemplifies : World → World → Property → Prop
+
+/--
+  β-conversion for vacuous properties.
+
+  `VAC p` is the property `[λy p]`.  In Zalta's theory β-conversion
+  gives `[λy p]x ↔ p`: an object exemplifies the property of being such
+  that p exactly when p.  Relative to an index: x exemplifies `VAC p`
+  at v exactly when p obtains at v.
+-/
+axiom beta_VAC :
+  ∀ (v x : World) (p : Propn), Exemplifies v x (VAC p) ↔ Obtains v p
+
+/-- Obtaining at an index is exemplification of the vacuous property,
+    by any object whatever. -/
+theorem obtains_iff_exemplifies (v x : World) (p : Propn) :
+    Obtains v p ↔ Exemplifies v x (VAC p) :=
+  (beta_VAC v x p).symm
+
+/-- Exemplification of a vacuous property does not depend on the
+    object. -/
+theorem exemplifies_VAC_indep (v x y : World) (p : Propn) :
+    Exemplifies v x (VAC p) ↔ Exemplifies v y (VAC p) :=
+  (beta_VAC v x p).trans (beta_VAC v y p).symm
+
 /--
   Equal vacuous properties have the same obtaining conditions.
 
-  In Zalta's theory this follows from β-conversion: an object
-  exemplifies `[λy p]` iff p, so if `[λy p] = [λy q]` then p and q are
-  materially equivalent.  The development has no exemplification
-  relation, so the consequence is postulated directly, at every index.
+  As in Zalta's theory, this follows from β-conversion: if
+  `[λy p] = [λy q]`, then p obtains at v iff anything exemplifies
+  `[λy p]` at v, iff it exemplifies `[λy q]` at v, iff q obtains at v.
   It is weaker than injectivity of `VAC` and is compatible with
-  necessarily equivalent but distinct propositions.
+  necessarily equivalent but distinct propositions.  It was formerly
+  postulated.
 -/
-axiom VAC_congr :
-  ∀ (p q : Propn), VAC p = VAC q →
-    ∀ v : World, Obtains v p ↔ Obtains v q
+theorem VAC_congr :
+    ∀ (p q : Propn), VAC p = VAC q →
+      ∀ v : World, Obtains v p ↔ Obtains v q :=
+  fun p q h v => (beta_VAC v v p).symm.trans (h ▸ beta_VAC v v q)
 
 /-- Truth in an object is encoding of the corresponding vacuous
     property. -/

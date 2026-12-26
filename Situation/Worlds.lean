@@ -116,8 +116,8 @@ theorem actualWorld_situation : Situation actualWorld :=
   obtains at the actual index.
 
   This was formerly postulated.  It now follows from the definition of
-  `actualWorld` by comprehension, with `VAC_congr` to pass from
-  `VAC p = VAC q` to the obtaining of p.
+  `actualWorld` by comprehension, with `VAC_congr`, a consequence of
+  β-conversion, to pass from `VAC p = VAC q` to the obtaining of p.
 -/
 theorem actualWorld_faithful :
     Situation actualWorld ∧ ∀ p : Propn, (actualWorld ⊨ p) ↔ Obtains actualIndex p := by
