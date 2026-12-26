@@ -115,7 +115,7 @@ Possible(s)   :=  ◊(λv. ∀p, s ⊨ p → Obtains v p)
 
 The actual world is not postulated. `actualWorld` is the abstract object that `Comprehension` provides for the vacuous properties of what obtains at `@`, so that it encodes `VAC p` exactly when `Obtains @ p`. That it is a world faithful to `@` (`actualWorld_faithful`) is then a theorem. The one bridge it needs is `VAC_congr`: if `VAC p = VAC q`, then `p` and `q` obtain at the same indices. As in Zalta's theory, this is a consequence of β-conversion. Objects exemplify properties at an index (`Exemplifies v x F`) as well as encoding them, and `beta_VAC` states that x exemplifies `VAC p`, the property `[λy p]`, at v exactly when `p` obtains at v. Truth in a situation is thus encoding of vacuous properties (`TrueIn_iff_Enc`), and obtaining is exemplification of them, by any object (`obtains_iff_exemplifies`). In the model the two come apart in both directions (`Model.encoding_exemplification_differ`).
 
-**λ-abstraction** (`Spec/Cond.lean`, `Grounding/Abstraction.lean`). `VAC p` is one case of a general operator. `lam φ` is the property `[λx φ]`, abstracted from a condition φ, and `beta_lam` is β-conversion: x exemplifies `lam φ` at v exactly when φ holds at v with x as the value of its variables. `VAC p` is defined as `lam (obt p)`, so `beta_VAC` is an instance. As in Zalta's theory, conditions may not contain encoding: they are built from exemplification, concreteness, obtaining, `¬`, `∧`, quantification over objects and `□`. The restriction is necessary. A λ-operator on arbitrary Lean functions `World → Propn` would let the body of `[λx ∃F(xF ∧ ¬Fx)]` in, and the abstract object encoding exactly that property would exemplify it iff it does not: the Clark paradox (`Spec.Theory.no_unrestricted_abstraction`, which holds in every theory).
+**λ-abstraction** (`Spec/Cond.lean`, `Grounding/Abstraction.lean`). `VAC p` is one case of a general operator. `lam φ` is the property `[λx φ]`, abstracted from a condition φ, and `beta_lam` is β-conversion: x exemplifies `lam φ` at v exactly when φ holds at v with x as the value of its variables. `VAC p` is defined as `lam (obt p)`, so `beta_VAC` is an instance. As in Zalta's theory, conditions may not contain encoding: they are built from exemplification, concreteness, obtaining, `¬`, `∧`, quantification over objects, quantification over properties and `□`. Quantification over properties is second order and impredicative: `∀F φ` ranges over every property, including those abstracted from conditions that themselves quantify over properties. It is written in higher-order abstract syntax, `allP : (Property → Cond) → Cond`, so no property variables are needed. The restriction to conditions without encoding is necessary. A λ-operator on arbitrary Lean functions `World → Propn` would let the body of `[λx ∃F(xF ∧ ¬Fx)]` in, and the abstract object encoding exactly that property would exemplify it iff it does not: the Clark paradox (`Spec.Theory.no_unrestricted_abstraction`, which holds in every theory).
 
 | Result | Theorem |
 |---|---|
@@ -123,7 +123,12 @@ The actual world is not postulated. `actualWorld` is the abstract object that `C
 | Properties are closed under complement and conjunction | `exemplifies_compl_iff`, `exemplifies_meet_iff` |
 | The abstract object encoding exactly `[λx E!x]` does not exemplify it at any index | `encodes_concreteness_not_exemplifies` |
 | λ-abstraction from arbitrary propositional functions is inconsistent with comprehension | `no_unrestricted_abstraction` |
+| Nothing exemplifies every property, `[λx ∀F Fx]`, and everything exemplifies some property | `not_exemplifies_everything`, `exemplifies_something` |
+| Against superessentialism: if some proposition is contingent, nothing exemplifies `[λx ∀F(Fx → □Fx)]`, by instantiating the impredicative quantifier with the vacuous property of that proposition and with its complement; it holds in every theory, so in the development and the model | `Spec.Theory.no_superessential`, `no_superessential`, `Model.no_superessential` |
 | In the model, properties are not propositions: concreteness is exemplified by some objects and not others, so it is not `VAC p` for any p | `Model.nonvacuous_property` |
+| In the model, identity of indiscernibles fails for exemplification: distinct abstract objects exemplify the same properties at every index, and are told apart only by what they encode | `Model.indiscernible_abstracta` |
+
+The model of second-order λ-abstraction follows Aczel's models of object theory. Exemplification sees only the valuation of the index and a *urelement* of the object, and every abstract object has the same proxy. A property is an extension over valuations and urelements, with an intensional tag that keeps `VAC` injective. The property quantifier then ranges over a fixed type, so the truth of a condition is defined by structural recursion despite impredicativity, and conditions without encoding cannot tell apart objects with the same proxy (`Model.eval_iff_evalU`). Hence every condition, second-order ones included, defines a property, and β-conversion holds (`Model.beta_lam`).
 
 With these definitions the classical behaviour of truth at worlds, and the maximality and consistency of worlds, are theorems rather than postulates (`Situation/Worlds.lean`), and worlds are characterised as exactly the maximal possible situations (`worldhood_iff`).
 
@@ -291,7 +296,7 @@ The structure is small:
 
 - two valuations, `true` (actual) and `false`, serve as indices;
 - a proposition is a set of valuations with a tag bit; the connectives are Boolean operations on the sets and take the disjunction of the tags, and obtaining ignores the tag;
-- properties are λ-abstracts `lam φ` from conditions, a nested inductive type, so they are not propositions; `VAC p` is `lam (obt p)`, and exemplification is defined together with the truth of conditions, so that β-conversion holds by definition;
+- as in Aczel's models of object theory, exemplification sees only the valuation of an index and the urelement of an object: each index is its own urelement, and all abstract objects share the proxy `star`; a property is an extension over valuations and urelements with an intensional tag, `lam φ` is the extension of φ, and `VAC p` is `lam (obt p)`, tagged with p;
 - objects are either indices, which encode nothing (the ordinary objects), or abstract objects, one per set of properties; the situations are those that encode only vacuous properties;
 - abstract objects are concrete nowhere; only `idx true` is concrete at the actual index, while both indices are concrete at `idx false`, so the domain of concrete objects grows;
 - `abs S ⊨ p` holds iff `VAC p ∈ S`, and `Obtains v p` evaluates `p` at the valuation of `v`;
@@ -426,7 +431,7 @@ Contributions are welcome, especially new proofs. Good entry points:
 
 | Item | Where | What it needs |
 |---|---|---|
-| Second-order conditions | `Spec/Cond.lean`, `Model/` | Allow quantification over properties in λ-bodies, as Zalta does. Exemplification of such properties is then impredicative, so the model can no longer define it by structural recursion on conditions; an Aczel-style construction is the natural route. |
+| Relations | `Spec/Cond.lean`, `Model/` | Generalise properties to n-place relations, with λ-abstraction binding several variables, as in Zalta's theory. The Aczel model extends with extensions over tuples of urelements. |
 
 **Ground rules.**
 
